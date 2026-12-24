@@ -16,7 +16,7 @@ export default function Hero() {
         </p>
         <a className="mt-7 inline-flex min-h-12 items-center gap-3 bg-chalk px-5 font-mono text-xs font-semibold tracking-wider text-obsidian no-underline uppercase transition-colors hover:bg-champagne" href="#lontar-workbench">
           Jelajahi aksara 
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down relative size-4 transition-transform duration-250 group-hover:translate-y-0.5" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-arrow-down relative size-4 transition-transform duration-250 group-hover:translate-y-0.5" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
         </a>
         <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-4 font-mono text-xs tracking-wide text-graphite uppercase sm:mt-10">
           <span><b className="mr-1.5 text-chalk">18</b> Aksara Wianjana</span>

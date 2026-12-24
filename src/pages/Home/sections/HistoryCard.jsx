@@ -1,6 +1,6 @@
 export default function HistoryCard({ era, totalEras }) {
   return (
-    <article className="grid shrink-0 snap-start grid-cols-1 overflow-hidden rounded-[12px] border border-line bg-obsidian-surface w-[85vw] max-w-[360px] sm:max-w-none sm:w-[min(88vw,660px)] sm:grid-cols-12 lg:w-[660px] xl:w-[740px]">
+    <article data-era-card className="grid shrink-0 snap-start grid-cols-1 overflow-hidden rounded-[12px] border border-line bg-obsidian-surface w-[85vw] max-w-[360px] sm:max-w-none sm:w-[min(88vw,660px)] sm:grid-cols-12 lg:w-[660px] xl:w-[740px]">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-obsidian sm:col-span-5 sm:min-h-[210px] sm:aspect-auto sm:border-r sm:border-b-0">
         <img
           className="size-full object-cover contrast-[1.06] saturate-[.95]"
