@@ -5,6 +5,7 @@ import {
   MAX_TRANSLITERATION_LENGTH,
   transliterateLatinToBalinese
 } from "../../../lib/balineseEngine.js";
+import { canvasToPngBlob, detectExportPlatform } from "@/lib/cardExport";
 
 const CARD_THEMES = [
   {
@@ -197,10 +198,39 @@ function BalineseNameStudio() {
       logoImg,
       ornamenBgImg
     );
+    const fileName = `navaksara-${slugifyName(result.input)}.png`;
+    const blob = await canvasToPngBlob(canvas);
+    const { isIOS, isMobile } = detectExportPlatform(
+      navigator.userAgent,
+      navigator.maxTouchPoints ?? 0,
+    );
+
+    if (isMobile && typeof navigator.share === "function" && typeof File !== "undefined") {
+      try {
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: fileName });
+          return;
+        }
+      } catch {
+        // Fall through to object URL download if share is dismissed or unsupported
+      }
+    }
+
+    const blobUrl = URL.createObjectURL(blob);
+    if (isIOS) {
+      window.open(blobUrl, "_blank", "noopener,noreferrer");
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+      return;
+    }
+
     const link = document.createElement("a");
-    link.download = `navaksara-${slugifyName(result.input)}.png`;
-    link.href = canvas.toDataURL("image/png");
+    link.download = fileName;
+    link.href = blobUrl;
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
   };
   const notes = language === "en" ? result.notesEn : result.notesId;
   const handleInsertAcuteE = () => {
