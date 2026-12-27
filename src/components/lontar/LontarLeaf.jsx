@@ -1,109 +1,119 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-
-const LEAF_BASE_BG =
-  "linear-gradient(178deg, #F4E0B5 0%, #E7C88B 52%, #D8B16D 100%)";
-const LEAF_EXAM_BG =
-  "linear-gradient(178deg, #F7E8C3 0%, #EAC983 52%, #CCA052 100%)";
 
 export function LontarLeaf({
   blade,
   isRecommended,
   isCompleted,
+  quizScore,
   onOpen,
 }) {
-  const { content } = useLanguage();
+  const { language, content } = useLanguage();
   const isExamBlade = blade.id === 4;
-  const { lontarMap } = content.ui;
+  const mapCopy = content.ui.lontarMap;
 
   return (
     <button
       data-lontar-blade
       type="button"
       onClick={onOpen}
-      className={[
-        "group relative w-full min-h-[126px] md:h-[132px] rounded-[24px] border overflow-hidden select-none cursor-pointer text-left",
-        "transition-transform duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
-        isExamBlade ? "border-[#A88138]" : "border-[#8A6338]",
-        isRecommended
-          ? "ring-2 ring-champagne ring-offset-2 ring-offset-obsidian"
-          : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`group relative flex min-h-[126px] w-full cursor-pointer select-none flex-col justify-between gap-2.5 overflow-hidden rounded-[24px] border px-9 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 md:h-[132px] md:min-h-0 md:grid md:grid-cols-12 md:items-center md:gap-4 md:px-[8.5%] md:py-3 ${isExamBlade ? "border-[#A88138]" : "border-[#8A6338]"} ${isRecommended ? "ring-2 ring-champagne ring-offset-2 ring-offset-obsidian" : ""}`}
       style={{
-        background: isExamBlade ? LEAF_EXAM_BG : LEAF_BASE_BG,
-        boxShadow: isExamBlade
-          ? "0 18px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 248, 224, 0.65)"
-          : "0 14px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 248, 224, 0.55)",
+        background: isExamBlade
+          ? "linear-gradient(180deg, #E2C27E 0%, #B89143 100%)"
+          : "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)",
+        boxShadow:
+          "inset 0 1px 0 rgba(255, 250, 236, 0.55), inset 0 -2px 5px rgba(110, 78, 43, 0.25), 0 18px 34px -14px rgba(0, 0, 0, 0.72)",
       }}
     >
-      {/* Subtle palm-leaf horizontal fiber texture */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
+        className="pointer-events-none absolute inset-0 opacity-30"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(0deg, rgba(110,78,43,0.18) 0px, rgba(110,78,43,0.18) 1px, transparent 1px, transparent 8px)",
+            "repeating-linear-gradient(0deg, rgba(110, 78, 43, 0.1) 0 1px, transparent 1px 3px)",
         }}
       />
 
-      {/* Left & right traditional binding holes */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1000 132"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 size-full"
+      >
+        <line x1="18" y1="26" x2="982" y2="26" stroke="#6E4E2B" strokeOpacity="0.22" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1="14" y1="52" x2="986" y2="52" stroke="#6E4E2B" strokeOpacity="0.22" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1="14" y1="80" x2="986" y2="80" stroke="#6E4E2B" strokeOpacity="0.22" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1="18" y1="106" x2="982" y2="106" stroke="#6E4E2B" strokeOpacity="0.22" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+
       <span
         aria-hidden="true"
-        className="hidden sm:block pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-ink-deep/80 ring-1 ring-[#6E4E2B]/70"
+        className="pointer-events-none absolute left-3 top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-ink-deep/85 ring-1 ring-[#6E4E2B] sm:left-[4.5%] md:left-[5%]"
       />
       <span
         aria-hidden="true"
-        className="hidden sm:block pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-ink-deep/80 ring-1 ring-[#6E4E2B]/70"
+        className="pointer-events-none absolute right-3 top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-ink-deep/85 ring-1 ring-[#6E4E2B] sm:right-[4.5%] md:right-[5%]"
       />
-
-      {/* Center binding hole */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-2.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-ink-deep/85 ring-1 ring-[#A88138]"
-      />
+        className="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#3A2B1C] ring-1 ring-[#6E4E2B] md:flex"
+      >
+        <span
+          className="relative flex h-3.5 w-1 items-center justify-center rounded-full"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(135deg, #5E462C 0 2.5px, #8A6338 2.5px 4px, #DEC08A 4px 5.5px)",
+          }}
+        >
+          <span className="size-1.5 rounded-full bg-[#DEC08A]/75 ring-1 ring-[#5E462C]" />
+        </span>
+      </span>
 
-      <div className="relative z-10 h-full px-5 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-1.5 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B3E1D]">
-              {lontarMap.bladePrefix} {blade.number}
-            </span>
-
-            {isRecommended && (
-              <span className="rounded-[4px] bg-[#161412] text-[#F0CE86] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
-                {lontarMap.recommendedBadge}
-              </span>
-            )}
-
-            {isCompleted && (
-              <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#243C30] text-[#E6F7EE] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
-                <Check className="w-3 h-3" aria-hidden="true" />
-                {lontarMap.completedBadge}
-              </span>
-            )}
-          </div>
-
-          <h3 className="font-display font-semibold text-xl sm:text-2xl text-ink-deep leading-tight">
-            {blade.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-[#433320] leading-snug line-clamp-2">
-            {blade.shortDescription}
-          </p>
-        </div>
-
-        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-          <span
-            className="font-balinese text-xl sm:text-2xl text-[#5B3E1D] leading-none"
-            lang="ban"
-          >
-            {blade.accentGlyphs}
+      <div className="relative z-10 flex flex-col justify-center gap-1 md:col-span-5 md:pr-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-xs font-semibold tracking-[0.16em] text-ink-deep">
+            {blade.number}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-deep group-hover:translate-x-0.5 transition-transform">
-            <span>{blade.badgeLabel}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+
+          {isCompleted && (
+            <span className="inline-flex items-center gap-1 rounded-[2px] bg-forest px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-parchment">
+              <Check className="size-2.5" strokeWidth={2.5} />
+              {mapCopy.statusCompleted}
+              {quizScore ? ` · ${quizScore.score}/${quizScore.total}` : ""}
+            </span>
+          )}
+
+          {isRecommended && (
+            <span className="rounded-[2px] bg-ink-deep px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-gold-light">
+              {mapCopy.recommendedTag}
+            </span>
+          )}
+
+          {isExamBlade && !isCompleted && (
+            <span className="rounded-[2px] border border-[#6E4E2B] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-deep">
+              {language === "en" ? "Exam" : "Ujian"}
+            </span>
+          )}
+        </div>
+        <h3 className="font-display text-[1.15rem] font-semibold leading-snug text-ink-deep sm:text-xl lg:text-[26px]">
+          {blade.title}
+        </h3>
+      </div>
+
+      <div aria-hidden="true" className="hidden md:col-span-2 md:block" />
+
+      <div className="relative z-10 flex items-center justify-between gap-3 border-t border-[#6E4E2B]/20 pt-1.5 md:col-span-5 md:justify-end md:border-t-0 md:pl-6 md:pt-0">
+        <span className="font-balinese text-lg leading-none text-ink-deep sm:text-xl">
+          {blade.accentGlyphs}
+        </span>
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-ink-deep md:w-auto md:flex-col md:items-end md:gap-1.5">
+          <span className="font-mono text-[11px]">
+            ~{blade.estimatedMinutes} {mapCopy.minutesUnit}
+          </span>
+          <span className="inline-flex items-center gap-1 border-b border-[#6E4E2B] pb-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-transform duration-200 group-hover:translate-x-0.5">
+            {mapCopy.openBladeAction}
+            <ArrowRight aria-hidden="true" className="size-3.5" />
           </span>
         </div>
       </div>

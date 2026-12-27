@@ -9,7 +9,7 @@ import { createRevealContext } from "@/lib/gsapMotion";
 
 export function LontarMap() {
   const { content } = useLanguage();
-  const { selectedLevel, completedChapters } = useLearning();
+  const { selectedLevel, completedChapters, quizScores } = useLearning();
   const navigate = useNavigate();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const assemblyRef = useRef(null);
@@ -101,6 +101,7 @@ export function LontarMap() {
                   blade={blade}
                   isRecommended={isRecommended}
                   isCompleted={isCompleted}
+                  quizScore={quizScores[blade.id]}
                   onOpen={() => navigate(blade.slug, { state: { transitionDir: 1 } })}
                 />
               );
