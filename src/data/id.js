@@ -1,0 +1,1085 @@
+export const idContent = {
+	language: "id",
+	ui: {
+		brand: {
+			name: "Navaksara",
+			tagline: "Lab Belajar Interaktif Aksara Bali",
+			competitionContext: "Lomba Web Internasional IDN Bogor"
+		},
+		nav: {
+			home: "Beranda",
+			history: "Sejarah",
+			lontarMap: "Peta Lontar",
+			lab: "Lab Aksara",
+			finalExam: "Ujian Akhir",
+			lockedDuringExam: "Terkunci saat Ujian",
+			progressLabel: "Progres",
+			languageLabel: "Bahasa"
+		},
+		hero: {
+			eyebrow: "NAVAKSARA · WARISAN AKSARA BALI",
+			line1: "Aksara yang",
+			line2Start: "hidup",
+			line2Em: "kembali",
+			description: "Pelajari sejarah, 18 aksara Wianjana, pengangge suara, dan tengenan melalui lab merangkai suku kata terbuka, tanpa login dan tanpa penguncian bab.",
+			ctaPrimary: "JELAJAHI LONTAR",
+			ctaHistory: "Baca Sejarah",
+			ctaLab: "Buka Lab Aksara"
+		},
+		levelSelector: {
+			heading: "Pilih Titik Awal Belajarmu",
+			subheading: "Semua 4 bilah tetap terbuka bebas kapan saja. Pilih profil untuk menyorot rekomendasi awal yang paling pas.",
+			options: {
+				beginner: {
+					title: "Pemula",
+					badge: "Mulai dari Fondasi",
+					description: "Belum pernah membaca Aksara Bali dan ingin memahami cara kerja 18 huruf dasar serta bunyi bawaan 'a' dari nol.",
+					recommendation: "Disarankan mulai dari Bilah 01 & 02"
+				},
+				intermediate: {
+					title: "Menengah",
+					badge: "Fokus Vokal & Mati",
+					description: "Sudah mengenal Ha–Na–Ca–Ra–Ka dan ingin langsung mendalami pengubah vokal serta konsonan mati.",
+					recommendation: "Disarankan fokus ke Bilah 02 & 03"
+				},
+				explorer: {
+					title: "Latihan Langsung",
+					badge: "Akses Bebas / Juri",
+					description: "Ingin mencoba Lab Aksara secara cepat atau langsung menguji kemampuan membaca pada Ujian Lontar.",
+					recommendation: "Disarankan langsung ke Bilah 04 (Ujian Lontar)"
+				}
+			}
+		},
+		lontarMap: {
+			heading: "Peta Lontar Menggantung",
+			subheading: "Empat bilah daun lontar terikat tali tradisional yang merangkum kurikulum dari huruf dasar hingga Ujian Lontar.",
+			desktopHint: "Sentuh atau tarik lembut bilah lontar dan bandul pis bolong untuk merasakan ayunan alaminya.",
+			mobileHint: "Ketuk bilah mana saja untuk langsung membuka materi atau ujian.",
+			statusCompleted: "Selesai",
+			statusOpen: "Terbuka",
+			recommendedTag: "Rekomendasi",
+			minutesUnit: "menit",
+			openBladeAction: "Buka Bilah"
+		},
+		labUi: {
+			pageEyebrow: "LABORATORIUM TERPANDU · PASANG AKSARA DASAR",
+			pageTitle: "Lab Perangkai Suku Kata",
+			pageSubtitle: "Rangkai 1 hingga 3 suku kata Aksara Bali secara terpandu. Setiap aturan khusus, seperti Ra Repa, La Lenga, dan penempatan tengenan, bekerja otomatis secara langsung.",
+			presetsLabel: "Contoh Cepat",
+			syllablesLabel: "Susunan Suku Kata",
+			addSyllable: "Tambah Suku Kata",
+			removeSyllable: "Hapus",
+			clearAll: "Ulang",
+			previewLabel: "Hasil Rangkaian Aksara Bali",
+			phoneticLabel: "Analogi Bunyi Harian",
+			breakdownLabel: "Bedah Suku Kata",
+			rulesInfoLabel: "Info Aturan Aktif",
+			noRulesActive: "Tidak ada substitusi khusus pada kombinasi ini. Semua tanda mengikuti kaidah dasar.",
+			wianjanaPanelTitle: "1. Pilih Aksara Wianjana",
+			suaraPanelTitle: "2. Pilih Pengangge Suara (Vokal)",
+			tengenanPanelTitle: "3. Pilih Pengangge Tengenan (Mati)",
+			scopeTitle: "Catatan Ruang Lingkup Pemula",
+			scopeBody: "Lab ini dirancang khusus untuk kaidah Pasang Aksara tingkat dasar (1–3 suku kata tanpa gantungan/gempelan). Oleh karena itu, cecek (-ng), bisah (-h), dan adeg-adeg dibatasi hanya pada suku kata terakhir, sementara surang (-r) bebas di tengah maupun akhir.",
+			maxSyllablesNote: "Maksimal 3 suku kata per kata.",
+			openFullLab: "Buka Lab Penuh"
+		},
+		chapterUi: {
+			backToMap: "Kembali ke Peta Lontar",
+			nextChapter: "Lanjut ke Bilah Berikutnya",
+			prevChapter: "Bilah Sebelumnya",
+			goToFinalQuiz: "Lanjut ke Ujian Lontar (Bilah 04)",
+			completedBadge: "Bab Selesai",
+			phoneticLabel: "Pelafalan",
+			exampleLabel: "Contoh",
+			chapterIndicator: "Bilah",
+			coreMaterialHeading: "Pematerian Inti",
+			implementationHeading: "Penerapan Ruang Publik Bali",
+			labMiniBadge: "Lab Mini Interaktif"
+		},
+		quizUi: {
+			questionOf: "Soal {current} dari {total}",
+			checkAnswer: "Periksa Jawaban",
+			nextQuestion: "Soal Berikutnya",
+			finishQuiz: "Selesaikan Kuis",
+			retryQuiz: "Ulangi Kuis",
+			inputPlaceholder: "Ketik cara bacanya dalam huruf Latin...",
+			correctFeedback: "Tepat sekali!",
+			incorrectFeedback: "Belum tepat, mari lihat penjelasannya:",
+			hintLabel: "Petunjuk",
+			scoreLabel: "Skor",
+			chapterCompletedToast: "Bilah ini ditandai selesai dan tersimpan di perambanmu.",
+			chapterQuizDoneHeading: "Kuis Bilah Selesai",
+			wrongReviewHeading: "Tinjauan Soal yang Belum Tepat",
+			yourAnswerLabel: "Jawabanmu",
+			correctAnswerLabel: "Jawaban Benar",
+			noMistakes: "Sempurna! Tidak ada jawaban yang keliru pada evaluasi ini.",
+			totalScoreLabel: "Skor Akhir",
+			emptyAnswerWarning: "Silakan pilih atau ketik jawaban terlebih dahulu."
+		},
+		examUi: {
+			startExam: "Mulai Ujian Lontar",
+			examInProgress: "Mode Ujian Aktif: Referensi Wianjana & tautan Lab Aksara dikunci sementara.",
+			diagnosticHeading: "Diagnostik Penguasaan Per Kategori",
+			diagnosticSubheading: "Lihat penguasaanmu pada Bilah 01 (Wianjana), Bilah 02 (Pengangge Suara), dan Bilah 03 (Pengangge Tengenan) lengkap dengan tautan ulang cepat.",
+			masteryBadge: "Kuasai",
+			needsReviewBadge: "Perlu Ulasan",
+			reviewSectionAction: "Ulas Materi",
+			retakeExam: "Ulangi Ujian Lontar",
+			backToLontar: "Kembali ke Peta Lontar",
+			exitExam: "Keluar Ujian"
+		},
+		floatingWianjana: {
+			buttonLabel: "WIANJANA",
+			panelTitle: "Referensi 18 Aksara Wianjana",
+			panelSubtitle: "Setiap aksara dasar otomatis membawa vokal 'a' (Ha–Na–Ca–Ra–Ka hingga Nya).",
+			closeLabel: "Tutup panel Wianjana"
+		},
+		footer: {
+			credit: "Navaksara · Lab Belajar Interaktif Aksara Bali untuk Lomba Web Internasional IDN Bogor.",
+			storageNote: "Bahasa, pilihan level, progres (0/4), dan skor kuis tersimpan lokal di perangkatmu."
+		}
+	},
+	history: {
+		eyebrow: "01 · SEJARAH & PERAN BUDAYA",
+		heading: "Dari Tanah Liat hingga Layar Digital",
+		subheading: "Lebih dari seribu tahun Aksara Bali terus 'berganti raga' mengikuti media tulisnya, namun tetap menyimpan dua peran utama dalam kehidupan masyarakat Bali.",
+		dualRoles: {
+			secularTitle: "Peran Sehari-hari (Profan)",
+			secularDescription: "Mencatat surat menyurat, karya sastra, aturan adat desa (awig-awig), serta papan nama ruang publik di Bali.",
+			sacredTitle: "Peran Suci (Sakral)",
+			sacredDescription: "Menuliskan mantra, doa, lontar usada (pengobatan tradisional), serta aksara suci dalam upacara Hindu Bali."
+		},
+		inherentVowelTitle: "Rahasia Bunyi Bawaan 'a'",
+		inherentVowelNote: "Berbeda dari huruf Latin yang mati, setiap huruf dasar Aksara Bali otomatis berbunyi 'a' (seperti ha, na, ca), lalu diubah menjadi i, u, é, o, e atau dimatikan lewat tanda kecil di sekitarnya.",
+		eraCountLabel: "ERA",
+		artifactLabel: "Bukti Kunci",
+		significanceLabel: "Makna Sejarah",
+		prevEraLabel: "Era Sebelumnya",
+		nextEraLabel: "Era Berikutnya",
+		eras: [
+			{
+				id: "era-1",
+				index: "01",
+				period: "Abad ke-8 M",
+				title: "Jejak Awal di Cetakan Tanah Liat",
+				summary: "Berawal dari pengaruh aksara India kuno (Pallawa dan Pra-Nagari). Bukti tulis paling awal di Bali ditemukan pada cetakan tanah liat kecil (stupika) di Pejeng, Gianyar yang memuat mantra Buddha.",
+				keyArtifact: "Stupika Tanah Liat Pejeng, Gianyar",
+				significance: "Menandai hadirnya tradisi tulis awal di Bali sejak abad ke-8 Masehi.",
+				image: "/images/history/01-stupika-pejeng.jpg",
+				imageAlt: "Cetakan tanah liat stupika kuno Pejeng abad ke-8",
+				credit: "Ilustrasi arsip editorial · Navaksara"
+			},
+			{
+				id: "era-2",
+				index: "02",
+				period: "Abad ke-9–10 M",
+				title: "Aksara Bali Kuno di Atas Batu",
+				summary: "Prasasti Sukawana A I (882 M) menjadi bukti tertua berangka tahun. Lalu Prasasti Blanjong (913/914 M) terkenal memakai tulis silang: bahasa Bali Kuno berhuruf Pra-Nagari dan Sanskerta berhuruf Bali Kuno.",
+				keyArtifact: "Prasasti Sukawana A I (882 M) & Blanjong (913/914 M)",
+				significance: "Membuktikan literasi dwibahasa di atas batu pada awal sejarah Bali.",
+				image: "/images/history/02-prasasti-blanjong.jpg",
+				imageAlt: "Tugu batu prasasti kuno gaya Blanjong di Sanur",
+				credit: "Ilustrasi arsip editorial · Navaksara"
+			},
+			{
+				id: "era-3",
+				index: "03",
+				period: "Abad ke-11–15 M",
+				title: "Lengkung Membulat di Daun Lontar",
+				summary: "Saat media beralih dari batu ke daun lontar, bentuk aksara berubah membulat agar serat daun tidak mudah sobek ketika digores pisau kecil (pengrupak).",
+				keyArtifact: "Naskah Daun Lontar & Pisau Pengrupak",
+				significance: "Sifat fisik daun lontar melahirkan estetika lengkung khas Aksara Bali.",
+				image: "/images/history/03-lontar-pengrupak.jpg",
+				imageAlt: "Naskah daun lontar dan pisau pengrupak di atas meja kayu",
+				credit: "Ilustrasi arsip editorial · Navaksara"
+			},
+			{
+				id: "era-4",
+				index: "04",
+				period: "1874–1928",
+				title: "Cetak Logam & Gedong Kirtya",
+				summary: "Aksara Bali mulai dicetak memakai huruf logam (kamus Van der Tuuk, 1897) dan ribuan lontar diselamatkan lewat berdirinya perpustakaan Gedong Kirtya di Singaraja (1928).",
+				keyArtifact: "Kamus Van der Tuuk (1897) & Gedong Kirtya (1928)",
+				significance: "Menyelamatkan ribuan naskah klasik di tengah meluasnya huruf Latin.",
+				image: "/images/history/04-gedong-kirtya.jpg",
+				imageAlt: "Rak arsip cakepan lontar di ruang baca heritage Bali",
+				credit: "Ilustrasi arsip editorial · Navaksara"
+			},
+			{
+				id: "era-5",
+				index: "05",
+				period: "1957–Kini",
+				title: "Unicode & Ruang Publik Modern",
+				summary: "Pasang Aksara terus diselaraskan lewat Pasamuhan Agung (1957–2023), hadir di Unicode 5.0 (2006) setelah Bali Simbar (1996), dan diwajibkan tampil di ruang publik melalui Pergub Bali No. 80 Tahun 2018.",
+				keyArtifact: "Unicode 5.0 (2006) & Pergub Bali No. 80/2018",
+				significance: "Menjamin Aksara Bali tetap hidup di gawai modern dan jalanan Bali.",
+				image: "/images/history/05-ruang-publik-digital.jpg",
+				imageAlt: "Plakat nama jalan berarsitektur batu Bali masa kini",
+				credit: "Ilustrasi arsip editorial · Navaksara"
+			}
+		],
+		publicExamples: [
+			{
+				id: "sign-1",
+				title: "Papan Nama Pasar Tradisional",
+				location: "Denpasar, Bali",
+				balineseText: "ᬧᬲᬃ ᬩᬤᬸᬂ",
+				latinText: "Pasar Badung",
+				context: "Ikon pasar rakyat kota Denpasar",
+				note: "Memakai surang (-r) pada 'Pasar' serta suku (-u) dan cecek (-ng) pada 'Badung'."
+			},
+			{
+				id: "sign-2",
+				title: "Papan Nama Kawasan Pura",
+				location: "Karangasem, Bali",
+				balineseText: "ᬧᬸᬭ ᬩᭂᬲᬓᬶᬄ",
+				latinText: "Pura Besakih",
+				context: "Penanda kompleks pura dan cagar budaya",
+				note: "Memakai suku (u), pepet (e lemah), ulu (i), dan bisah (-h) pada akhir 'Besakih'."
+			},
+			{
+				id: "sign-3",
+				title: "Papan Nama Fasilitas Kesehatan",
+				location: "Ruang Publik Bali",
+				balineseText: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
+				latinText: "Rumah Sakit",
+				context: "Penerapan bisah (-h) & adeg-adeg",
+				note: "Ulu (i) dipasang di 'ki', lalu adeg-adeg mematikan huruf 't' polos di akhir."
+			},
+			{
+				id: "sign-4",
+				title: "Papan Nama Sekolah Dasar",
+				location: "Lingkungan Pendidikan Bali",
+				balineseText: "ᬲᭂᬓᭀᬮᬄ ᬤᬲᬃ",
+				latinText: "Sekolah Dasar",
+				context: "Implementasi Pergub Bali No. 80/2018",
+				note: "Memadukan pepet (e), taleng tedong (o), bisah (-h), dan surang (-r)."
+			}
+		]
+	},
+	blades: [
+		{
+			id: 1,
+			number: "01",
+			slug: "/bab/wianjana",
+			title: "Tata-Titi & 18 Wianjana",
+			subtitle: "Huruf dasar dengan vokal bawaan 'a'",
+			estimatedMinutes: 6,
+			recommendedFor: ["beginner"],
+			badgeLabel: "Bilah 01 · Huruf Dasar",
+			shortDescription: "Pahami 3 aturan tulis dasar, tanda carik siki/kalih, dan rangkai 18 aksara Wianjana.",
+			accentGlyphs: "ᬳ ᬦ ᬘ ᬭ ᬓ"
+		},
+		{
+			id: 2,
+			number: "02",
+			slug: "/bab/pengangge-suara",
+			title: "Pengangge Suara",
+			subtitle: "Mengubah bunyi vokal menjadi i, u, é, o, e",
+			estimatedMinutes: 7,
+			recommendedFor: ["beginner", "intermediate"],
+			badgeLabel: "Bilah 02 · Tanda Vokal",
+			shortDescription: "Kuasai ulu, suku, taleng, taleng tedong, pepet, serta Ra Repa (ᬋ) & La Lenga (ᬍ).",
+			accentGlyphs: "ᬓᬶ ᬓᬸ ᬓᬾ ᬓᭀ ᬓᭂ"
+		},
+		{
+			id: 3,
+			number: "03",
+			slug: "/bab/pengangge-tengenan",
+			title: "Pengangge Tengenan",
+			subtitle: "Menutup suku kata dengan -r, -ng, -h & mati",
+			estimatedMinutes: 8,
+			recommendedFor: ["intermediate"],
+			badgeLabel: "Bilah 03 · Konsonan Mati",
+			shortDescription: "Pelajari surang, cecek, bisah, dan adeg-adeg beserta batasan posisi tengah vs akhir kata.",
+			accentGlyphs: "ᬓᬂ ᬓᬃ ᬓᬄ ᬓ᭄"
+		},
+		{
+			id: 4,
+			number: "04",
+			slug: "/ujian",
+			title: "Ujian Lontar",
+			subtitle: "Evaluasi menyeluruh & diagnostik per kategori",
+			estimatedMinutes: 6,
+			recommendedFor: ["explorer"],
+			badgeLabel: "Bilah 04 · Evaluasi Akhir",
+			shortDescription: "10 soal campuran lintas Bilah 01–03 (Wianjana, Suara, Tengenan) dan papan nama ruang publik Bali.",
+			accentGlyphs: "᭞ ᭟"
+		}
+	],
+	chapters: {
+		wianjana: {
+			id: 1,
+			slug: "wianjana",
+			title: "Tata-Titi Penulisan & 18 Wianjana",
+			subtitle: "Menguasai vokal inheren 'a', tulis mengalir tanpa spasi kata, dan kerangka Ha–Nya.",
+			tataTitiHeading: "3 Prinsip Tata-Titi Penulisan",
+			tataTitiIntro: "Sebelum merangkai kata, perhatikan tiga kebiasaan utama yang membedakan tulisan Aksara Bali dari huruf Latin.",
+			writingRules: [
+				{
+					id: "rule-1",
+					title: "Setiap Huruf Sudah Berbunyi 'a'",
+					description: "Aksara dasar (lagna) tidak pernah mati sendiri. Huruf ᬫ otomatis dibaca 'ma', bukan 'm'.",
+					highlightGlyph: "ᬫ",
+					example: {
+						glyph: "ᬫᬢ",
+						latin: "mata",
+						explanation: "ᬫ (ma) + ᬢ (ta) → mata."
+					}
+				},
+				{
+					id: "rule-2",
+					title: "Tulis Mengalir Tanpa Spasi",
+					description: "Secara tradisional aksara ditulis berangkai rapat (*nyejeh*). Dalam materi pemula, spasi bantu tetap ditampilkan agar mudah dibaca.",
+					highlightGlyph: "ᬳᬦ",
+					example: {
+						glyph: "ᬓᬘᬫᬢ",
+						latin: "kacamata",
+						explanation: "Empat suku kata dirangkai langsung."
+					}
+				},
+				{
+					id: "rule-3",
+					title: "Tanda Baca Carik Siki & Kalih",
+					description: "Aksara Bali tidak memakai koma/titik Latin. Jeda singkat ditulis ᭞ (*carik siki*) dan akhir kalimat ditulis ᭟ (*carik kalih*).",
+					highlightGlyph: "᭞ ᭟",
+					example: {
+						glyph: "ᬫᬢ᭟",
+						latin: "Mata.",
+						explanation: "Ditutup dengan carik kalih."
+					}
+				}
+			],
+			wianjanaHeading: "Mekanisme Inti: Latin vs Aksara Bali",
+			wianjanaIntro: "Satu simbol Aksara Bali meringkas konsonan sekaligus vokal 'a' di dalamnya.",
+			coreMechanism: {
+				title: "Perbandingan Satu Suku Kata",
+				latinComparison: "Huruf 'm' dan 'a' harus ditulis terpisah agar dapat dibaca 'ma'.",
+				balineseComparison: "Cukup satu aksara ᬫ untuk mewakili suku kata utuh 'ma'."
+			},
+			labHeading: "Lab Mini Wianjana",
+			labIntro: "Pilih 1–3 aksara dasar di bawah ini untuk melihat cara suku kata dirangkai menjadi kata utuh.",
+			examplesHeading: "Contoh Kata Wianjana Polos",
+			examples: [
+				{
+					glyph: "ᬫᬢ",
+					latin: "mata",
+					breakdown: "ma + ta",
+					meaning: "mata"
+				},
+				{
+					glyph: "ᬗᬩ",
+					latin: "ngaba",
+					breakdown: "nga + ba",
+					meaning: "membawa"
+				},
+				{
+					glyph: "ᬓᬘᬫᬢ",
+					latin: "kacamata",
+					breakdown: "ka + ca + ma + ta",
+					meaning: "kacamata"
+				}
+			],
+			publicSignsHeading: "Jejak Aksara di Ruang Publik Bali",
+			publicSignsIntro: "Wianjana menjadi fondasi seluruh papan nama jalan dan fasilitas umum di Bali.",
+			quizHeading: "Kuis Bilah 01 · Wianjana",
+			quizIntro: "Jawab 3 soal berikut untuk menandai Bilah 01 selesai.",
+			quiz: [
+				{
+					id: "w-q1",
+					type: "multiple-choice",
+					chapterId: 1,
+					diagnosticCategory: "wianjana",
+					prompt: "Mengapa aksara tunggal ᬫ langsung dibaca 'ma' tanpa tambahan huruf vokal?",
+					promptGlyph: "ᬫ",
+					options: [
+						"Karena vokal inheren 'a' sudah melekat pada setiap Wianjana polos",
+						"Karena huruf vokal 'a' dihilangkan dalam bahasa Bali",
+						"Karena hanya kata satu suku kata yang boleh berakhiran 'a'",
+						"Karena ᬫ adalah singkatan dari kata 'mata'"
+					]
+				},
+				{
+					id: "w-q2",
+					type: "multiple-choice",
+					chapterId: 1,
+					diagnosticCategory: "wianjana",
+					prompt: "Tanda baca manakah yang berfungsi sebagai titik (akhir kalimat) pada Aksara Bali?",
+					options: [
+						"Carik siki (᭞)",
+						"Carik kalih (᭟)",
+						"Ulu",
+						"Bisah"
+					]
+				},
+				{
+					id: "w-q3",
+					type: "reading",
+					chapterId: 1,
+					diagnosticCategory: "wianjana",
+					prompt: "Bacalah kata Wianjana polos berikut:",
+					balinesePrompt: "ᬓᬘᬫᬢ᭟",
+					meaning: "kacamata",
+					hint: "Gabungkan ka + ca + ma + ta (tanpa tanda vokal tambahan)."
+				}
+			]
+		},
+		"pengangge-suara": {
+			id: 2,
+			slug: "pengangge-suara",
+			title: "Pemakaian Pengangge Suara",
+			subtitle: "Mengubah vokal bawaan 'a' menjadi i, u, é, o, dan e dengan kaidah yang tepat.",
+			introHeading: "Cara Kerja Pengangge Suara",
+			introParagraphs: ["Pengangge Suara ('pakaian suara') dipasang di sekitar huruf Wianjana untuk mengganti vokal inheren 'a' menjadi i, u, é, o, atau e lemah."],
+			signsHeading: "Enam Bunyi Vokal Dasar",
+			signs: [
+				{
+					id: "a",
+					name: "Lagna (Polos)",
+					sound: "a",
+					glyph: "",
+					unicode: "Polos",
+					position: "Tanpa tanda",
+					description: "Berbunyi 'a' seperti pada 'mata'.",
+					sampleOnKa: {
+						glyph: "ᬓ",
+						latin: "ka"
+					},
+					examples: [{
+						glyph: "ᬫᬢ",
+						latin: "mata",
+						meaning: "mata"
+					}]
+				},
+				{
+					id: "i",
+					name: "Ulu",
+					sound: "i",
+					glyph: "ᬶ",
+					unicode: "U+1B36",
+					position: "Di atas huruf",
+					description: "Berbunyi 'i' seperti pada 'padi'.",
+					sampleOnKa: {
+						glyph: "ᬓᬶ",
+						latin: "ki"
+					},
+					examples: [{
+						glyph: "ᬧᬤᬶ",
+						latin: "padi",
+						meaning: "padi"
+					}]
+				},
+				{
+					id: "u",
+					name: "Suku",
+					sound: "u",
+					glyph: "ᬸ",
+					unicode: "U+1B38",
+					position: "Di bawah huruf",
+					description: "Berbunyi 'u' seperti pada 'guru'.",
+					sampleOnKa: {
+						glyph: "ᬓᬸ",
+						latin: "ku"
+					},
+					examples: [{
+						glyph: "ᬕᬸᬭᬸ",
+						latin: "guru",
+						meaning: "guru"
+					}]
+				},
+				{
+					id: "e_taleng",
+					name: "Taleng",
+					sound: "é",
+					glyph: "ᬾ",
+					unicode: "U+1B3E",
+					position: "Di kiri huruf",
+					description: "Berbunyi 'é' tegas seperti pada 'saté'.",
+					sampleOnKa: {
+						glyph: "ᬓᬾ",
+						latin: "ké"
+					},
+					examples: [{
+						glyph: "ᬲᬢᬾ",
+						latin: "saté",
+						meaning: "sate"
+					}]
+				},
+				{
+					id: "o",
+					name: "Taleng Tedong",
+					sound: "o",
+					glyph: "ᭀ",
+					unicode: "U+1B40",
+					position: "Mengapit kiri–kanan",
+					description: "Berbunyi 'o' seperti pada 'kopi', mengapit sisi kiri dan kanan aksara.",
+					sampleOnKa: {
+						glyph: "ᬓᭀ",
+						latin: "ko"
+					},
+					examples: [{
+						glyph: "ᬓᭀᬧᬶ",
+						latin: "kopi",
+						meaning: "kopi"
+					}]
+				},
+				{
+					id: "e_pepet",
+					name: "Pepet",
+					sound: "e",
+					glyph: "ᭂ",
+					unicode: "U+1B42",
+					position: "Di atas huruf",
+					description: "Berbunyi 'e' lemah seperti pada 'peta' atau 'meli'.",
+					sampleOnKa: {
+						glyph: "ᬓᭂ",
+						latin: "ke"
+					},
+					examples: [{
+						glyph: "ᬫᭂᬮᬶ",
+						latin: "meli",
+						meaning: "membeli"
+					}]
+				}
+			],
+			specialCharactersNote: {
+				title: "Pengecualian Wajib: Ra Repa & La Lenga",
+				description: "Huruf ᬭ (ra) dan ᬮ (la) dilarang memakai pepet. Keduanya otomatis diganti huruf khusus berikut:",
+				raRepa: {
+					glyph: "ᬋ",
+					name: "Ra Repa",
+					unicode: "U+1B0B",
+					example: {
+						glyph: "ᬋᬕ",
+						latin: "rega",
+						meaning: "harga"
+					}
+				},
+				laLenga: {
+					glyph: "ᬍ",
+					name: "La Lenga",
+					unicode: "U+1B0D",
+					example: {
+						glyph: "ᬍᬕ",
+						latin: "lega",
+						meaning: "lega"
+					}
+				}
+			},
+			rulesHeading: "4 Aturan Wajib Pengangge Suara",
+			rules: [
+				{
+					number: 1,
+					title: "Larangan Pepet pada Ra (ᬭ) & La (ᬮ)",
+					description: "Gunakan Ra Repa (ᬋ) untuk 're' dan La Lenga (ᬍ) untuk 'le'.",
+					examples: [{
+						glyph: "ᬋᬕ",
+						latin: "rega",
+						meaning: "harga"
+					}, {
+						glyph: "ᬍᬕ",
+						latin: "lega",
+						meaning: "lega"
+					}]
+				},
+				{
+					number: 2,
+					title: "Akhiran 'e' pada Kata Terbuka Tetap Polos",
+					description: "Kata seperti bapa, lima, teka, dan sega tetap ditulis polos tanpa pepet di akhir.",
+					examples: [{
+						glyph: "ᬮᬶᬫ",
+						latin: "lima",
+						meaning: "terucap lime"
+					}, {
+						glyph: "ᬢᭂᬓ",
+						latin: "teka",
+						meaning: "terucap teke"
+					}]
+				},
+				{
+					number: 3,
+					title: "Bedakan Taleng ('é') & Pepet ('e')",
+					description: "Ucapkan perlahan: pada 'gedé', suku 'ge-' memakai pepet (ᬕᭂ) dan '-dé' memakai taleng (ᬤᬾ).",
+					examples: [{
+						glyph: "ᬕᭂᬤᬾ",
+						latin: "gedé",
+						meaning: "besar"
+					}]
+				},
+				{
+					number: 4,
+					title: "Jangan Tumpuk Dua Pengangge Suara",
+					description: "Sisipkan ya (ᬬ) setelah 'i' (biu → ᬩᬶᬬᬸ) dan wa (ᬯ) setelah 'u' (tua → ᬢᬸᬯ).",
+					examples: [{
+						glyph: "ᬩᬶᬬᬸ",
+						latin: "biu (biyu)",
+						meaning: "pisang"
+					}, {
+						glyph: "ᬢᬸᬯ",
+						latin: "tua (tuwa)",
+						meaning: "tua"
+					}]
+				}
+			],
+			labHeading: "Lab Mini Pengangge Suara",
+			labIntro: "Coba pasangkan huruf ra (ᬭ) atau la (ᬮ) dengan pepet (e) untuk melihat substitusi otomatisnya!",
+			examplesHeading: "Contoh Kata Ber-pengangge Suara",
+			examples: [
+				{
+					glyph: "ᬧᬤᬶ",
+					latin: "padi",
+					meaning: "ulu (i)"
+				},
+				{
+					glyph: "ᬕᬸᬭᬸ",
+					latin: "guru",
+					meaning: "suku (u)"
+				},
+				{
+					glyph: "ᬲᬢᬾ",
+					latin: "saté",
+					meaning: "taleng (é)"
+				},
+				{
+					glyph: "ᬓᭀᬧᬶ",
+					latin: "kopi",
+					meaning: "taleng tedong (o)"
+				},
+				{
+					glyph: "ᬋᬕ",
+					latin: "rega",
+					meaning: "ra repa (re)"
+				},
+				{
+					glyph: "ᬍᬕ",
+					latin: "lega",
+					meaning: "la lenga (le)"
+				}
+			],
+			publicSignsHeading: "Pengangge Suara pada Papan Nama Publik",
+			publicSignsIntro: "Perhatikan bagaimana ulu, suku, pepet, dan taleng tedong menghidupkan papan nama nyata di Bali.",
+			quizHeading: "Kuis Bilah 02 · Pengangge Suara",
+			quizIntro: "Jawab 5 soal berikut untuk menandai Bilah 02 selesai.",
+			quiz: [
+				{
+					id: "s-q1",
+					type: "multiple-choice",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Kata 'gedé' memakai bunyi 'e' lemah di awal dan 'é' tegas di akhir. Penulisan yang tepat adalah...",
+					options: [
+						"ᬕᬾᬤᬾ",
+						"ᬕᭂᬤᭂ",
+						"ᬕᬾᬤᭂ",
+						"ᬕᭂᬤᬾ"
+					]
+				},
+				{
+					id: "s-q2",
+					type: "multiple-choice",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Pengganti wajib untuk bunyi 're' dan 'le' lemah adalah...",
+					options: [
+						"Taleng & pepet",
+						"Ra repa (ᬋ) & La lenga (ᬍ)",
+						"Ulu & suku",
+						"Cecek & surang"
+					]
+				},
+				{
+					id: "s-q3",
+					type: "multiple-choice",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Tanda pengangge suara yang mengapit kiri dan kanan aksara untuk mengubah vokal menjadi 'o' (seperti pada kata 'kopi' ᬓᭀᬧᬶ) adalah...",
+					promptGlyph: "ᬓᭀ",
+					options: [
+						"Taleng Tedong",
+						"Ulu",
+						"Pepet",
+						"Adeg-Adeg"
+					]
+				},
+				{
+					id: "s-q4",
+					type: "reading",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Bacalah kalimat ber-pengangge suara berikut:",
+					balinesePrompt: "ᬳᬶᬩᬸ ᬫᭂᬮᬶ ᬩᬶᬬᬸ᭟",
+					meaning: "Ibu membeli pisang.",
+					hint: "Perhatikan pepet pada ᬫᭂ (me) dan sisipan ya pada ᬩᬶᬬᬸ (biu)."
+				},
+				{
+					id: "s-q5",
+					type: "reading",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Bacalah kalimat berikut ke dalam huruf Latin:",
+					balinesePrompt: "ᬲᭀᬭᬾ ᬩᬧ ᬫᭂᬮᬶ ᬮᬾᬮᬾ᭟",
+					meaning: "Sore hari ayah membeli ikan lele.",
+					hint: "Kata pertama memakai taleng tedong (o) dan taleng (é)."
+				}
+			]
+		},
+		"pengangge-tengenan": {
+			id: 3,
+			slug: "pengangge-tengenan",
+			title: "Pemakaian Pengangge Tengenan",
+			subtitle: "Menutup suku kata dengan surang, cecek, bisah, dan tanda pemati adeg-adeg.",
+			introHeading: "Cara Kerja Pengangge Tengenan",
+			introParagraphs: ["Jika Pengangge Suara mengganti bunyi vokal 'a', maka Pengangge Tengenan mencabut vokal 'a' untuk menutup suku kata dengan konsonan mati."],
+			generalRulesHeading: "2 Prinsip Utama Sebelum Memasang Tengenan",
+			generalRules: [{
+				id: "t-gen-1",
+				title: "Gunakan Tanda Khusus untuk -ng, -r, -h",
+				description: "Jangan menulis huruf ᬗ, ᬭ, atau ᬳ + adeg-adeg. Pasangkan langsung cecek, surang, atau bisah.",
+				example: {
+					glyph: "ᬧᬲᬃ",
+					latin: "pasar",
+					explanation: "Memakai surang (-r) di atas ᬲ."
+				}
+			}, {
+				id: "t-gen-2",
+				title: "Jangan Pasang Vokal di Huruf Ber-adeg-adeg",
+				description: "Konsonan terakhir ber-adeg-adeg sudah mati total vokalnya sehingga tidak boleh menerima ulu, suku, taleng, atau pepet.",
+				example: {
+					glyph: "ᬲᬓᬶᬢ᭄",
+					latin: "sakit",
+					explanation: "Ulu dipasang di ᬓ (ki), adeg-adeg di ᬢ polos (t)."
+				}
+			}],
+			signsHeading: "4 Tanda Pengangge Tengenan",
+			signs: [
+				{
+					id: "r",
+					name: "Surang",
+					sound: "-r",
+					glyph: "ᬃ",
+					unicode: "U+1B03",
+					position: "Tengah & Akhir Kata",
+					description: "Paling fleksibel, bisa dipasang di suku kata tengah maupun akhir.",
+					sampleOnKa: {
+						glyph: "ᬓᬃ",
+						latin: "kar"
+					},
+					examples: [{
+						glyph: "ᬧᬲᬃ",
+						latin: "pasar"
+					}, {
+						glyph: "ᬓᬸᬃᬲᬶ",
+						latin: "kursi"
+					}]
+				},
+				{
+					id: "ng",
+					name: "Cecek",
+					sound: "-ng",
+					glyph: "ᬂ",
+					unicode: "U+1B02",
+					position: "Hanya Akhir Kata",
+					description: "Khusus bunyi sengau -ng di akhir kata.",
+					sampleOnKa: {
+						glyph: "ᬓᬂ",
+						latin: "kang"
+					},
+					examples: [{
+						glyph: "ᬩᬯᬂ",
+						latin: "bawang"
+					}]
+				},
+				{
+					id: "h",
+					name: "Bisah",
+					sound: "-h",
+					glyph: "ᬄ",
+					unicode: "U+1B04",
+					position: "Hanya Akhir Kata",
+					description: "Khusus bunyi napas -h di akhir kata.",
+					sampleOnKa: {
+						glyph: "ᬓᬄ",
+						latin: "kah"
+					},
+					examples: [{
+						glyph: "ᬲᬯᬄ",
+						latin: "sawah"
+					}]
+				},
+				{
+					id: "adeg",
+					name: "Adeg-adeg",
+					sound: "mati",
+					glyph: "᭄",
+					unicode: "U+1B44",
+					position: "Hanya Akhir Kata",
+					description: "Mematikan konsonan selain -ng, -r, -h di akhir kata/kalimat.",
+					sampleOnKa: {
+						glyph: "ᬓ᭄",
+						latin: "k"
+					},
+					examples: [{
+						glyph: "ᬓᬧᬮ᭄",
+						latin: "kapal"
+					}]
+				}
+			],
+			perSignRulesHeading: "Ringkasan Posisi Penulisan",
+			perSignRules: [
+				{
+					number: 1,
+					title: "Surang (-r): Tengah & Akhir",
+					description: "Dapat dipakai pada kata seperti kursi (ᬓᬸᬃᬲᬶ) maupun pasar (ᬧᬲᬃ)."
+				},
+				{
+					number: 2,
+					title: "Cecek (-ng): Wajib Akhir",
+					description: "Hanya di akhir kata pada kaidah dasar (contoh: bawang ᬩᬯᬂ)."
+				},
+				{
+					number: 3,
+					title: "Bisah (-h): Wajib Akhir",
+					description: "Hanya di akhir kata pada kaidah dasar (contoh: sawah ᬲᬯᬄ)."
+				},
+				{
+					number: 4,
+					title: "Adeg-adeg (mati): Wajib Akhir",
+					description: "Mematikan konsonan akhir kata mandiri atau ujung kalimat (contoh: kapal ᬓᬧᬮ᭄)."
+				}
+			],
+			beginnerScopeNote: "Catatan ruang lingkup pemula: untuk mematikan konsonan di tengah kata (seperti 'bakti' atau 'pantai') diperlukan materi lanjutan gantungan dan gempelan.",
+			labHeading: "Lab Mini Pengangge Tengenan",
+			labIntro: "Coba pilih cecek (-ng), bisah (-h), atau adeg-adeg lalu tekan 'Tambah Suku Kata' untuk melihat pengaman aturannya.",
+			examplesHeading: "Contoh Kata Ber-tengenan",
+			examples: [
+				{
+					glyph: "ᬧᬲᬃ",
+					latin: "pasar",
+					meaning: "surang (-r)"
+				},
+				{
+					glyph: "ᬲᬯᬄ",
+					latin: "sawah",
+					meaning: "bisah (-h)"
+				},
+				{
+					glyph: "ᬓᬧᬮ᭄",
+					latin: "kapal",
+					meaning: "adeg-adeg (-l)"
+				},
+				{
+					glyph: "ᬩᬮᬂ",
+					latin: "balang",
+					meaning: "cecek (-ng)"
+				}
+			],
+			publicSignsHeading: "Tengenan pada Papan Nama Publik",
+			publicSignsIntro: "Amati bagaimana papan nama fasilitas umum di Bali memakai surang, cecek, bisah, dan adeg-adeg.",
+			quizHeading: "Kuis Bilah 03 · Pengangge Tengenan",
+			quizIntro: "Jawab 5 soal berikut untuk menandai Bilah 03 selesai.",
+			quiz: [
+				{
+					id: "t-q1",
+					type: "multiple-choice",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Mengapa kata 'pasar' dan 'sawah' ditulis ᬧᬲᬃ dan ᬲᬯᬄ, bukan memakai adeg-adeg?",
+					options: [
+						"Karena adeg-adeg hanya untuk kata tiga suku kata",
+						"Karena -ng, -r, dan -h sudah memiliki tanda khusus (cecek, surang, bisah)",
+						"Karena ra dan ha tidak boleh dipakai di Bali",
+						"Karena adeg-adeg hanya dipakai di awal kata"
+					]
+				},
+				{
+					id: "t-q2",
+					type: "multiple-choice",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Urutan baca yang tepat untuk keempat kata berikut adalah...",
+					promptGlyph: "ᬲᬯᬂ · ᬲᬯᬃ · ᬲᬯᬄ · ᬲᬯᬦ᭄",
+					options: [
+						"sawar · sawang · sawah · sawan",
+						"sawang · sawah · sawar · sawan",
+						"sawang · sawar · sawah · sawan",
+						"sawah · sawar · sawang · sawan"
+					]
+				},
+				{
+					id: "t-q3",
+					type: "reading",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Bacalah kalimat ber-pengangge tengenan berikut:",
+					balinesePrompt: "ᬩᬧ ᬓ ᬧᬲᬃ ᬗᬩ ᬩᬯᬂ᭟",
+					meaning: "Ayah pergi ke pasar membawa bawang.",
+					hint: "Perhatikan surang (-r) pada 'pasar' dan cecek (-ng) pada 'bawang'."
+				},
+				{
+					id: "t-q4",
+					type: "reading",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Bacalah kalimat ber-pengangge tengenan berikut:",
+					balinesePrompt: "ᬕᬚᬄ ᬗᬫᬄ ᬧᬤᬂ ᬳᬮᬲ᭄᭟",
+					meaning: "Gajah memakan rumput hutan.",
+					hint: "Dua kata pertama ditutup bisah (-h), kata ketiga cecek (-ng), kata keempat adeg-adeg (-s)."
+				},
+				{
+					id: "t-q5",
+					type: "reading",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Bacalah kalimat ber-pengangge tengenan berikut:",
+					balinesePrompt: "ᬯᬃᬕ ᬲᬩᬃ ᬜᬕ ᬧᬕᬃ ᬢᬫᬦ᭄᭟",
+					meaning: "Warga dengan sabar menjaga pagar taman.",
+					hint: "Surang muncul di tengah kata 'warga' dan di akhir 'sabar' serta 'pagar'."
+				}
+			]
+		}
+	},
+	finalQuiz: {
+		id: 4,
+		title: "Ujian Lontar",
+		subtitle: "Evaluasi menyeluruh Bilah 01–03 (Wianjana, Pengangge Suara, Tengenan) dan Papan Nama Ruang Publik Bali.",
+		introHeading: "Saatnya Menguji Ketajaman Membacamu",
+		introDescription: "10 soal campuran lintas kategori. Selama ujian berlangsung, panel referensi Wianjana disembunyikan dan tautan Lab Aksara di navigasi dikunci sementara agar hasil evaluasimu objektif.",
+		examModeNotice: "Mode Ujian aktif selama soal dikerjakan. Setelah selesai, seluruh akses kembali terbuka dan diagnostik per kategori langsung tampil.",
+		categoryLabels: {
+			wianjana: {
+				title: "Bilah 01 · Wianjana",
+				href: "/bab/wianjana"
+			},
+			suara: {
+				title: "Bilah 02 · Pengangge Suara",
+				href: "/bab/pengangge-suara"
+			},
+			tengenan: {
+				title: "Bilah 03 · Pengangge Tengenan",
+				href: "/bab/pengangge-tengenan"
+			}
+		},
+		questions: [
+			{
+				id: "fq-1",
+				type: "multiple-choice",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				promptGlyph: "ᬫ · ᬢ",
+				prompt: "Dalam kaidah dasar 18 Aksara Wianjana (Bilah 01), bunyi bawaan yang otomatis melekat pada setiap aksara polos seperti ᬫ atau ᬢ adalah...",
+				options: [
+					"Vokal 'a' (dibaca ma dan ta)",
+					"Konsonan mati tanpa vokal (dibaca m dan t)",
+					"Vokal 'i' (dibaca mi dan ti)",
+					"Vokal 'u' (dibaca mu dan tu)"
+				]
+			},
+			{
+				id: "fq-2",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				promptGlyph: "ᬩᬶᬬᬸ",
+				prompt: "Mengapa kata 'biu' (pisang) pada materi Bilah 02 ditulis ᬩᬶᬬᬸ memakai sisipan huruf ya (ᬬ)?",
+				options: [
+					"Agar tidak menumpuk dua tanda pengangge suara (ulu dan suku) pada satu huruf",
+					"Karena huruf ba dilarang memakai tanda ulu",
+					"Karena setiap nama buah wajib memakai huruf ya",
+					"Agar bunyi 'i' berubah menjadi bunyi 'o'"
+				]
+			},
+			{
+				id: "fq-3",
+				type: "multiple-choice",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				prompt: "Pasangan tanda baca yang berfungsi sebagai koma dan titik dalam Aksara Bali adalah...",
+				options: [
+					"Pepet & bisah",
+					"Carik siki (᭞) & carik kalih (᭟)",
+					"Adeg-adeg & surang",
+					"Taleng & cecek"
+				]
+			},
+			{
+				id: "fq-4",
+				type: "reading",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				prompt: "Bacalah kata Wianjana dasar berikut:",
+				balinesePrompt: "ᬓᬘᬫᬢ᭟",
+				meaning: "kacamata",
+				hint: "ka + ca + ma + ta, diakhiri carik kalih."
+			},
+			{
+				id: "fq-5",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Penulisan kata 'rega' (harga) dan 'lega' (senang) yang paling benar adalah...",
+				options: [
+					"ᬭᭂᬕ dan ᬮᭂᬕ",
+					"ᬋᬕ dan ᬍᬕ",
+					"ᬭᬾᬕ dan ᬮᬾᬕ",
+					"ᬭᬶᬕ dan ᬮᬶᬕ"
+				]
+			},
+			{
+				id: "fq-6",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Mengapa kata 'lima' (sering terucap 'lime') tetap ditulis ᬮᬶᬫ tanpa pepet di akhir?",
+				options: [
+					"Akhiran bunyi 'e' pada kata terbuka tetap ditulis polos tanpa pepet",
+					"Huruf ma tidak boleh diberi tanda vokal",
+					"Vokal 'a' hanya berlaku sebelum adeg-adeg",
+					"Kata lima wajib memakai sisipan ya"
+				]
+			},
+			{
+				id: "fq-7",
+				type: "reading",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Bacalah penunjuk kawasan wisata berikut:",
+				balinesePrompt: "ᬤᬾᬲ ᬲᬦᬸᬃ",
+				meaning: "Desa Sanur",
+				hint: "Taleng (é) pada kata pertama; surang (-r) di akhir kata kedua."
+			},
+			{
+				id: "fq-8",
+				type: "multiple-choice",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: "Manakah penulisan yang SALAH karena melanggar aturan posisi cecek atau bisah?",
+				options: [
+					"ᬓᬸᬃᬲᬶ (kursi)",
+					"ᬩᬂᬓᬸ (bangku)",
+					"ᬧᬲᬃ (pasar)",
+					"ᬳᬸᬫᬄ (umah)"
+				]
+			},
+			{
+				id: "fq-9",
+				type: "reading",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: "Bacalah papan nama pasar tradisional ikonik di Denpasar ini:",
+				balinesePrompt: "ᬧᬲᬃ ᬩᬤᬸᬂ",
+				meaning: "Pasar Badung",
+				hint: "Kata pertama ditutup surang (-r), kata kedua ditutup cecek (-ng)."
+			},
+			{
+				id: "fq-10",
+				type: "reading",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: "Bacalah papan nama fasilitas kesehatan publik berikut:",
+				balinesePrompt: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
+				meaning: "Rumah Sakit",
+				hint: "Bisah (-h) pada akhir 'Rumah' dan adeg-adeg pada 't' di akhir 'Sakit'."
+			}
+		]
+	}
+};

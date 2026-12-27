@@ -1,0 +1,1085 @@
+export const enContent = {
+	language: "en",
+	ui: {
+		brand: {
+			name: "Navaksara",
+			tagline: "Interactive Balinese Script Lab",
+			competitionContext: "IDN Bogor International Web Competition"
+		},
+		nav: {
+			home: "Home",
+			history: "History",
+			lontarMap: "Lontar Map",
+			lab: "Script Lab",
+			finalExam: "Final Exam",
+			lockedDuringExam: "Locked during Exam",
+			progressLabel: "Progress",
+			languageLabel: "Language"
+		},
+		hero: {
+			eyebrow: "NAVAKSARA · BALINESE SCRIPT HERITAGE",
+			line1: "Heritage",
+			line2Start: "that",
+			line2Em: "moves",
+			description: "Learn the history, 18 Wianjana syllables, vowel modifiers, and silent codas in an open, guided syllable lab: no login and zero chapter locks.",
+			ctaPrimary: "EXPLORE LONTAR",
+			ctaHistory: "Read History",
+			ctaLab: "Open Script Lab"
+		},
+		levelSelector: {
+			heading: "Choose Your Starting Point",
+			subheading: "All 4 blades remain open at any time. Pick your background to highlight the most helpful starting path.",
+			options: {
+				beginner: {
+					title: "Beginner",
+					badge: "Start at the Roots",
+					description: "New to Balinese script and eager to understand the 18 foundational letters and inherent 'a' vowel from scratch.",
+					recommendation: "Suggested start: Blades 01 & 02"
+				},
+				intermediate: {
+					title: "Intermediate",
+					badge: "Vowels & Codas",
+					description: "Already familiar with Ha–Na–Ca–Ra–Ka and ready to sharpen vowel modifiers and closing consonant rules.",
+					recommendation: "Suggested focus: Blades 02 & 03"
+				},
+				explorer: {
+					title: "Quick Practice",
+					badge: "Open Access / Judges",
+					description: "Jump straight into the Script Lab or test your reading fluency immediately on the Lontar Exam.",
+					recommendation: "Suggested direct test: Blade 04 (Lontar Exam)"
+				}
+			}
+		},
+		lontarMap: {
+			heading: "The Hanging Lontar Map",
+			subheading: "Four palm-leaf manuscript blades bound by traditional cord, guiding you from base syllables to the Lontar Exam.",
+			desktopHint: "Gently hover or pull any blade and the pis bolong coin to feel their natural swing.",
+			mobileHint: "Tap any blade to open its lesson or exam directly.",
+			statusCompleted: "Completed",
+			statusOpen: "Open",
+			recommendedTag: "Recommended",
+			minutesUnit: "min",
+			openBladeAction: "Open Blade"
+		},
+		labUi: {
+			pageEyebrow: "GUIDED LABORATORY · BASIC PASANG AKSARA",
+			pageTitle: "Syllable Builder Lab",
+			pageSubtitle: "Compose 1 to 3 Balinese syllables step by step. Special rules, such as Ra Repa, La Lenga, and coda placement guards, trigger automatically.",
+			presetsLabel: "Quick Presets",
+			syllablesLabel: "Syllable Sequence",
+			addSyllable: "Add Syllable",
+			removeSyllable: "Remove",
+			clearAll: "Reset",
+			previewLabel: "Live Balinese Script Output",
+			phoneticLabel: "Everyday Sound Analogy",
+			breakdownLabel: "Syllable Breakdown",
+			rulesInfoLabel: "Active Rule Info",
+			noRulesActive: "No special substitutions triggered. Standard basic orthography applies.",
+			wianjanaPanelTitle: "1. Choose Base Wianjana",
+			suaraPanelTitle: "2. Choose Vowel Modifier (Pengangge Suara)",
+			tengenanPanelTitle: "3. Choose Coda Sign (Pengangge Tengenan)",
+			scopeTitle: "Beginner Scope Note",
+			scopeBody: "This lab focuses strictly on foundational Pasang Aksara rules (1–3 syllables without stacked conjuncts/gantungan). Therefore, cecek (-ng), bisah (-h), and adeg-adeg are limited to the final syllable, while surang (-r) works mid-word and word-final.",
+			maxSyllablesNote: "Up to 3 syllables per word.",
+			openFullLab: "Open Full Lab"
+		},
+		chapterUi: {
+			backToMap: "Back to Lontar Map",
+			nextChapter: "Next Blade",
+			prevChapter: "Previous Blade",
+			goToFinalQuiz: "Proceed to Lontar Exam (Blade 04)",
+			completedBadge: "Completed",
+			phoneticLabel: "Pronunciation",
+			exampleLabel: "Examples",
+			chapterIndicator: "Blade",
+			coreMaterialHeading: "Core Material",
+			implementationHeading: "Real-World Public Signage",
+			labMiniBadge: "Interactive Mini Lab"
+		},
+		quizUi: {
+			questionOf: "Question {current} of {total}",
+			checkAnswer: "Check Answer",
+			nextQuestion: "Next Question",
+			finishQuiz: "Finish Quiz",
+			retryQuiz: "Retry Quiz",
+			inputPlaceholder: "Type the Latin transliteration...",
+			correctFeedback: "Spot on!",
+			incorrectFeedback: "Not quite. Here is the rule:",
+			hintLabel: "Hint",
+			scoreLabel: "Score",
+			chapterCompletedToast: "This blade is marked complete and saved locally in your browser.",
+			chapterQuizDoneHeading: "Blade Quiz Complete",
+			wrongReviewHeading: "Review Missed Questions",
+			yourAnswerLabel: "Your Answer",
+			correctAnswerLabel: "Correct Answer",
+			noMistakes: "Flawless! Zero mistakes on this evaluation.",
+			totalScoreLabel: "Final Score",
+			emptyAnswerWarning: "Please select or enter an answer first."
+		},
+		examUi: {
+			startExam: "Start Lontar Exam",
+			examInProgress: "Exam Mode Active: Wianjana reference & Script Lab link are temporarily locked.",
+			diagnosticHeading: "Category Mastery Diagnostics",
+			diagnosticSubheading: "Inspect your score across Blade 01 (Wianjana), Blade 02 (Pengangge Suara), and Blade 03 (Pengangge Tengenan) with instant review links.",
+			masteryBadge: "Mastered",
+			needsReviewBadge: "Needs Review",
+			reviewSectionAction: "Review Section",
+			retakeExam: "Retake Lontar Exam",
+			backToLontar: "Back to Lontar Map",
+			exitExam: "Exit Exam"
+		},
+		floatingWianjana: {
+			buttonLabel: "WIANJANA",
+			panelTitle: "18 Wianjana Reference",
+			panelSubtitle: "Every base consonant naturally carries the inherent 'a' vowel (Ha–Nya).",
+			closeLabel: "Close Wianjana panel"
+		},
+		footer: {
+			credit: "Navaksara · Interactive Balinese Script Lab for the IDN Bogor International Web Competition.",
+			storageNote: "Language, starting level, progress (0/4), and quiz scores are stored locally on your device."
+		}
+	},
+	history: {
+		eyebrow: "01 · HISTORY & CULTURAL ROLE",
+		heading: "From Clay Stupikas to Digital Unicode",
+		subheading: "For over a thousand years, Balinese script evolved alongside its writing materials, while preserving two enduring roles in Balinese life.",
+		dualRoles: {
+			secularTitle: "Everyday Role (Profane)",
+			secularDescription: "Used for letters, literature, customary village laws (awig-awig), and contemporary public street signage.",
+			sacredTitle: "Sacred Role (Sakral)",
+			sacredDescription: "Used for mantras, prayers, traditional healing manuscripts (lontar usada), and temple ceremonies."
+		},
+		inherentVowelTitle: "The Inherent 'a' Vowel",
+		inherentVowelNote: "Unlike Latin consonants, every base Balinese letter already sounds with 'a' (ha, na, ca), then transforms to i, u, é, o, e or mutes via small marks around it.",
+		eraCountLabel: "ERA",
+		artifactLabel: "Key Artifact",
+		significanceLabel: "Historical Meaning",
+		prevEraLabel: "Previous Era",
+		nextEraLabel: "Next Era",
+		eras: [
+			{
+				id: "era-1",
+				index: "01",
+				period: "8th Century CE",
+				title: "First Marks in Terracotta Clay",
+				summary: "Descended from ancient Indian scripts (Pallava and Pre-Nagari). The earliest writing found in Bali appears on small terracotta clay stupikas in Pejeng, Gianyar inscribed with Buddhist mantras.",
+				keyArtifact: "Pejeng Terracotta Clay Stupikas, Gianyar",
+				significance: "Marks the earliest known written tradition in Bali.",
+				image: "/images/history/01-stupika-pejeng.jpg",
+				imageAlt: "Ancient 8th-century terracotta clay stupikas from Pejeng",
+				credit: "Editorial archival illustration · Navaksara"
+			},
+			{
+				id: "era-2",
+				index: "02",
+				period: "9th–10th Century CE",
+				title: "Old Balinese Carved in Stone",
+				summary: "Sukawana A I (882 CE) is the oldest dated Balinese inscription. The Blanjong Pillar (913/914 CE) famously cross-writes Old Balinese in Pre-Nagari and Sanskrit in Old Balinese script.",
+				keyArtifact: "Sukawana A I (882 CE) & Blanjong Pillar (913/914 CE)",
+				significance: "Proves confident bilingual literacy in volcanic stone.",
+				image: "/images/history/02-prasasti-blanjong.jpg",
+				imageAlt: "Carved ancient stone pillar inscription resembling Blanjong",
+				credit: "Editorial archival illustration · Navaksara"
+			},
+			{
+				id: "era-3",
+				index: "03",
+				period: "11th–15th Century CE",
+				title: "Rounded Curves on Palm Leaves",
+				summary: "When scribes shifted from stone to dried palm leaves (lontar), letters became curved so the iron stylus (pengrupak) would not tear horizontal leaf fibers.",
+				keyArtifact: "Lontar Manuscript Blades & Iron Pengrupak",
+				significance: "The material physics of palm leaves shaped the script's iconic curves.",
+				image: "/images/history/03-lontar-pengrupak.jpg",
+				imageAlt: "Dried golden lontar palm-leaf blades with iron pengrupak stylus",
+				credit: "Editorial archival illustration · Navaksara"
+			},
+			{
+				id: "era-4",
+				index: "04",
+				period: "1874–1928",
+				title: "Metal Type & Gedong Kirtya",
+				summary: "Dutch colonial printing introduced metal type (Van der Tuuk's 1897 dictionary), while Gedong Kirtya library in Singaraja (1928) rescued thousands of fragile lontar manuscripts.",
+				keyArtifact: "Van der Tuuk Dictionary (1897) & Gedong Kirtya (1928)",
+				significance: "Safeguarded classical manuscripts as Latin script expanded.",
+				image: "/images/history/04-gedong-kirtya.jpg",
+				imageAlt: "Archival library shelves stacked with wooden lontar boxes",
+				credit: "Editorial archival illustration · Navaksara"
+			},
+			{
+				id: "era-5",
+				index: "05",
+				period: "1957–Present",
+				title: "Unicode & Modern Public Space",
+				summary: "Standardized through Pasamuhan Agung congresses (1957–2023), encoded in Unicode 5.0 (2006) following Bali Simbar (1996), and mandated on public signage by Bali Gov. Reg. No. 80/2018.",
+				keyArtifact: "Unicode 5.0 (2006) & Bali Gov. Reg. No. 80/2018",
+				significance: "Keeps Balinese script alive on modern screens and streets.",
+				image: "/images/history/05-ruang-publik-digital.jpg",
+				imageAlt: "Contemporary Balinese architectural gateway with nameplate plaque",
+				credit: "Editorial archival illustration · Navaksara"
+			}
+		],
+		publicExamples: [
+			{
+				id: "sign-1",
+				title: "Traditional Market Signboard",
+				location: "Denpasar, Bali",
+				balineseText: "ᬧᬲᬃ ᬩᬤᬸᬂ",
+				latinText: "Pasar Badung",
+				context: "Denpasar's iconic public market",
+				note: "Uses surang (-r) in 'Pasar' plus suku (-u) and cecek (-ng) in 'Badung'."
+			},
+			{
+				id: "sign-2",
+				title: "Temple Complex Signboard",
+				location: "Karangasem, Bali",
+				balineseText: "ᬧᬸᬭ ᬩᭂᬲᬓᬶᬄ",
+				latinText: "Pura Besakih",
+				context: "Sacred sanctuary & cultural landmark",
+				note: "Combines suku (u), pepet (e), ulu (i), and bisah (-h) closing 'Besakih'."
+			},
+			{
+				id: "sign-3",
+				title: "Public Healthcare Signboard",
+				location: "Public Facilities, Bali",
+				balineseText: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
+				latinText: "Rumah Sakit",
+				context: "Bisah (-h) & adeg-adeg in daily use",
+				note: "Ulu (i) marks 'ki', while adeg-adeg silences the unmarked final 't'."
+			},
+			{
+				id: "sign-4",
+				title: "Elementary School Signboard",
+				location: "Education, Bali",
+				balineseText: "ᬲᭂᬓᭀᬮᬄ ᬤᬲᬃ",
+				latinText: "Sekolah Dasar",
+				context: "Bali Gov. Reg. No. 80/2018 signage",
+				note: "Combines pepet (e), taleng tedong (o), bisah (-h), and surang (-r)."
+			}
+		]
+	},
+	blades: [
+		{
+			id: 1,
+			number: "01",
+			slug: "/bab/wianjana",
+			title: "Writing Rules & 18 Wianjana",
+			subtitle: "Base syllables with the inherent 'a' vowel",
+			estimatedMinutes: 6,
+			recommendedFor: ["beginner"],
+			badgeLabel: "Blade 01 · Base Script",
+			shortDescription: "Master 3 core writing rules, carik punctuation, and compose the 18 Wianjana letters.",
+			accentGlyphs: "ᬳ ᬦ ᬘ ᬭ ᬓ"
+		},
+		{
+			id: 2,
+			number: "02",
+			slug: "/bab/pengangge-suara",
+			title: "Pengangge Suara",
+			subtitle: "Reshape 'a' into i, u, é, o, and e",
+			estimatedMinutes: 7,
+			recommendedFor: ["beginner", "intermediate"],
+			badgeLabel: "Blade 02 · Vowel Signs",
+			shortDescription: "Learn ulu, suku, taleng, taleng tedong, pepet, plus Ra Repa (ᬋ) & La Lenga (ᬍ).",
+			accentGlyphs: "ᬓᬶ ᬓᬸ ᬓᬾ ᬓᭀ ᬓᭂ"
+		},
+		{
+			id: 3,
+			number: "03",
+			slug: "/bab/pengangge-tengenan",
+			title: "Pengangge Tengenan",
+			subtitle: "Close syllables with -r, -ng, -h & silent endings",
+			estimatedMinutes: 8,
+			recommendedFor: ["intermediate"],
+			badgeLabel: "Blade 03 · Silent Codas",
+			shortDescription: "Practice surang, cecek, bisah, and adeg-adeg along with mid-word vs final rules.",
+			accentGlyphs: "ᬓᬂ ᬓᬃ ᬓᬄ ᬓ᭄"
+		},
+		{
+			id: 4,
+			number: "04",
+			slug: "/ujian",
+			title: "The Lontar Exam",
+			subtitle: "Comprehensive quiz & category diagnostics",
+			estimatedMinutes: 6,
+			recommendedFor: ["explorer"],
+			badgeLabel: "Blade 04 · Final Exam",
+			shortDescription: "10 mixed questions across Blades 01–03 (Wianjana, Suara, Tengenan) and Balinese public signage.",
+			accentGlyphs: "᭞ ᭟"
+		}
+	],
+	chapters: {
+		wianjana: {
+			id: 1,
+			slug: "wianjana",
+			title: "Writing Rules & 18 Wianjana",
+			subtitle: "Master the inherent 'a' vowel, flowing strokes, and the Ha–Nya framework.",
+			tataTitiHeading: "3 Core Writing Principles",
+			tataTitiIntro: "Before composing words, notice three essential habits that distinguish Balinese script from the Latin alphabet.",
+			writingRules: [
+				{
+					id: "rule-1",
+					title: "Every Letter Already Sounds 'a'",
+					description: "Base letters (lagna) are full syllables. ᬫ reads directly as 'ma', never bare 'm'.",
+					highlightGlyph: "ᬫ",
+					example: {
+						glyph: "ᬫᬢ",
+						latin: "mata",
+						explanation: "ᬫ (ma) + ᬢ (ta) → mata."
+					}
+				},
+				{
+					id: "rule-2",
+					title: "Continuous Flowing Script",
+					description: "Traditional manuscripts write words continuously without spaces (*nyejeh*). Beginner examples add gentle spacing for clarity.",
+					highlightGlyph: "ᬳᬦ",
+					example: {
+						glyph: "ᬓᬘᬫᬢ",
+						latin: "kacamata",
+						explanation: "Four syllables joined in sequence."
+					}
+				},
+				{
+					id: "rule-3",
+					title: "Carik Siki & Carik Kalih",
+					description: "Balinese replaces Latin commas and periods with ᭞ (*carik siki*) for pauses and ᭟ (*carik kalih*) to end sentences.",
+					highlightGlyph: "᭞ ᭟",
+					example: {
+						glyph: "ᬫᬢ᭟",
+						latin: "Mata.",
+						explanation: "Closed with carik kalih."
+					}
+				}
+			],
+			wianjanaHeading: "Core Mechanism: Latin vs Balinese",
+			wianjanaIntro: "One Balinese glyph encodes both the consonant and its built-in 'a' vowel.",
+			coreMechanism: {
+				title: "Single-Syllable Comparison",
+				latinComparison: "Latin requires two letters ('m' + 'a') to form the syllable 'ma'.",
+				balineseComparison: "A single glyph ᬫ already represents the complete syllable 'ma'."
+			},
+			labHeading: "Wianjana Mini Lab",
+			labIntro: "Pick 1–3 base letters below to assemble pure Wianjana words live.",
+			examplesHeading: "Pure Wianjana Word Examples",
+			examples: [
+				{
+					glyph: "ᬫᬢ",
+					latin: "mata",
+					breakdown: "ma + ta",
+					meaning: "eye"
+				},
+				{
+					glyph: "ᬗᬩ",
+					latin: "ngaba",
+					breakdown: "nga + ba",
+					meaning: "to bring"
+				},
+				{
+					glyph: "ᬓᬘᬫᬢ",
+					latin: "kacamata",
+					breakdown: "ka + ca + ma + ta",
+					meaning: "eyeglasses"
+				}
+			],
+			publicSignsHeading: "Balinese Script in Public Spaces",
+			publicSignsIntro: "Wianjana forms the backbone of every street and temple signboard in Bali.",
+			quizHeading: "Blade 01 Quiz · Wianjana",
+			quizIntro: "Complete these 3 questions to mark Blade 01 finished.",
+			quiz: [
+				{
+					id: "w-q1",
+					type: "multiple-choice",
+					chapterId: 1,
+					diagnosticCategory: "wianjana",
+					prompt: "Why does the single glyph ᬫ read directly as 'ma' with no vowel mark?",
+					promptGlyph: "ᬫ",
+					options: [
+						"Because an inherent 'a' vowel is built into every unmarked Wianjana",
+						"Because Balinese has no 'a' vowel",
+						"Because only one-syllable words end with 'a'",
+						"Because ᬫ abbreviates the word 'mata'"
+					]
+				},
+				{
+					id: "w-q2",
+					type: "multiple-choice",
+					chapterId: 1,
+					diagnosticCategory: "wianjana",
+					prompt: "Which punctuation mark ends a sentence like a period in Balinese script?",
+					options: [
+						"Carik siki (᭞)",
+						"Carik kalih (᭟)",
+						"Ulu",
+						"Bisah"
+					]
+				},
+				{
+					id: "w-q3",
+					type: "reading",
+					chapterId: 1,
+					diagnosticCategory: "wianjana",
+					prompt: "Read this pure Wianjana word:",
+					balinesePrompt: "ᬓᬘᬫᬢ᭟",
+					meaning: "eyeglasses",
+					hint: "Join ka + ca + ma + ta ('c' sounds like 'ch' in 'chair')."
+				}
+			]
+		},
+		"pengangge-suara": {
+			id: 2,
+			slug: "pengangge-suara",
+			title: "Pengangge Suara (Vowel Modifiers)",
+			subtitle: "Transform the inherent 'a' vowel into i, u, é, o, and e with accurate orthography.",
+			introHeading: "How Pengangge Suara Works",
+			introParagraphs: ["Pengangge Suara ('vowel attire') attaches around a Wianjana letter to swap its built-in 'a' vowel for i, u, é, o, or weak schwa e."],
+			signsHeading: "Six Core Vowel Sounds",
+			signs: [
+				{
+					id: "a",
+					name: "Lagna (Unmarked)",
+					sound: "a",
+					glyph: "",
+					unicode: "Plain",
+					position: "No extra mark",
+					description: "Sounds 'a' as in 'palm'.",
+					sampleOnKa: {
+						glyph: "ᬓ",
+						latin: "ka"
+					},
+					examples: [{
+						glyph: "ᬫᬢ",
+						latin: "mata",
+						meaning: "eye"
+					}]
+				},
+				{
+					id: "i",
+					name: "Ulu",
+					sound: "i",
+					glyph: "ᬶ",
+					unicode: "U+1B36",
+					position: "Above letter",
+					description: "Sounds 'ee' as in 'see'.",
+					sampleOnKa: {
+						glyph: "ᬓᬶ",
+						latin: "ki"
+					},
+					examples: [{
+						glyph: "ᬧᬤᬶ",
+						latin: "padi",
+						meaning: "rice paddy"
+					}]
+				},
+				{
+					id: "u",
+					name: "Suku",
+					sound: "u",
+					glyph: "ᬸ",
+					unicode: "U+1B38",
+					position: "Below letter",
+					description: "Sounds 'oo' as in 'moon'.",
+					sampleOnKa: {
+						glyph: "ᬓᬸ",
+						latin: "ku"
+					},
+					examples: [{
+						glyph: "ᬕᬸᬭᬸ",
+						latin: "guru",
+						meaning: "teacher"
+					}]
+				},
+				{
+					id: "e_taleng",
+					name: "Taleng",
+					sound: "é",
+					glyph: "ᬾ",
+					unicode: "U+1B3E",
+					position: "Left of letter",
+					description: "Crisp 'é' as in 'café'.",
+					sampleOnKa: {
+						glyph: "ᬓᬾ",
+						latin: "ké"
+					},
+					examples: [{
+						glyph: "ᬲᬢᬾ",
+						latin: "saté",
+						meaning: "satay"
+					}]
+				},
+				{
+					id: "o",
+					name: "Taleng Tedong",
+					sound: "o",
+					glyph: "ᭀ",
+					unicode: "U+1B40",
+					position: "Flanking left & right",
+					description: "Sounds 'o' as in 'coffee', flanking both left and right sides of the letter.",
+					sampleOnKa: {
+						glyph: "ᬓᭀ",
+						latin: "ko"
+					},
+					examples: [{
+						glyph: "ᬓᭀᬧᬶ",
+						latin: "kopi",
+						meaning: "coffee"
+					}]
+				},
+				{
+					id: "e_pepet",
+					name: "Pepet",
+					sound: "e",
+					glyph: "ᭂ",
+					unicode: "U+1B42",
+					position: "Above letter",
+					description: "Weak schwa 'e' as in 'about'.",
+					sampleOnKa: {
+						glyph: "ᬓᭂ",
+						latin: "ke"
+					},
+					examples: [{
+						glyph: "ᬫᭂᬮᬶ",
+						latin: "meli",
+						meaning: "to buy"
+					}]
+				}
+			],
+			specialCharactersNote: {
+				title: "Mandatory Substitutes: Ra Repa & La Lenga",
+				description: "Letters ᬭ (ra) and ᬮ (la) may never wear pepet. They automatically switch to these dedicated glyphs:",
+				raRepa: {
+					glyph: "ᬋ",
+					name: "Ra Repa",
+					unicode: "U+1B0B",
+					example: {
+						glyph: "ᬋᬕ",
+						latin: "rega",
+						meaning: "price"
+					}
+				},
+				laLenga: {
+					glyph: "ᬍ",
+					name: "La Lenga",
+					unicode: "U+1B0D",
+					example: {
+						glyph: "ᬍᬕ",
+						latin: "lega",
+						meaning: "glad"
+					}
+				}
+			},
+			rulesHeading: "4 Mandatory Vowel Modifier Rules",
+			rules: [
+				{
+					number: 1,
+					title: "No Pepet on Ra (ᬭ) or La (ᬮ)",
+					description: "Use Ra Repa (ᬋ) for 're' and La Lenga (ᬍ) for 'le'.",
+					examples: [{
+						glyph: "ᬋᬕ",
+						latin: "rega",
+						meaning: "price"
+					}, {
+						glyph: "ᬍᬕ",
+						latin: "lega",
+						meaning: "glad"
+					}]
+				},
+				{
+					number: 2,
+					title: "Open Word-Final Schwa Stays Unmarked",
+					description: "Words like bapa, lima, teka, and sega keep their final syllable unmarked even when pronounced '-uh'.",
+					examples: [{
+						glyph: "ᬮᬶᬫ",
+						latin: "lima",
+						meaning: "five / hand"
+					}, {
+						glyph: "ᬢᭂᬓ",
+						latin: "teka",
+						meaning: "to arrive"
+					}]
+				},
+				{
+					number: 3,
+					title: "Distinguish Taleng ('é') vs Pepet ('e')",
+					description: "In 'gedé' (big), 'ge-' takes pepet (ᬕᭂ) and '-dé' takes taleng (ᬤᬾ).",
+					examples: [{
+						glyph: "ᬕᭂᬤᬾ",
+						latin: "gedé",
+						meaning: "big"
+					}]
+				},
+				{
+					number: 4,
+					title: "Never Stack Two Vowel Marks",
+					description: "Insert ya (ᬬ) after 'i' (biu → ᬩᬶᬬᬸ) and wa (ᬯ) after 'u' (tua → ᬢᬸᬯ).",
+					examples: [{
+						glyph: "ᬩᬶᬬᬸ",
+						latin: "biu (biyu)",
+						meaning: "banana"
+					}, {
+						glyph: "ᬢᬸᬯ",
+						latin: "tua (tuwa)",
+						meaning: "old"
+					}]
+				}
+			],
+			labHeading: "Pengangge Suara Mini Lab",
+			labIntro: "Try pairing ra (ᬭ) or la (ᬮ) with pepet (e) to watch the automatic substitution in action!",
+			examplesHeading: "Essential Vowel-Modified Words",
+			examples: [
+				{
+					glyph: "ᬧᬤᬶ",
+					latin: "padi",
+					meaning: "ulu (i)"
+				},
+				{
+					glyph: "ᬕᬸᬭᬸ",
+					latin: "guru",
+					meaning: "suku (u)"
+				},
+				{
+					glyph: "ᬲᬢᬾ",
+					latin: "saté",
+					meaning: "taleng (é)"
+				},
+				{
+					glyph: "ᬓᭀᬧᬶ",
+					latin: "kopi",
+					meaning: "taleng tedong (o)"
+				},
+				{
+					glyph: "ᬋᬕ",
+					latin: "rega",
+					meaning: "ra repa (re)"
+				},
+				{
+					glyph: "ᬍᬕ",
+					latin: "lega",
+					meaning: "la lenga (le)"
+				}
+			],
+			publicSignsHeading: "Vowel Signs on Public Signage",
+			publicSignsIntro: "See how ulu, suku, pepet, and taleng tedong bring real Balinese signs to life.",
+			quizHeading: "Blade 02 Quiz · Pengangge Suara",
+			quizIntro: "Complete these 5 questions to mark Blade 02 finished.",
+			quiz: [
+				{
+					id: "s-q1",
+					type: "multiple-choice",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "In 'gedé' (big), the first syllable is weak 'e' and the second is crisp 'é'. Which spelling is accurate?",
+					options: [
+						"ᬕᬾᬤᬾ",
+						"ᬕᭂᬤᭂ",
+						"ᬕᬾᬤᭂ",
+						"ᬕᭂᬤᬾ"
+					]
+				},
+				{
+					id: "s-q2",
+					type: "multiple-choice",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Which dedicated letters replace weak 're' and 'le'?",
+					options: [
+						"Taleng & pepet",
+						"Ra repa (ᬋ) & La lenga (ᬍ)",
+						"Ulu & suku",
+						"Cecek & surang"
+					]
+				},
+				{
+					id: "s-q3",
+					type: "multiple-choice",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Which vowel modifier flanks both the left and right sides of a letter to change its vowel to 'o' (as in 'kopi' ᬓᭀᬧᬶ)?",
+					promptGlyph: "ᬓᭀ",
+					options: [
+						"Taleng Tedong",
+						"Ulu",
+						"Pepet",
+						"Adeg-Adeg"
+					]
+				},
+				{
+					id: "s-q4",
+					type: "reading",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Read this sentence featuring vowel modifiers:",
+					balinesePrompt: "ᬳᬶᬩᬸ ᬫᭂᬮᬶ ᬩᬶᬬᬸ᭟",
+					meaning: "Mother buys bananas.",
+					hint: "Spot pepet on ᬫᭂ (me) and the ya-glide inside ᬩᬶᬬᬸ (biu)."
+				},
+				{
+					id: "s-q5",
+					type: "reading",
+					chapterId: 2,
+					diagnosticCategory: "suara",
+					prompt: "Read this Balinese sentence in Latin letters:",
+					balinesePrompt: "ᬲᭀᬭᬾ ᬩᬧ ᬫᭂᬮᬶ ᬮᬾᬮᬾ᭟",
+					meaning: "In the afternoon, father buys catfish.",
+					hint: "Word 1 uses taleng tedong (o) and taleng (é)."
+				}
+			]
+		},
+		"pengangge-tengenan": {
+			id: 3,
+			slug: "pengangge-tengenan",
+			title: "Pengangge Tengenan (Silent Codas)",
+			subtitle: "Close syllables using surang, cecek, bisah, and the adeg-adeg vowel killer.",
+			introHeading: "How Pengangge Tengenan Works",
+			introParagraphs: ["While Pengangge Suara replaces the 'a' vowel, Pengangge Tengenan removes 'a' entirely to produce a closing consonant sound."],
+			generalRulesHeading: "2 Core Rules Before Placing Codas",
+			generalRules: [{
+				id: "t-gen-1",
+				title: "Use Dedicated Signs for -ng, -r, -h",
+				description: "Never pair ᬗ, ᬭ, or ᬳ with adeg-adeg. Apply cecek, surang, or bisah directly.",
+				example: {
+					glyph: "ᬧᬲᬃ",
+					latin: "pasar",
+					explanation: "Surang (-r) sits directly on ᬲ."
+				}
+			}, {
+				id: "t-gen-2",
+				title: "No Vowel Marks on Adeg-adeg Letters",
+				description: "A consonant muted by adeg-adeg holds zero vowel and may never take ulu, suku, taleng, or pepet.",
+				example: {
+					glyph: "ᬲᬓᬶᬢ᭄",
+					latin: "sakit",
+					explanation: "Ulu marks ᬓ (ki); adeg-adeg closes bare ᬢ (t)."
+				}
+			}],
+			signsHeading: "4 Pengangge Tengenan Signs",
+			signs: [
+				{
+					id: "r",
+					name: "Surang",
+					sound: "-r",
+					glyph: "ᬃ",
+					unicode: "U+1B03",
+					position: "Mid & Final",
+					description: "The most flexible coda: allowed mid-word and at word ends.",
+					sampleOnKa: {
+						glyph: "ᬓᬃ",
+						latin: "kar"
+					},
+					examples: [{
+						glyph: "ᬧᬲᬃ",
+						latin: "pasar"
+					}, {
+						glyph: "ᬓᬸᬃᬲᬶ",
+						latin: "kursi"
+					}]
+				},
+				{
+					id: "ng",
+					name: "Cecek",
+					sound: "-ng",
+					glyph: "ᬂ",
+					unicode: "U+1B02",
+					position: "Word-Final Only",
+					description: "Dedicated '-ng' coda for word endings.",
+					sampleOnKa: {
+						glyph: "ᬓᬂ",
+						latin: "kang"
+					},
+					examples: [{
+						glyph: "ᬩᬯᬂ",
+						latin: "bawang"
+					}]
+				},
+				{
+					id: "h",
+					name: "Bisah",
+					sound: "-h",
+					glyph: "ᬄ",
+					unicode: "U+1B04",
+					position: "Word-Final Only",
+					description: "Dedicated '-h' breath coda for word endings.",
+					sampleOnKa: {
+						glyph: "ᬓᬄ",
+						latin: "kah"
+					},
+					examples: [{
+						glyph: "ᬲᬯᬄ",
+						latin: "sawah"
+					}]
+				},
+				{
+					id: "adeg",
+					name: "Adeg-adeg",
+					sound: "mute",
+					glyph: "᭄",
+					unicode: "U+1B44",
+					position: "Word-Final Only",
+					description: "Mutes final consonants other than -ng, -r, -h.",
+					sampleOnKa: {
+						glyph: "ᬓ᭄",
+						latin: "k"
+					},
+					examples: [{
+						glyph: "ᬓᬧᬮ᭄",
+						latin: "kapal"
+					}]
+				}
+			],
+			perSignRulesHeading: "Placement Summary",
+			perSignRules: [
+				{
+					number: 1,
+					title: "Surang (-r): Mid & Final",
+					description: "Valid mid-word (kursi ᬓᬸᬃᬲᬶ) and at word ends (pasar ᬧᬲᬃ)."
+				},
+				{
+					number: 2,
+					title: "Cecek (-ng): Final Only",
+					description: "Reserved for word endings in basic rules (bawang ᬩᬯᬂ)."
+				},
+				{
+					number: 3,
+					title: "Bisah (-h): Final Only",
+					description: "Reserved for word endings in basic rules (sawah ᬲᬯᬄ)."
+				},
+				{
+					number: 4,
+					title: "Adeg-adeg (mute): Final Only",
+					description: "Closes standalone word or sentence endings (kapal ᬓᬧᬮ᭄)."
+				}
+			],
+			beginnerScopeNote: "Beginner scope note: muting consonants mid-word (like 'bakti' or 'pantai') uses intermediate conjuncts (gantungan and gempelan).",
+			labHeading: "Pengangge Tengenan Mini Lab",
+			labIntro: "Try choosing cecek (-ng), bisah (-h), or adeg-adeg, then click 'Add Syllable' to see the rule guard in action.",
+			examplesHeading: "Essential Tengenan Words",
+			examples: [
+				{
+					glyph: "ᬧᬲᬃ",
+					latin: "pasar",
+					meaning: "surang (-r)"
+				},
+				{
+					glyph: "ᬲᬯᬄ",
+					latin: "sawah",
+					meaning: "bisah (-h)"
+				},
+				{
+					glyph: "ᬓᬧᬮ᭄",
+					latin: "kapal",
+					meaning: "adeg-adeg (-l)"
+				},
+				{
+					glyph: "ᬩᬮᬂ",
+					latin: "balang",
+					meaning: "cecek (-ng)"
+				}
+			],
+			publicSignsHeading: "Tengenan on Public Signage",
+			publicSignsIntro: "Notice how Balinese public facilities combine surang, cecek, bisah, and adeg-adeg.",
+			quizHeading: "Blade 03 Quiz · Pengangge Tengenan",
+			quizIntro: "Complete these 5 questions to mark Blade 03 finished.",
+			quiz: [
+				{
+					id: "t-q1",
+					type: "multiple-choice",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Why are 'pasar' and 'sawah' written ᬧᬲᬃ and ᬲᬯᬄ instead of using adeg-adeg?",
+					options: [
+						"Adeg-adeg is only for three-syllable words",
+						"-ng, -r, and -h have dedicated signs (cecek, surang, bisah)",
+						"Ra and ha cannot be written in modern Bali",
+						"Adeg-adeg goes only at the start of a word"
+					]
+				},
+				{
+					id: "t-q2",
+					type: "multiple-choice",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Which reading order accurately matches these four words?",
+					promptGlyph: "ᬲᬯᬂ · ᬲᬯᬃ · ᬲᬯᬄ · ᬲᬯᬦ᭄",
+					options: [
+						"sawar · sawang · sawah · sawan",
+						"sawang · sawah · sawar · sawan",
+						"sawang · sawar · sawah · sawan",
+						"sawah · sawar · sawang · sawan"
+					]
+				},
+				{
+					id: "t-q3",
+					type: "reading",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Read this Balinese sentence containing tengenan signs:",
+					balinesePrompt: "ᬩᬧ ᬓ ᬧᬲᬃ ᬗᬩ ᬩᬯᬂ᭟",
+					meaning: "Father goes to the market bringing shallots.",
+					hint: "Spot surang (-r) ending 'pasar' and cecek (-ng) ending 'bawang'."
+				},
+				{
+					id: "t-q4",
+					type: "reading",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Read this Balinese sentence containing tengenan signs:",
+					balinesePrompt: "ᬕᬚᬄ ᬗᬫᬄ ᬧᬤᬂ ᬳᬮᬲ᭄᭟",
+					meaning: "The elephant eats forest grass.",
+					hint: "The first two words end with bisah (-h), the third with cecek (-ng), and the fourth with adeg-adeg (-s)."
+				},
+				{
+					id: "t-q5",
+					type: "reading",
+					chapterId: 3,
+					diagnosticCategory: "tengenan",
+					prompt: "Read this Balinese sentence containing tengenan signs:",
+					balinesePrompt: "ᬯᬃᬕ ᬲᬩᬃ ᬜᬕ ᬧᬕᬃ ᬢᬫᬦ᭄᭟",
+					meaning: "Citizens patiently guard the park fence.",
+					hint: "Surang appears mid-word in 'warga' and at the ends of 'sabar' and 'pagar'."
+				}
+			]
+		}
+	},
+	finalQuiz: {
+		id: 4,
+		title: "The Lontar Exam",
+		subtitle: "Comprehensive evaluation across Blades 01–03 (Wianjana, Pengangge Suara, Tengenan) and Balinese public signage.",
+		introHeading: "Test Your Reading Fluency",
+		introDescription: "10 mixed questions across every category. While running, the Wianjana reference panel hides and the Script Lab nav link locks temporarily for an objective check.",
+		examModeNotice: "Exam Mode remains active until you finish or exit. Afterward, full access returns along with category diagnostics.",
+		categoryLabels: {
+			wianjana: {
+				title: "Blade 01 · Wianjana",
+				href: "/bab/wianjana"
+			},
+			suara: {
+				title: "Blade 02 · Pengangge Suara",
+				href: "/bab/pengangge-suara"
+			},
+			tengenan: {
+				title: "Blade 03 · Pengangge Tengenan",
+				href: "/bab/pengangge-tengenan"
+			}
+		},
+		questions: [
+			{
+				id: "fq-1",
+				type: "multiple-choice",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				promptGlyph: "ᬫ · ᬢ",
+				prompt: "Under the basic rules of the 18 Wianjana letters (Blade 01), what built-in sound automatically accompanies every unmarked letter like ᬫ or ᬢ?",
+				options: [
+					"The 'a' vowel (read ma and ta)",
+					"A bare consonant with no vowel (read m and t)",
+					"The 'i' vowel (read mi and ti)",
+					"The 'u' vowel (read mu and tu)"
+				]
+			},
+			{
+				id: "fq-2",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				promptGlyph: "ᬩᬶᬬᬸ",
+				prompt: "Why is the word 'biu' (banana) in Blade 02 written ᬩᬶᬬᬸ with an inserted ya (ᬬ)?",
+				options: [
+					"To avoid stacking two vowel modifiers (ulu and suku) on one letter",
+					"Because the letter ba may never wear ulu",
+					"Because every fruit name requires the letter ya",
+					"To change the 'i' vowel into an 'o' vowel"
+				]
+			},
+			{
+				id: "fq-3",
+				type: "multiple-choice",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				prompt: "Which pair acts as comma and period in Balinese script?",
+				options: [
+					"Pepet & bisah",
+					"Carik siki (᭞) & carik kalih (᭟)",
+					"Adeg-adeg & surang",
+					"Taleng & cecek"
+				]
+			},
+			{
+				id: "fq-4",
+				type: "reading",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				prompt: "Read this pure Wianjana word:",
+				balinesePrompt: "ᬓᬘᬫᬢ᭟",
+				meaning: "eyeglasses",
+				hint: "ka + ca + ma + ta, closed with carik kalih."
+			},
+			{
+				id: "fq-5",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Which spelling of 'rega' (price) and 'lega' (glad) follows Balinese Pasang Aksara rules?",
+				options: [
+					"ᬭᭂᬕ and ᬮᭂᬕ",
+					"ᬋᬕ and ᬍᬕ",
+					"ᬭᬾᬕ and ᬮᬾᬕ",
+					"ᬭᬶᬕ and ᬮᬶᬕ"
+				]
+			},
+			{
+				id: "fq-6",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Why does 'lima' (often heard as 'lime') stay spelled ᬮᬶᬫ without a final pepet?",
+				options: [
+					"Open word-final schwa stays unmarked without pepet",
+					"The letter ma cannot accept vowel marks",
+					"'a' only sounds 'a' before adeg-adeg",
+					"Lima requires a ya-glide"
+				]
+			},
+			{
+				id: "fq-7",
+				type: "reading",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Read this coastal neighborhood sign in Bali:",
+				balinesePrompt: "ᬤᬾᬲ ᬲᬦᬸᬃ",
+				meaning: "Sanur Village",
+				hint: "Taleng (é) in Word 1; surang (-r) closing Word 2."
+			},
+			{
+				id: "fq-8",
+				type: "multiple-choice",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: "Which spelling is INCORRECT because it violates cecek/bisah placement?",
+				options: [
+					"ᬓᬸᬃᬲᬶ (kursi)",
+					"ᬩᬂᬓᬸ (bangku)",
+					"ᬧᬲᬃ (pasar)",
+					"ᬳᬸᬫᬄ (umah)"
+				]
+			},
+			{
+				id: "fq-9",
+				type: "reading",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: "Read this famous traditional market signboard in Denpasar:",
+				balinesePrompt: "ᬧᬲᬃ ᬩᬤᬸᬂ",
+				meaning: "Badung Market",
+				hint: "Surang (-r) closes Word 1; cecek (-ng) closes Word 2."
+			},
+			{
+				id: "fq-10",
+				type: "reading",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: "Read this public healthcare facility signboard:",
+				balinesePrompt: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
+				meaning: "Hospital",
+				hint: "Bisah (-h) closes 'Rumah'; adeg-adeg mutes 't' in 'Sakit'."
+			}
+		]
+	}
+};
