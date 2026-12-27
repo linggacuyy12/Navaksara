@@ -404,6 +404,8 @@ html[data-theme="light"] .nv-arch-grid-dark {
 /* ---------- Navaksara "Meja Nyurat Lontar" Hero ---------- */
 
 .nv-hero-root {
+  --font-hero: "Bricolage Grotesque", "Onest", system-ui, -apple-system, sans-serif;
+  --font-sans: "Onest", system-ui, -apple-system, sans-serif;
   --nv-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nv-accent: #F0CE86;
   --nv-accent-deep: #DDB566;
@@ -413,6 +415,7 @@ html[data-theme="light"] .nv-arch-grid-dark {
   --nv-card: #141419;
   --nv-gold: #F0CE86;
   --nv-line: rgba(255, 255, 255, 0.14);
+  font-family: var(--font-sans);
 }
 
 html[data-theme="light"] .nv-hero-root {
@@ -424,6 +427,11 @@ html[data-theme="light"] .nv-hero-root {
   --nv-card: #FFFFFF;
   --nv-gold: #9A6B1F;
   --nv-line: rgba(17, 17, 19, 0.13);
+}
+
+@keyframes nv-board-sweep {
+  from { transform: translateX(-60%); opacity: 0.9; }
+  to { transform: translateX(160%); opacity: 0; }
 }
 
 .nv-hero-root ::selection {

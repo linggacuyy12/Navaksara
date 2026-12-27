@@ -16,6 +16,10 @@ export default function Home() {
     setHeroOpened(true);
   }, []);
 
+  const scrollToSection = useCallback((id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
   useEffect(() => {
     const targetId =
       location.state?.scrollTo ?? (location.hash ? location.hash.slice(1) : null);
@@ -29,7 +33,11 @@ export default function Home() {
   return (
     <main id="main-content" className="flex-1 overflow-x-clip bg-obsidian text-chalk">
       <NavaksaraSplash onOpenHero={openHero} />
-      <Hero opened={heroOpened} />
+      <Hero
+        opened={heroOpened}
+        onExplore={() => scrollToSection("peta-lontar")}
+        onReadHistory={() => scrollToSection("sejarah")}
+      />
       <HistorySection />
       <NameCardStudio />
       <LearningPathSelector />
