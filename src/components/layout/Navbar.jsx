@@ -103,12 +103,6 @@ export function Navbar() {
 
         <nav aria-label="Primary" className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 lg:gap-4 xl:gap-5 shrink-0">
           <div className="hidden lg:flex items-center gap-4 xl:gap-6 font-mono text-[11px] uppercase tracking-[0.12em] xl:tracking-[0.14em] whitespace-nowrap">
-            <Link to="/" state={{ scrollTo: "sejarah" }} className={cn("transition-colors", location.pathname === "/" && activeSection === "sejarah" ? "text-champagne font-semibold border-b border-champagne/70 pb-0.5" : "text-graphite hover:text-chalk")}>
-              {content.ui.nav.history}
-            </Link>
-            <Link to="/" state={{ scrollTo: "kartu-aksara" }} className={cn("transition-colors", location.pathname === "/" && activeSection === "kartu-aksara" ? "text-champagne font-semibold border-b border-champagne/70 pb-0.5" : "text-graphite hover:text-chalk")}>
-              {language === "en" ? "Name Card" : "Kartu Aksara"}
-            </Link>
             <Link to="/" state={{ scrollTo: "peta-lontar" }} className={cn("transition-colors", location.pathname === "/" && activeSection === "peta-lontar" ? "text-champagne font-semibold border-b border-champagne/70 pb-0.5" : "text-graphite hover:text-chalk")}>
               {content.ui.nav.lontarMap}
             </Link>
