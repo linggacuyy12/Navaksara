@@ -174,6 +174,51 @@ html[data-theme="light"] .editorial-photo {
   filter: contrast(1.04) saturate(0.96);
 }
 
+html[data-splash="on"] [data-nav-wordmark] {
+  @apply opacity-0;
+}
+
+.nv-splash {
+  animation: nv-splash-failsafe 0.4s ease 5.5s forwards;
+}
+
+.nv-splash-word {
+  @apply font-semibold tracking-[-0.03em];
+  font-size: clamp(2.25rem, 10.5vw, 9rem);
+}
+
+.nv-splash-aura {
+  background: radial-gradient(
+    circle,
+    rgba(240, 206, 134, 0.11) 0%,
+    rgba(240, 206, 134, 0.035) 38%,
+    transparent 68%
+  );
+}
+
+html[data-theme="light"] .nv-splash-aura {
+  background: radial-gradient(
+    circle,
+    rgba(154, 107, 31, 0.08) 0%,
+    rgba(154, 107, 31, 0.02) 40%,
+    transparent 70%
+  );
+}
+
+@keyframes nv-splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .nv-splash-word {
+    font-size: clamp(2rem, 7.5vw, 4.5rem);
+  }
+}
+
 /* Balinese Tridatu hairline signature (Barak vermilion, Putih chalk, Selem obsidian) */
 .nv-tridatu-bar {
   background: linear-gradient(

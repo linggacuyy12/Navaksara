@@ -1,9 +1,23 @@
+import { useEffect, useRef } from 'react'
+import { createRevealContext } from '@/lib/gsapMotion'
 import LontarWorkbench from './LontarWorkbench'
 
-export default function Hero() {
+export default function Hero({ opened = true }) {
+  const heroRef = useRef(null)
+
+  useEffect(() => {
+    if (!opened) return undefined
+    const context = createRevealContext(heroRef.current, '[data-hero-reveal]', {
+      y: 18,
+      duration: 0.65,
+      stagger: 0.12
+    })
+    return () => context?.revert()
+  }, [opened])
+
   return (
-    <section className="mx-auto grid min-h-[calc(100svh-var(--nav-height))] max-w-7xl items-center gap-8 px-5 py-9 sm:grid-cols-2 sm:gap-8 sm:px-10 sm:py-12 lg:gap-14 lg:px-16">
-      <div className="min-w-0">
+    <section ref={heroRef} className="mx-auto grid min-h-[calc(100svh-var(--nav-height))] max-w-7xl items-center gap-8 px-5 py-9 sm:grid-cols-2 sm:gap-8 sm:px-10 sm:py-12 lg:gap-14 lg:px-16">
+      <div data-hero-reveal className="min-w-0">
         <p className="flex items-center gap-3 font-mono text-xs leading-relaxed font-medium tracking-wide text-graphite uppercase sm:tracking-wider">
           <span className="h-0.5 w-8 shrink-0 tridatu" />
           NAVAKSARA · WARISAN AKSARA BALI
@@ -25,7 +39,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <LontarWorkbench />
+      <div data-hero-reveal>
+        <LontarWorkbench />
+      </div>
     </section>
   )
 }

@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { NavaksaraSplash } from "@/components/hero/NavaksaraSplash";
 import { LontarMap } from "@/components/lontar/LontarMap";
+import { shouldShowSplash } from "@/lib/homeIntro";
 import Hero from "./sections/Hero";
 import HistorySection from "./sections/HistorySection";
 import NameCardStudio from "./sections/NameCardStudio";
@@ -8,6 +10,11 @@ import LearningPathSelector from "./sections/LearningPathSelector";
 
 export default function Home() {
   const location = useLocation();
+  const [heroOpened, setHeroOpened] = useState(() => !shouldShowSplash());
+
+  const openHero = useCallback(() => {
+    setHeroOpened(true);
+  }, []);
 
   useEffect(() => {
     const targetId =
@@ -21,7 +28,8 @@ export default function Home() {
 
   return (
     <main id="main-content" className="flex-1 overflow-x-clip bg-obsidian text-chalk">
-      <Hero />
+      <NavaksaraSplash onOpenHero={openHero} />
+      <Hero opened={heroOpened} />
       <HistorySection />
       <NameCardStudio />
       <LearningPathSelector />
