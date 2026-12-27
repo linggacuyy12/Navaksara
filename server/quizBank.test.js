@@ -6,7 +6,7 @@ describe("server quizBank", () => {
     expect(Object.keys(QUIZ_ANSWER_BANK)).toHaveLength(23);
   });
 
-  it("grades multiple-choice questions accurately and returns localized explanation", () => {
+  it("grades multiple-choice questions without returning answer keys", () => {
     const correct = gradeQuizSubmission({
       questionId: "w-q1",
       language: "en",
@@ -14,8 +14,7 @@ describe("server quizBank", () => {
     });
     expect(correct.status).toBe(200);
     expect(correct.result?.isCorrect).toBe(true);
-    expect(correct.result?.correctIndex).toBe(0);
-    expect(correct.result?.explanation).toBeTruthy();
+    expect(correct.result).toEqual({ questionId: "w-q1", isCorrect: true });
 
     const wrong = gradeQuizSubmission({
       questionId: "w-q1",
@@ -24,7 +23,7 @@ describe("server quizBank", () => {
     });
     expect(wrong.status).toBe(200);
     expect(wrong.result?.isCorrect).toBe(false);
-    expect(wrong.result?.correctIndex).toBe(0);
+    expect(wrong.result).toEqual({ questionId: "w-q1", isCorrect: false });
   });
 
   it("grades reading questions with diacritic and punctuation normalization", () => {
@@ -35,7 +34,7 @@ describe("server quizBank", () => {
     });
     expect(res.status).toBe(200);
     expect(res.result?.isCorrect).toBe(true);
-    expect(res.result?.correctAnswer).toBe("Soré bapa meli lélé.");
+    expect(res.result).toEqual({ questionId: "s-q5", isCorrect: true });
   });
 
   it("returns 404 for unknown questionId and 400 for empty reading answer", () => {
@@ -44,6 +43,12 @@ describe("server quizBank", () => {
     ).toBe(404);
     expect(
       gradeQuizSubmission({ questionId: "w-q3", textAnswer: "   " }).status,
+    ).toBe(400);
+  });
+
+  it("rejects multiple-choice indexes outside the available option range", () => {
+    expect(
+      gradeQuizSubmission({ questionId: "w-q1", selectedOptionIndex: 4 }).status,
     ).toBe(400);
   });
 });

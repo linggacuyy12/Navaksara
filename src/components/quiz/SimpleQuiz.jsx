@@ -59,7 +59,6 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
 			try {
 				const result = await checkQuizAnswer({
 					questionId: currentQuestion.id,
-					language,
 					selectedOptionIndex: selectedOption
 				});
 				const userAnswer = currentQuestion.options[selectedOption] ?? "";
@@ -71,8 +70,6 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
 					isCorrect: result.isCorrect,
 					userAnswer,
 					selectedOptionIndex: selectedOption,
-					correctOptionIndex: result.correctIndex,
-					explanation: result.explanation
 				});
 			} catch (err) {
 				setCheckError(err instanceof Error ? err.message : language === "en" ? "Unable to verify answer. Please try again." : "Gagal memeriksa jawaban. Silakan coba lagi.");
@@ -92,7 +89,6 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
 		try {
 			const result = await checkQuizAnswer({
 				questionId: currentQuestion.id,
-				language,
 				textAnswer: trimmed
 			});
 			setCheckedResult(result);
@@ -101,9 +97,7 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
 				questionId: currentQuestion.id,
 				diagnosticCategory: currentQuestion.diagnosticCategory,
 				isCorrect: result.isCorrect,
-				userAnswer: trimmed,
-				correctAnswer: result.correctAnswer,
-				explanation: result.explanation
+				userAnswer: trimmed
 			});
 		} catch (err) {
 			setCheckError(err instanceof Error ? err.message : language === "en" ? "Unable to verify answer. Please try again." : "Gagal memeriksa jawaban. Silakan coba lagi.");
@@ -187,7 +181,6 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
               </h4>
               {wrongItems.map(({ record, question }) => {
 			if (!question) return null;
-			const correctLabel = question.type === "multiple-choice" && record.correctOptionIndex !== undefined ? question.options[record.correctOptionIndex] ?? "" : record.correctAnswer ?? "";
 			const userAnswerLabel = question.type === "multiple-choice" && record.selectedOptionIndex !== undefined ? question.options[record.selectedOptionIndex] ?? record.userAnswer : record.userAnswer;
 			return <div key={question.id} className="border border-line bg-obsidian-well p-4 space-y-2 rounded-[8px]">
                     <div className="flex items-start justify-between gap-3">
@@ -203,16 +196,7 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
                         </span>
                         {userAnswerLabel}
                       </p>
-                      <p className="text-sage-light font-medium">
-                        <span className="font-mono uppercase tracking-wider mr-1.5">
-                          {quizUi.correctAnswerLabel}:
-                        </span>
-                        {correctLabel}
-                      </p>
                     </div>
-                    {record.explanation && <p className="text-xs leading-relaxed text-graphite pt-2 border-t border-line">
-                        {record.explanation}
-                      </p>}
                   </div>;
 		})}
             </div>}
@@ -290,7 +274,7 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
         {currentQuestion.type === "multiple-choice" ? <div role="radiogroup" aria-label={currentQuestion.prompt} className="mt-6 grid grid-cols-1 gap-2.5">
             {currentQuestion.options.map((option, idx) => {
 		const isSelected = selectedOption === idx;
-		const isCorrectChoice = hasChecked && idx === checkedResult?.correctIndex;
+			const isCorrectChoice = hasChecked && checkedResult?.isCorrect && idx === selectedOption;
 		let stateClasses = "border-line bg-obsidian-well hover:border-champagne/50 text-chalk";
 		if (hasChecked) {
 			if (isCorrectChoice) stateClasses = "border-sage-light bg-sage-light/12 text-chalk";
@@ -346,18 +330,6 @@ export function SimpleQuiz({ mode, questions, chapterId, onCompleteExam, nextCha
                   <span className="text-rust-light">{quizUi.incorrectFeedback}</span>
                 </>}
             </div>
-
-            {currentQuestion.type === "reading" && !isCurrentCorrect && checkedResult.correctAnswer && <p className="mt-2 font-mono text-xs text-sage-light">
-                {quizUi.correctAnswerLabel}:{" "}
-                <strong className="text-sm">{checkedResult.correctAnswer}</strong>
-              </p>}
-
-            <p className="mt-2 text-sm leading-relaxed text-chalk">
-              {checkedResult.explanation}
-            </p>
-            {currentQuestion.type === "reading" && currentQuestion.meaning && <p className="mt-1 font-mono text-xs text-graphite">
-                {currentQuestion.meaning}
-              </p>}
           </div>}
 
         <div className="mt-6 pt-5 border-t border-line flex justify-end">

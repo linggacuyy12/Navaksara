@@ -119,7 +119,6 @@ export function QuizSummary({ questions, records, onRetake }) {
           </div> : <div className="space-y-3">
             {wrongItems.map(({ record, question }) => {
 		if (!question) return null;
-		const correctLabel = question.type === "multiple-choice" && record.correctOptionIndex !== undefined ? question.options[record.correctOptionIndex] ?? "" : record.correctAnswer ?? "";
 		const userAnswerLabel = question.type === "multiple-choice" && record.selectedOptionIndex !== undefined ? question.options[record.selectedOptionIndex] ?? record.userAnswer : record.userAnswer;
 		return <div key={question.id} className="border border-line bg-obsidian-surface p-4 sm:p-5 space-y-2.5 rounded-[10px]">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -143,17 +142,7 @@ export function QuizSummary({ questions, records, onRetake }) {
                       </span>
                       {userAnswerLabel}
                     </p>
-                    <p className="text-sage-light font-medium">
-                      <span className="font-mono uppercase tracking-wider mr-1.5">
-                        {quizUi.correctAnswerLabel}:
-                      </span>
-                      {correctLabel}
-                    </p>
                   </div>
-
-                  {record.explanation && <p className="text-xs sm:text-sm leading-relaxed text-graphite pt-2 border-t border-line">
-                      {record.explanation}
-                    </p>}
                 </div>;
 	})}
           </div>}

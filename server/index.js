@@ -18,14 +18,13 @@ export function createApp() {
   });
 
   app.post("/api/quiz/check", (req, res) => {
-    const { questionId, language, selectedOptionIndex, textAnswer } = req.body ?? {};
+    const { questionId, selectedOptionIndex, textAnswer } = req.body ?? {};
     if (typeof questionId !== "string" || !questionId.trim()) {
       return res.status(400).json({ error: "questionId is required" });
     }
 
     const graded = gradeQuizSubmission({
       questionId: questionId.trim(),
-      language,
       selectedOptionIndex,
       textAnswer,
     });

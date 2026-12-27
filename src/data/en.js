@@ -119,7 +119,6 @@ export const enContent = {
 			chapterQuizDoneHeading: "Quiz Done",
 			wrongReviewHeading: "Questions That Took Extra Tries",
 			yourAnswerLabel: "First Attempt",
-			correctAnswerLabel: "Right Answer",
 			noMistakes: "You got every question right on the first try.",
 			totalScoreLabel: "First-Try Score",
 			emptyAnswerWarning: "Pick or type an answer first.",
@@ -411,7 +410,6 @@ export const enContent = {
 						"Only one-letter words end with 'a'",
 						"ᬫ is short for the word 'mata'"
 					],
-					explanation: "Every plain Wianjana letter automatically includes the 'a' sound, so ᬫ reads as 'ma'."
 				},
 				{
 					id: "w-q2",
@@ -425,7 +423,6 @@ export const enContent = {
 						"Ulu",
 						"Bisah"
 					],
-					explanation: "Carik siki (᭞, one bar) is like a comma. Carik kalih (᭟, two bars) ends the sentence like a period."
 				},
 				{
 					id: "w-q3",
@@ -436,7 +433,6 @@ export const enContent = {
 					balinesePrompt: "ᬓᬘᬫᬢ᭟",
 					meaning: "eyeglasses",
 					hint: "Four plain base letters in a row (all carry 'a'), ending with the period mark (carik kalih).",
-					explanation: "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ (period) reads Kacamata."
 				}
 			]
 		},
@@ -689,7 +685,6 @@ export const enContent = {
 						"ᬕᬾᬤᭂ",
 						"ᬕᭂᬤᬾ"
 					],
-					explanation: "'ge-' is soft so it takes pepet (ᬕᭂ). '-dé' is sharp so it takes taleng (ᬤᬾ)."
 				},
 				{
 					id: "s-q2",
@@ -703,7 +698,6 @@ export const enContent = {
 						"Ulu & suku",
 						"Cecek & surang"
 					],
-					explanation: "Ra and la never wear pepet, so weak 're' and 'le' switch to Ra Repa (ᬋ) and La Lenga (ᬍ)."
 				},
 				{
 					id: "s-q3",
@@ -718,7 +712,6 @@ export const enContent = {
 						"Pepet",
 						"Adeg-Adeg"
 					],
-					explanation: "Taleng Tedong goes on both the left and right of a base letter to turn 'a' into 'o', like ᬓ (ka) becoming ᬓᭀ (ko)."
 				},
 				{
 					id: "s-q4",
@@ -729,7 +722,6 @@ export const enContent = {
 					balinesePrompt: "ᬳᬶᬩᬸ ᬫᭂᬮᬶ ᬩᬶᬬᬸ᭟",
 					meaning: "Mother buys bananas.",
 					hint: "Watch for pepet (soft 'e') in the second word and the helper letter ya (ᬬ) in the third word.",
-					explanation: "ᬳᬶᬩᬸ (Ibu) ᬫᭂᬮᬶ (meli) ᬩᬶᬬᬸ᭟ (biu.)."
 				},
 				{
 					id: "s-q5",
@@ -740,7 +732,6 @@ export const enContent = {
 					balinesePrompt: "ᬲᭀᬭᬾ ᬩᬧ ᬫᭂᬮᬶ ᬮᬾᬮᬾ᭟",
 					meaning: "In the afternoon, father buys catfish.",
 					hint: "Word 1 uses taleng tedong (o) and taleng (é).",
-					explanation: "ᬲᭀᬭᬾ = Soré, ᬩᬧ = bapa, ᬫᭂᬮᬶ = meli, ᬮᬾᬮᬾ᭟ = lélé."
 				}
 			]
 		},
@@ -911,7 +902,6 @@ export const enContent = {
 						"Ra and ha are not used anymore",
 						"Adeg-adeg only goes at the start of a word"
 					],
-					explanation: "Ending -ng, -r, and -h always use cecek, surang, and bisah instead of adeg-adeg."
 				},
 				{
 					id: "t-q2",
@@ -926,7 +916,6 @@ export const enContent = {
 						"sawang · sawar · sawah · sawan",
 						"sawah · sawar · sawang · sawan"
 					],
-					explanation: "Cecek (-ng gives sawang), surang (-r gives sawar), bisah (-h gives sawah), and na + adeg-adeg (-n gives sawan)."
 				},
 				{
 					id: "t-q3",
@@ -937,7 +926,6 @@ export const enContent = {
 					balinesePrompt: "ᬩᬧ ᬓ ᬧᬲᬃ ᬗᬩ ᬩᬯᬂ᭟",
 					meaning: "Father goes to the market bringing shallots.",
 					hint: "Word 3 ends with surang (-r) and word 5 ends with cecek (-ng).",
-					explanation: "ᬩᬧ (Bapa) ᬓ (ka) ᬧᬲᬃ (pasar) ᬗᬩ (ngaba) ᬩᬯᬂ᭟ (bawang.)."
 				},
 				{
 					id: "t-q4",
@@ -948,7 +936,6 @@ export const enContent = {
 					balinesePrompt: "ᬕᬚᬄ ᬗᬫᬄ ᬧᬤᬂ ᬳᬮᬲ᭄᭟",
 					meaning: "The elephant eats forest grass.",
 					hint: "The first two words end with bisah (-h), the third with cecek (-ng), and the fourth ends with adeg-adeg.",
-					explanation: "ᬕᬚᬄ (Gajah, bisah) ᬗᬫᬄ (ngamah, bisah) ᬧᬤᬂ (padang, cecek) ᬳᬮᬲ᭄᭟ (alas., adeg-adeg)."
 				},
 				{
 					id: "t-q5",
@@ -959,7 +946,6 @@ export const enContent = {
 					balinesePrompt: "ᬯᬃᬕ ᬲᬩᬃ ᬜᬕ ᬧᬕᬃ ᬢᬫᬦ᭄᭟",
 					meaning: "Citizens patiently guard the park fence.",
 					hint: "Surang (-r) appears mid-word in word 1 and at the end of words 2 and 4; the last word ends with adeg-adeg.",
-					explanation: "ᬯᬃᬕ (Warga) ᬲᬩᬃ (sabar) ᬜᬕ (nyaga) ᬧᬕᬃ (pagar) ᬢᬫᬦ᭄᭟ (taman.)."
 				}
 			]
 		}
@@ -999,7 +985,6 @@ export const enContent = {
 					"The 'i' sound (reads mi and ti)",
 					"The 'u' sound (reads mu and tu)"
 				],
-				explanation: "Every plain Wianjana letter already carries 'a', so ᬫ reads 'ma' and ᬢ reads 'ta'."
 			},
 			{
 				id: "fq-2",
@@ -1014,7 +999,6 @@ export const enContent = {
 					"Because every fruit name needs the letter ya",
 					"To turn 'i' into 'o'"
 				],
-				explanation: "One letter cannot hold two vowel marks, so we put ya (ᬬ) between 'i' and 'u'."
 			},
 			{
 				id: "fq-3",
@@ -1028,7 +1012,6 @@ export const enContent = {
 					"Adeg-adeg & surang",
 					"Taleng & cecek"
 				],
-				explanation: "Carik siki (᭞) is a comma pause and carik kalih (᭟) ends a sentence like a period."
 			},
 			{
 				id: "fq-4",
@@ -1039,7 +1022,6 @@ export const enContent = {
 				balinesePrompt: "ᬓᬘᬫᬢ᭟",
 				meaning: "eyeglasses",
 				hint: "Four plain base letters in a row (all carry 'a'), ending with the period mark (carik kalih).",
-				explanation: "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ reads Kacamata."
 			},
 			{
 				id: "fq-5",
@@ -1053,7 +1035,6 @@ export const enContent = {
 					"ᬭᬾᬕ and ᬮᬾᬕ",
 					"ᬭᬶᬕ and ᬮᬶᬕ"
 				],
-				explanation: "Ra and la cannot take pepet, so weak 're' and 'le' use Ra Repa (ᬋ) and La Lenga (ᬍ)."
 			},
 			{
 				id: "fq-6",
@@ -1067,7 +1048,6 @@ export const enContent = {
 					"'a' only sounds 'a' before adeg-adeg",
 					"Lima needs a ya in the middle"
 				],
-				explanation: "Words like bapa, lima, teka, and sega keep their final letter plain with no pepet."
 			},
 			{
 				id: "fq-7",
@@ -1078,7 +1058,6 @@ export const enContent = {
 				balinesePrompt: "ᬤᬾᬲ ᬲᬦᬸᬃ",
 				meaning: "Sanur Village",
 				hint: "Taleng (é) in the first word; surang (-r) closing the second word.",
-				explanation: "ᬤᬾᬲ (Désa) + ᬲᬦᬸᬃ (Sanur)."
 			},
 			{
 				id: "fq-8",
@@ -1092,7 +1071,6 @@ export const enContent = {
 					"ᬧᬲᬃ (pasar)",
 					"ᬳᬸᬫᬄ (umah)"
 				],
-				explanation: "Cecek and bisah only go at the end of a word. Only surang (-r) can sit directly in the middle."
 			},
 			{
 				id: "fq-9",
@@ -1103,7 +1081,6 @@ export const enContent = {
 				balinesePrompt: "ᬧᬲᬃ ᬩᬤᬸᬂ",
 				meaning: "Badung Market",
 				hint: "Surang (-r) closes word 1; cecek (-ng) closes word 2.",
-				explanation: "ᬧᬲᬃ (Pasar) + ᬩᬤᬸᬂ (Badung)."
 			},
 			{
 				id: "fq-10",
@@ -1114,7 +1091,6 @@ export const enContent = {
 				balinesePrompt: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
 				meaning: "Hospital",
 				hint: "Word 1 ends with bisah (-h); word 2 uses ulu (i) and ends with adeg-adeg on the last letter.",
-				explanation: "ᬭᬸᬫᬄ (Rumah) + ᬲᬓᬶᬢ᭄ (Sakit)."
 			}
 		]
 	}

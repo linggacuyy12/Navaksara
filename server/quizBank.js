@@ -234,18 +234,15 @@ export const QUIZ_ANSWER_BANK = {
   }
 };
 
-export function gradeQuizSubmission({ questionId, language = "id", selectedOptionIndex, textAnswer }) {
+export function gradeQuizSubmission({ questionId, selectedOptionIndex, textAnswer }) {
   const entry = QUIZ_ANSWER_BANK[questionId];
   if (!entry) {
     return { error: "Question not found", status: 404 };
   }
 
-  const lang = language === "en" ? "en" : "id";
-  const explanation = entry.explanation?.[lang] ?? entry.explanation?.id ?? "";
-
   if (entry.type === "multiple-choice") {
-    const idx = Number(selectedOptionIndex);
-    if (!Number.isInteger(idx) || idx < 0) {
+    const idx = selectedOptionIndex;
+    if (typeof idx !== "number" || !Number.isInteger(idx) || idx < 0 || idx > 3) {
       return { error: "Invalid option index", status: 400 };
     }
     const isCorrect = idx === entry.correctIndex;
@@ -254,8 +251,6 @@ export function gradeQuizSubmission({ questionId, language = "id", selectedOptio
       result: {
         questionId,
         isCorrect,
-        correctIndex: entry.correctIndex,
-        explanation,
       },
     };
   }
@@ -273,8 +268,6 @@ export function gradeQuizSubmission({ questionId, language = "id", selectedOptio
     result: {
       questionId,
       isCorrect,
-      correctAnswer: entry.correctAnswer,
-      explanation,
     },
   };
 }

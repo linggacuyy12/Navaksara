@@ -119,7 +119,6 @@ export const idContent = {
 			chapterQuizDoneHeading: "Kuis Selesai",
 			wrongReviewHeading: "Soal yang Perlu Lebih dari 1 Percobaan",
 			yourAnswerLabel: "Jawaban Awalmu",
-			correctAnswerLabel: "Jawaban Benar",
 			noMistakes: "Semua soal langsung benar di percobaan pertama.",
 			totalScoreLabel: "Skor Percobaan 1",
 			emptyAnswerWarning: "Pilih atau ketik jawabanmu terlebih dahulu.",
@@ -411,7 +410,6 @@ export const idContent = {
 						"Karena semua kata satu huruf otomatis diakhiri 'a'",
 						"Karena ᬫ adalah singkatan dari kata 'mata'"
 					],
-					explanation: "Benar, setiap huruf dasar (Wianjana polos) otomatis dibaca dengan bunyi 'a', jadi ᬫ langsung berbunyi 'ma'."
 				},
 				{
 					id: "w-q2",
@@ -425,7 +423,6 @@ export const idContent = {
 						"Ulu",
 						"Bisah"
 					],
-					explanation: "Carik siki (᭞) yang satu garis dipakai seperti koma, sedangkan carik kalih (᭟) yang dua garis dipakai seperti titik."
 				},
 				{
 					id: "w-q3",
@@ -436,7 +433,6 @@ export const idContent = {
 					balinesePrompt: "ᬓᬘᬫᬢ᭟",
 					meaning: "kacamata",
 					hint: "Empat huruf dasar polos berurutan (semuanya berbunyi 'a'), lalu ditutup tanda titik (carik kalih).",
-					explanation: "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ (titik) dibaca Kacamata."
 				}
 			]
 		},
@@ -689,7 +685,6 @@ export const idContent = {
 						"ᬕᬾᬤᭂ",
 						"ᬕᭂᬤᬾ"
 					],
-					explanation: "Suku 'ge-' pakai pepet (ᬕᭂ) karena bunyinya lemah, dan '-dé' pakai taleng (ᬤᬾ) karena bunyinya tegas."
 				},
 				{
 					id: "s-q2",
@@ -703,7 +698,6 @@ export const idContent = {
 						"Ulu & suku",
 						"Cecek & surang"
 					],
-					explanation: "Huruf ra dan la tidak boleh diberi pepet, jadi diganti Ra Repa (ᬋ) dan La Lenga (ᬍ)."
 				},
 				{
 					id: "s-q3",
@@ -718,7 +712,6 @@ export const idContent = {
 						"Pepet",
 						"Adeg-Adeg"
 					],
-					explanation: "Taleng Tedong mengapit sisi kiri dan kanan huruf dasar untuk mengubah 'a' menjadi 'o', seperti ᬓ (ka) jadi ᬓᭀ (ko)."
 				},
 				{
 					id: "s-q4",
@@ -729,7 +722,6 @@ export const idContent = {
 					balinesePrompt: "ᬳᬶᬩᬸ ᬫᭂᬮᬶ ᬩᬶᬬᬸ᭟",
 					meaning: "Ibu membeli pisang.",
 					hint: "Perhatikan pepet (e lemah) di kata kedua dan huruf bantu ya (ᬬ) di kata ketiga.",
-					explanation: "ᬳᬶᬩᬸ (Ibu) ᬫᭂᬮᬶ (meli) ᬩᬶᬬᬸ᭟ (biu.)."
 				},
 				{
 					id: "s-q5",
@@ -740,7 +732,6 @@ export const idContent = {
 					balinesePrompt: "ᬲᭀᬭᬾ ᬩᬧ ᬫᭂᬮᬶ ᬮᬾᬮᬾ᭟",
 					meaning: "Sore hari ayah membeli ikan lele.",
 					hint: "Kata pertama pakai taleng tedong (o) dan taleng (é).",
-					explanation: "ᬲᭀᬭᬾ = Soré, ᬩᬧ = bapa, ᬫᭂᬮᬶ = meli, ᬮᬾᬮᬾ᭟ = lélé."
 				}
 			]
 		},
@@ -911,7 +902,6 @@ export const idContent = {
 						"Karena huruf ra dan ha tidak dipakai lagi",
 						"Karena adeg-adeg hanya dipakai di awal kata"
 					],
-					explanation: "Bunyi mati -ng, -r, dan -h wajib memakai tanda khusus cecek, surang, dan bisah, bukan adeg-adeg."
 				},
 				{
 					id: "t-q2",
@@ -926,7 +916,6 @@ export const idContent = {
 						"sawang · sawar · sawah · sawan",
 						"sawah · sawar · sawang · sawan"
 					],
-					explanation: "Cecek (-ng jadi sawang), surang (-r jadi sawar), bisah (-h jadi sawah), dan na + adeg-adeg (-n jadi sawan)."
 				},
 				{
 					id: "t-q3",
@@ -937,7 +926,6 @@ export const idContent = {
 					balinesePrompt: "ᬩᬧ ᬓ ᬧᬲᬃ ᬗᬩ ᬩᬯᬂ᭟",
 					meaning: "Ayah pergi ke pasar membawa bawang.",
 					hint: "Kata ketiga diakhiri surang (-r) dan kata kelima diakhiri cecek (-ng).",
-					explanation: "ᬩᬧ (Bapa) ᬓ (ka) ᬧᬲᬃ (pasar) ᬗᬩ (ngaba) ᬩᬯᬂ᭟ (bawang.)."
 				},
 				{
 					id: "t-q4",
@@ -948,7 +936,6 @@ export const idContent = {
 					balinesePrompt: "ᬕᬚᬄ ᬗᬫᬄ ᬧᬤᬂ ᬳᬮᬲ᭄᭟",
 					meaning: "Gajah memakan rumput hutan.",
 					hint: "Dua kata pertama ditutup bisah (-h), kata ketiga cecek (-ng), dan kata keempat ditutup adeg-adeg.",
-					explanation: "ᬕᬚᬄ (Gajah, bisah) ᬗᬫᬄ (ngamah, bisah) ᬧᬤᬂ (padang, cecek) ᬳᬮᬲ᭄᭟ (alas., adeg-adeg)."
 				},
 				{
 					id: "t-q5",
@@ -959,7 +946,6 @@ export const idContent = {
 					balinesePrompt: "ᬯᬃᬕ ᬲᬩᬃ ᬜᬕ ᬧᬕᬃ ᬢᬫᬦ᭄᭟",
 					meaning: "Warga dengan sabar menjaga pagar taman.",
 					hint: "Ada surang (-r) di tengah kata pertama serta di akhir kata kedua dan keempat; kata terakhir ditutup adeg-adeg.",
-					explanation: "ᬯᬃᬕ (Warga) ᬲᬩᬃ (sabar) ᬜᬕ (nyaga) ᬧᬕᬃ (pagar) ᬢᬫᬦ᭄᭟ (taman.)."
 				}
 			]
 		}
@@ -999,7 +985,6 @@ export const idContent = {
 					"Bunyi 'i' (dibaca mi dan ti)",
 					"Bunyi 'u' (dibaca mu dan tu)"
 				],
-				explanation: "Setiap huruf dasar Wianjana sudah membawa bunyi 'a', jadi ᬫ dibaca 'ma' dan ᬢ dibaca 'ta'."
 			},
 			{
 				id: "fq-2",
@@ -1014,7 +999,6 @@ export const idContent = {
 					"Karena semua nama buah wajib memakai huruf ya",
 					"Supaya bunyi 'i' berubah jadi 'o'"
 				],
-				explanation: "Satu huruf tidak boleh ditumpuki dua tanda vokal, jadi setelah 'i' kita sisipkan ya (ᬬ) sebelum menulis 'u'."
 			},
 			{
 				id: "fq-3",
@@ -1028,7 +1012,6 @@ export const idContent = {
 					"Adeg-adeg & surang",
 					"Taleng & cecek"
 				],
-				explanation: "Carik siki (᭞) untuk koma dan carik kalih (᭟) untuk titik di akhir kalimat."
 			},
 			{
 				id: "fq-4",
@@ -1039,7 +1022,6 @@ export const idContent = {
 				balinesePrompt: "ᬓᬘᬫᬢ᭟",
 				meaning: "kacamata",
 				hint: "Empat huruf dasar polos berurutan (semuanya berbunyi 'a'), lalu ditutup tanda titik (carik kalih).",
-				explanation: "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ dibaca Kacamata."
 			},
 			{
 				id: "fq-5",
@@ -1053,7 +1035,6 @@ export const idContent = {
 					"ᬭᬾᬕ dan ᬮᬾᬕ",
 					"ᬭᬶᬕ dan ᬮᬶᬕ"
 				],
-				explanation: "Huruf ra dan la tidak boleh diberi pepet, jadi untuk bunyi 'e' lemah pakai Ra Repa (ᬋ) dan La Lenga (ᬍ)."
 			},
 			{
 				id: "fq-6",
@@ -1067,7 +1048,6 @@ export const idContent = {
 					"Karena bunyi 'a' hanya berlaku sebelum adeg-adeg",
 					"Karena kata lima harus pakai huruf ya"
 				],
-				explanation: "Kata seperti bapa, lima, teka, dan sega tetap ditulis polos tanpa pepet di huruf terakhirnya."
 			},
 			{
 				id: "fq-7",
@@ -1078,7 +1058,6 @@ export const idContent = {
 				balinesePrompt: "ᬤᬾᬲ ᬲᬦᬸᬃ",
 				meaning: "Desa Sanur",
 				hint: "Kata pertama pakai taleng (é); kata kedua diakhiri surang (-r).",
-				explanation: "ᬤᬾᬲ (Désa) + ᬲᬦᬸᬃ (Sanur)."
 			},
 			{
 				id: "fq-8",
@@ -1092,7 +1071,6 @@ export const idContent = {
 					"ᬧᬲᬃ (pasar)",
 					"ᬳᬸᬫᬄ (umah)"
 				],
-				explanation: "Cecek dan bisah hanya boleh di akhir kata. Di tengah kata, hanya surang (-r) yang boleh dipakai langsung."
 			},
 			{
 				id: "fq-9",
@@ -1103,7 +1081,6 @@ export const idContent = {
 				balinesePrompt: "ᬧᬲᬃ ᬩᬤᬸᬂ",
 				meaning: "Pasar Badung",
 				hint: "Kata pertama diakhiri surang (-r), kata kedua diakhiri cecek (-ng).",
-				explanation: "ᬧᬲᬃ (Pasar) + ᬩᬤᬸᬂ (Badung)."
 			},
 			{
 				id: "fq-10",
@@ -1114,7 +1091,6 @@ export const idContent = {
 				balinesePrompt: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
 				meaning: "Rumah Sakit",
 				hint: "Kata pertama ditutup bisah (-h); kata kedua memakai ulu (i) dan ditutup adeg-adeg di huruf terakhir.",
-				explanation: "ᬭᬸᬫᬄ (Rumah) + ᬲᬓᬶᬢ᭄ (Sakit)."
 			}
 		]
 	}
