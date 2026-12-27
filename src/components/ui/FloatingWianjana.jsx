@@ -1,21 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useLearning } from "@/context/LearningContext";
 import { WIANJANA_DATA } from "@/data/wianjanaData";
+import { gsap, prefersReducedMotion } from "@/lib/gsapMotion";
+
 export function FloatingWianjana() {
 	const { language, content } = useLanguage();
 	const { isExamActive } = useLearning();
-	const shouldReduceMotion = useReducedMotion();
 	const [open, setOpen] = useState(false);
 	const triggerRef = useRef(null);
+	const dialogRef = useRef(null);
+
 	const closePanel = useCallback(() => {
 		setOpen(false);
 		requestAnimationFrame(() => {
 			triggerRef.current?.focus();
 		});
 	}, []);
+
 	useEffect(() => {
 		if (!open || isExamActive) return;
 		const handleKeyDown = (event) => {
@@ -23,21 +26,30 @@ export function FloatingWianjana() {
 		};
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [
-		closePanel,
-		isExamActive,
-		open
-	]);
+	}, [closePanel, isExamActive, open]);
+
+	useEffect(() => {
+		if (!open || prefersReducedMotion() || !dialogRef.current) return;
+		const ctx = gsap.context(() => {
+			gsap.fromTo(
+				dialogRef.current,
+				{ opacity: 0, y: 16 },
+				{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out", clearProps: "transform,opacity" },
+			);
+		});
+		return () => ctx.revert();
+	}, [open]);
+
 	// Completely hidden during Exam Mode (Bilah 04 /ujian)
 	if (isExamActive) {
 		return null;
 	}
-	return <>
-      <AnimatePresence>
-        {open && <>
-            <motion.div key="wianjana-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closePanel} className="fixed inset-0 z-50 bg-black/65" aria-hidden="true" />
 
-            <motion.div key="wianjana-dialog" layoutId={shouldReduceMotion ? undefined : "wianjana-panel"} role="dialog" aria-modal="true" aria-labelledby="floating-wianjana-title" className="fixed z-50 inset-x-0 bottom-0 md:inset-x-auto md:bottom-5 md:right-5 w-full md:w-[720px] max-h-[85dvh] flex flex-col bg-obsidian-surface border border-line text-chalk shadow-2xl rounded-t-[14px] md:rounded-[12px] overflow-hidden pb-[env(safe-area-inset-bottom)] md:pb-0">
+	return <>
+      {open && <>
+          <div onClick={closePanel} className="fixed inset-0 z-50 bg-black/65" aria-hidden="true" />
+
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="floating-wianjana-title" className="fixed z-50 inset-x-0 bottom-0 md:inset-x-auto md:bottom-5 md:right-5 w-full md:w-[720px] max-h-[85dvh] flex flex-col bg-obsidian-surface border border-line text-chalk shadow-2xl rounded-t-[14px] md:rounded-[12px] overflow-hidden pb-[env(safe-area-inset-bottom)] md:pb-0">
               <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-line bg-obsidian text-chalk flex items-start justify-between gap-4">
                 <div className="space-y-1">
                   <h2 id="floating-wianjana-title" className="font-display font-semibold text-xl sm:text-2xl text-chalk leading-tight">
@@ -72,12 +84,11 @@ export function FloatingWianjana() {
                     </div>)}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </>}
-      </AnimatePresence>
 
       {/* Closed Floating Mini-Lontar Blade with Tridatu Knot (compact emblem on < lg) */}
-      {!open && <motion.button ref={triggerRef} type="button" layoutId={shouldReduceMotion ? undefined : "wianjana-panel"} onClick={() => setOpen(true)} aria-label={content.ui.floatingWianjana.panelTitle} title={content.ui.floatingWianjana.panelTitle} className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:right-[max(1.25rem,env(safe-area-inset-right))] z-40 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none cursor-pointer hover:-translate-y-0.5 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne" style={{ background: "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)" }}>
+      {!open && <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-label={content.ui.floatingWianjana.panelTitle} title={content.ui.floatingWianjana.panelTitle} className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:right-[max(1.25rem,env(safe-area-inset-right))] z-40 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none cursor-pointer hover:-translate-y-0.5 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne" style={{ background: "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)" }}>
           {/* Subtle inner golden rim frame on compact mobile/tablet emblem */}
           <span aria-hidden="true" className="lg:hidden absolute inset-[3px] rounded-[9px] border border-[#6E4E2B]/30 pointer-events-none" />
 
@@ -102,6 +113,6 @@ export function FloatingWianjana() {
               {content.ui.floatingWianjana.buttonLabel}
             </span>
           </span>
-        </motion.button>}
+        </button>}
     </>;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
+import { ensureGsapPlugins, gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsapMotion"
 import HistoryCard from "./HistoryCard"
 import { history } from "./historyData"
 
@@ -64,6 +64,7 @@ function DesktopTimeline() {
   const runwayRef = useRef(null)
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
+  const progressBarRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [metrics, setMetrics] = useState({ maxTranslate: 0, runwayHeight: 0 })
   const totalEras = history.eras.length
@@ -96,18 +97,35 @@ function DesktopTimeline() {
     }
   }, [])
 
-  const { scrollYProgress } = useScroll({
-    target: runwayRef,
-    offset: ['start 64px', 'end end'],
-  })
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 })
-  const trackX = useTransform(smoothProgress, [0, 1], [0, -metrics.maxTranslate])
-  const progressScale = useTransform(smoothProgress, [0, 1], [0.2, 1])
+  useEffect(() => {
+    const runway = runwayRef.current
+    const track = trackRef.current
+    const bar = progressBarRef.current
+    if (!runway || !track) return
 
-  useEffect(() => scrollYProgress.on('change', (progress) => {
-    const nextIndex = Math.min(totalEras - 1, Math.max(0, Math.round(progress * (totalEras - 1))))
-    setActiveIndex((previous) => previous === nextIndex ? previous : nextIndex)
-  }), [scrollYProgress, totalEras])
+    ensureGsapPlugins()
+    const reduce = prefersReducedMotion()
+    const ctx = gsap.context(() => {
+      const trigger = ScrollTrigger.create({
+        trigger: runway,
+        start: 'top 64px',
+        end: 'bottom bottom',
+        scrub: reduce ? false : 0.45,
+        onUpdate: (self) => {
+          const p = self.progress
+          gsap.set(track, { x: -p * metrics.maxTranslate })
+          if (bar) {
+            gsap.set(bar, { scaleX: 0.2 + p * 0.8 })
+          }
+          const nextIndex = Math.min(totalEras - 1, Math.max(0, Math.round(p * (totalEras - 1))))
+          setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex))
+        },
+      })
+      return () => trigger.kill()
+    }, runwayRef)
+
+    return () => ctx.revert()
+  }, [metrics.maxTranslate, metrics.runwayHeight, totalEras])
 
   const scrollToEra = (index) => {
     const runway = runwayRef.current
@@ -128,13 +146,13 @@ function DesktopTimeline() {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 sm:px-10 lg:px-16">
           <EraControls activeIndex={activeIndex} onSelectEra={scrollToEra} />
           <div className="w-full" ref={viewportRef}>
-            <motion.div className="flex w-max gap-6 py-2" ref={trackRef} style={{ x: trackX, willChange: 'transform' }}>
+            <div className="flex w-max gap-6 py-2 will-change-transform" ref={trackRef}>
               {history.eras.map((era) => <HistoryCard era={era} key={era.id} totalEras={totalEras} />)}
-            </motion.div>
+            </div>
           </div>
           <div className="flex items-center justify-between gap-4">
             <div className="h-0.5 flex-1 overflow-hidden bg-line">
-              <motion.div className="h-full origin-left bg-champagne" style={{ scaleX: progressScale }} />
+              <div ref={progressBarRef} className="h-full origin-left bg-champagne" style={{ transform: 'scaleX(0.2)' }} />
             </div>
             <span className="shrink-0 font-mono text-xs tracking-wide text-graphite uppercase">Gulir ke bawah untuk menggeser lini masa</span>
           </div>
@@ -228,7 +246,7 @@ function MobileTimeline() {
 
 export default function HistoryTimeline() {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia("(min-width: 1024px) and (min-height: 640px)").matches)
-  const prefersReducedMotion = useReducedMotion()
+  const reduceMotion = prefersReducedMotion()
 
   useEffect(() => {
     const query = window.matchMedia("(min-width: 1024px) and (min-height: 640px)")
@@ -237,5 +255,5 @@ export default function HistoryTimeline() {
     return () => query.removeEventListener("change", updateLayout)
   }, [])
 
-  return isDesktop && !prefersReducedMotion ? <DesktopTimeline /> : <MobileTimeline />
+  return isDesktop && !reduceMotion ? <DesktopTimeline /> : <MobileTimeline />
 }
