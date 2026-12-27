@@ -18,61 +18,58 @@ export const QUIZ_ANSWER_BANK = {
     "type": "multiple-choice",
     "correctIndex": 0,
     "explanation": {
-      "id": "Setiap Aksara Wianjana dasar (lagna) secara otomatis sudah membawa vokal inheren 'a'.",
-      "en": "Every base Wianjana (lagna) naturally carries the inherent 'a' sound."
+      "id": "Benar, setiap huruf dasar (Wianjana polos) otomatis dibaca dengan bunyi 'a', jadi ᬫ langsung berbunyi 'ma'.",
+      "en": "Every plain Wianjana letter automatically includes the 'a' sound, so ᬫ reads as 'ma'."
     }
   },
   "w-q2": {
     "type": "multiple-choice",
     "correctIndex": 1,
     "explanation": {
-      "id": "Carik siki (᭞) dipakai sebagai koma, sedangkan carik kalih (᭟) menutup kalimat seperti tanda titik.",
-      "en": "Carik siki (᭞) marks a comma pause, while carik kalih (᭟) closes a sentence."
+      "id": "Carik siki (᭞) yang satu garis dipakai seperti koma, sedangkan carik kalih (᭟) yang dua garis dipakai seperti titik.",
+      "en": "Carik siki (᭞, one bar) is like a comma. Carik kalih (᭟, two bars) ends the sentence like a period."
     }
   },
   "w-q3": {
     "type": "reading",
     "correctAnswer": "Kacamata.",
     "acceptedAnswers": [
-      "kacamata",
       "kacamata."
     ],
     "explanation": {
-      "id": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ (titik) → Kacamata.",
-      "en": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ (period) → Kacamata."
+      "id": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ (titik) dibaca Kacamata.",
+      "en": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ (period) reads Kacamata."
     }
   },
   "s-q1": {
     "type": "multiple-choice",
     "correctIndex": 3,
     "explanation": {
-      "id": "Suku 'ge-' memakai pepet (ᬕᭂ) dan '-dé' memakai taleng (ᬤᬾ) → ᬕᭂᬤᬾ.",
-      "en": "'ge-' uses pepet (ᬕᭂ) and '-dé' uses taleng (ᬤᬾ) → ᬕᭂᬤᬾ."
+      "id": "Suku 'ge-' pakai pepet (ᬕᭂ) karena bunyinya lemah, dan '-dé' pakai taleng (ᬤᬾ) karena bunyinya tegas.",
+      "en": "'ge-' is soft so it takes pepet (ᬕᭂ). '-dé' is sharp so it takes taleng (ᬤᬾ)."
     }
   },
   "s-q2": {
     "type": "multiple-choice",
     "correctIndex": 1,
     "explanation": {
-      "id": "Huruf ra dan la dilarang memakai pepet sehingga diganti Ra Repa (ᬋ) dan La Lenga (ᬍ).",
-      "en": "Ra and la may never wear pepet, so weak 're'/'le' switch to Ra Repa (ᬋ) and La Lenga (ᬍ)."
+      "id": "Huruf ra dan la tidak boleh diberi pepet, jadi diganti Ra Repa (ᬋ) dan La Lenga (ᬍ).",
+      "en": "Ra and la never wear pepet, so weak 're' and 'le' switch to Ra Repa (ᬋ) and La Lenga (ᬍ)."
     }
   },
   "s-q3": {
     "type": "multiple-choice",
     "correctIndex": 0,
     "explanation": {
-      "id": "Taleng Tedong mengapit sisi kiri dan kanan aksara dasar untuk mengubah vokal bawaan 'a' menjadi 'o', misalnya ᬓ (ka) menjadi ᬓᭀ (ko) pada kata kopi (ᬓᭀᬧᬶ).",
-      "en": "Taleng Tedong flanks the left and right sides of a base letter to turn its inherent 'a' vowel into 'o', for example ᬓ (ka) becomes ᬓᭀ (ko) in kopi (ᬓᭀᬧᬶ)."
+      "id": "Taleng Tedong mengapit sisi kiri dan kanan huruf dasar untuk mengubah 'a' menjadi 'o', seperti ᬓ (ka) jadi ᬓᭀ (ko).",
+      "en": "Taleng Tedong goes on both the left and right of a base letter to turn 'a' into 'o', like ᬓ (ka) becoming ᬓᭀ (ko)."
     }
   },
   "s-q4": {
     "type": "reading",
     "correctAnswer": "Ibu meli biu.",
     "acceptedAnswers": [
-      "ibu meli biu",
       "ibu meli biu.",
-      "ibu meli biyu",
       "ibu meli biyu."
     ],
     "explanation": {
@@ -84,9 +81,7 @@ export const QUIZ_ANSWER_BANK = {
     "type": "reading",
     "correctAnswer": "Soré bapa meli lélé.",
     "acceptedAnswers": [
-      "sore bapa meli lele",
       "sore bapa meli lele.",
-      "soré bapa meli lélé",
       "soré bapa meli lélé."
     ],
     "explanation": {
@@ -98,23 +93,22 @@ export const QUIZ_ANSWER_BANK = {
     "type": "multiple-choice",
     "correctIndex": 1,
     "explanation": {
-      "id": "Bunyi mati -ng, -r, dan -h wajib memakai tanda khusus cecek, surang, dan bisah.",
-      "en": "Closing sounds -ng, -r, and -h always use cecek, surang, and bisah."
+      "id": "Bunyi mati -ng, -r, dan -h wajib memakai tanda khusus cecek, surang, dan bisah, bukan adeg-adeg.",
+      "en": "Ending -ng, -r, and -h always use cecek, surang, and bisah instead of adeg-adeg."
     }
   },
   "t-q2": {
     "type": "multiple-choice",
     "correctIndex": 2,
     "explanation": {
-      "id": "Cecek (-ng → sawang), surang (-r → sawar), bisah (-h → sawah), dan na + adeg-adeg (-n → sawan).",
-      "en": "Cecek (-ng → sawang), surang (-r → sawar), bisah (-h → sawah), and na + adeg-adeg (-n → sawan)."
+      "id": "Cecek (-ng jadi sawang), surang (-r jadi sawar), bisah (-h jadi sawah), dan na + adeg-adeg (-n jadi sawan).",
+      "en": "Cecek (-ng gives sawang), surang (-r gives sawar), bisah (-h gives sawah), and na + adeg-adeg (-n gives sawan)."
     }
   },
   "t-q3": {
     "type": "reading",
     "correctAnswer": "Bapa ka pasar ngaba bawang.",
     "acceptedAnswers": [
-      "bapa ka pasar ngaba bawang",
       "bapa ka pasar ngaba bawang."
     ],
     "explanation": {
@@ -126,9 +120,7 @@ export const QUIZ_ANSWER_BANK = {
     "type": "reading",
     "correctAnswer": "Gajah ngamah padang alas.",
     "acceptedAnswers": [
-      "gajah ngamah padang alas",
       "gajah ngamah padang alas.",
-      "gajah ngamah padang halas",
       "gajah ngamah padang halas."
     ],
     "explanation": {
@@ -140,7 +132,6 @@ export const QUIZ_ANSWER_BANK = {
     "type": "reading",
     "correctAnswer": "Warga sabar nyaga pagar taman.",
     "acceptedAnswers": [
-      "warga sabar nyaga pagar taman",
       "warga sabar nyaga pagar taman."
     ],
     "explanation": {
@@ -152,52 +143,51 @@ export const QUIZ_ANSWER_BANK = {
     "type": "multiple-choice",
     "correctIndex": 0,
     "explanation": {
-      "id": "Setiap huruf dasar Wianjana (lagna) sudah membawa vokal bawaan 'a', sehingga ᬫ dibaca 'ma' dan ᬢ dibaca 'ta'.",
-      "en": "Every unmarked base Wianjana (lagna) carries the inherent 'a' vowel, so ᬫ reads 'ma' and ᬢ reads 'ta'."
+      "id": "Setiap huruf dasar Wianjana sudah membawa bunyi 'a', jadi ᬫ dibaca 'ma' dan ᬢ dibaca 'ta'.",
+      "en": "Every plain Wianjana letter already carries 'a', so ᬫ reads 'ma' and ᬢ reads 'ta'."
     }
   },
   "fq-2": {
     "type": "multiple-choice",
     "correctIndex": 0,
     "explanation": {
-      "id": "Kaidah Pengangge Suara melarang menumpuk dua tanda vokal pada satu aksara, sehingga vokal 'i' lalu 'u' dipisahkan dengan sisipan ya (ᬬ) menjadi ᬩᬶᬬᬸ.",
-      "en": "Pengangge Suara forbids stacking two vowel modifiers on a single letter, so 'i' followed by 'u' inserts ya (ᬬ) to form ᬩᬶᬬᬸ."
+      "id": "Satu huruf tidak boleh ditumpuki dua tanda vokal, jadi setelah 'i' kita sisipkan ya (ᬬ) sebelum menulis 'u'.",
+      "en": "One letter cannot hold two vowel marks, so we put ya (ᬬ) between 'i' and 'u'."
     }
   },
   "fq-3": {
     "type": "multiple-choice",
     "correctIndex": 1,
     "explanation": {
-      "id": "Carik siki (᭞) adalah koma, sedangkan carik kalih (᭟) adalah titik akhir kalimat.",
-      "en": "Carik siki (᭞) is a comma pause and carik kalih (᭟) closes a sentence."
+      "id": "Carik siki (᭞) untuk koma dan carik kalih (᭟) untuk titik di akhir kalimat.",
+      "en": "Carik siki (᭞) is a comma pause and carik kalih (᭟) ends a sentence like a period."
     }
   },
   "fq-4": {
     "type": "reading",
     "correctAnswer": "Kacamata.",
     "acceptedAnswers": [
-      "kacamata",
       "kacamata."
     ],
     "explanation": {
-      "id": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ → Kacamata.",
-      "en": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ → Kacamata."
+      "id": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ dibaca Kacamata.",
+      "en": "ᬓ (ka) + ᬘ (ca) + ᬫ (ma) + ᬢ (ta) + ᭟ reads Kacamata."
     }
   },
   "fq-5": {
     "type": "multiple-choice",
     "correctIndex": 1,
     "explanation": {
-      "id": "Ra dan la wajib diganti Ra Repa (ᬋ) dan La Lenga (ᬍ) saat berbunyi 'e' lemah.",
-      "en": "Weak 're' and 'le' must use Ra Repa (ᬋ) and La Lenga (ᬍ)."
+      "id": "Huruf ra dan la tidak boleh diberi pepet, jadi untuk bunyi 'e' lemah pakai Ra Repa (ᬋ) dan La Lenga (ᬍ).",
+      "en": "Ra and la cannot take pepet, so weak 're' and 'le' use Ra Repa (ᬋ) and La Lenga (ᬍ)."
     }
   },
   "fq-6": {
     "type": "multiple-choice",
     "correctIndex": 0,
     "explanation": {
-      "id": "Kata terbuka seperti bapa, lima, teka, dan sega tetap ditulis polos tanpa tanda pepet di akhir.",
-      "en": "Open words like bapa, lima, teka, and sega remain unmarked without pepet at the end."
+      "id": "Kata seperti bapa, lima, teka, dan sega tetap ditulis polos tanpa pepet di huruf terakhirnya.",
+      "en": "Words like bapa, lima, teka, and sega keep their final letter plain with no pepet."
     }
   },
   "fq-7": {
@@ -216,8 +206,8 @@ export const QUIZ_ANSWER_BANK = {
     "type": "multiple-choice",
     "correctIndex": 1,
     "explanation": {
-      "id": "Cecek dan bisah wajib di akhir kata; hanya surang yang boleh di tengah kata.",
-      "en": "Cecek and bisah are word-final only; only surang may appear mid-word."
+      "id": "Cecek dan bisah hanya boleh di akhir kata. Di tengah kata, hanya surang (-r) yang boleh dipakai langsung.",
+      "en": "Cecek and bisah only go at the end of a word. Only surang (-r) can sit directly in the middle."
     }
   },
   "fq-9": {
