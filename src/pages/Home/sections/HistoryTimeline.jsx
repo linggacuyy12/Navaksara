@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { ensureGsapPlugins, gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsapMotion"
 import HistoryCard from "./HistoryCard"
-import { history } from "./historyData"
 
 const NAVBAR_OFFSET = 64
 
-function EraControls({ activeIndex, onSelectEra }) {
+function EraControls({ history, activeIndex, onSelectEra }) {
   const activeEra = history.eras[activeIndex] ?? history.eras[0]
 
   return (
@@ -43,16 +43,18 @@ function EraControls({ activeIndex, onSelectEra }) {
             onClick={() => onSelectEra(activeIndex - 1)}
             disabled={activeIndex === 0}
             type="button"
+            aria-label={history.prevEraLabel}
           >
-            ←
+            <ArrowLeft className="size-4" aria-hidden="true" />
           </button>
           <button
             className="inline-flex size-11 items-center justify-center border-l border-line text-lg text-chalk transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-35 sm:size-12"
             onClick={() => onSelectEra(activeIndex + 1)}
             disabled={activeIndex >= history.eras.length - 1}
             type="button"
+            aria-label={history.nextEraLabel}
           >
-            →
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -60,7 +62,7 @@ function EraControls({ activeIndex, onSelectEra }) {
   )
 }
 
-function DesktopTimeline() {
+function DesktopTimeline({ history, language }) {
   const runwayRef = useRef(null)
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
@@ -144,17 +146,19 @@ function DesktopTimeline() {
     <div className="relative" ref={runwayRef} style={metrics.runwayHeight ? { height: metrics.runwayHeight } : undefined}>
       <div className="sticky top-16 flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-x-clip py-4">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 sm:px-10 lg:px-16">
-          <EraControls activeIndex={activeIndex} onSelectEra={scrollToEra} />
+          <EraControls history={history} activeIndex={activeIndex} onSelectEra={scrollToEra} />
           <div className="w-full" ref={viewportRef}>
             <div className="flex w-max gap-6 py-2 will-change-transform" ref={trackRef}>
-              {history.eras.map((era) => <HistoryCard era={era} key={era.id} totalEras={totalEras} />)}
+              {history.eras.map((era) => <HistoryCard era={era} history={history} key={era.id} totalEras={totalEras} />)}
             </div>
           </div>
           <div className="flex items-center justify-between gap-4">
             <div className="h-0.5 flex-1 overflow-hidden bg-line">
               <div ref={progressBarRef} className="h-full origin-left bg-champagne" style={{ transform: 'scaleX(0.2)' }} />
             </div>
-            <span className="shrink-0 font-mono text-xs tracking-wide text-graphite uppercase">Gulir ke bawah untuk menggeser lini masa</span>
+            <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-graphite uppercase">
+              {language === "en" ? "Scroll down or slide tabs to switch eras" : "Gulir ke bawah atau geser tab untuk pindah era"}
+            </span>
           </div>
         </div>
       </div>
@@ -162,7 +166,7 @@ function DesktopTimeline() {
   )
 }
 
-function MobileTimeline() {
+function MobileTimeline({ history, language }) {
   const trackRef = useRef(null)
   const drag = useRef({ active: false, startX: 0, startScrollLeft: 0 })
   const [activeIndex, setActiveIndex] = useState(0)
@@ -219,7 +223,7 @@ function MobileTimeline() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-5 pb-14 sm:px-10 md:pb-20 lg:px-16">
-      <EraControls activeIndex={activeIndex} onSelectEra={scrollToEra} />
+      <EraControls history={history} activeIndex={activeIndex} onSelectEra={scrollToEra} />
       <div className="space-y-4">
         <div
           className="no-scrollbar flex snap-x snap-mandatory cursor-grab gap-5 overflow-x-auto scroll-smooth pb-2 active:cursor-grabbing"
@@ -231,20 +235,22 @@ function MobileTimeline() {
           onScroll={updateScroll}
           ref={trackRef}
         >
-          {history.eras.map((era) => <HistoryCard era={era} key={era.id} totalEras={totalEras} />)}
+          {history.eras.map((era) => <HistoryCard era={era} history={history} key={era.id} totalEras={totalEras} />)}
         </div>
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-4">
           <div className="h-0.5 w-full overflow-hidden bg-line sm:flex-1">
             <div className="h-full bg-champagne transition-[width] duration-150" style={{ width: `${Math.max(20, scrollProgress)}%` }} />
           </div>
-          <span className="shrink-0 font-mono text-xs tracking-wide text-graphite uppercase">Geser ke samping atau gunakan panah</span>
+          <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-graphite uppercase">
+            {language === "en" ? "Swipe cards or slide tabs to switch eras" : "Geser kartu atau tab untuk pindah era"}
+          </span>
         </div>
       </div>
     </div>
   )
 }
 
-export default function HistoryTimeline() {
+export default function HistoryTimeline({ history, language }) {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia("(min-width: 1024px) and (min-height: 640px)").matches)
   const reduceMotion = prefersReducedMotion()
 
@@ -255,5 +261,7 @@ export default function HistoryTimeline() {
     return () => query.removeEventListener("change", updateLayout)
   }, [])
 
-  return isDesktop && !reduceMotion ? <DesktopTimeline /> : <MobileTimeline />
+  return isDesktop && !reduceMotion
+    ? <DesktopTimeline history={history} language={language} />
+    : <MobileTimeline history={history} language={language} />
 }
