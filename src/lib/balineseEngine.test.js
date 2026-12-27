@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { toggleWorkbenchTile } from "@/pages/Home/sections/workbenchData";
 import { MAX_TRANSLITERATION_LENGTH, canAddSyllable, composeWord, transliterateLatinToBalinese, updateSyllable } from "@/lib/balineseEngine";
 describe("balineseEngine", () => {
 	it("substitutes ra + pepet into Ra Repa (ᬋ) for rega", () => {
@@ -313,5 +314,38 @@ describe("transliterateLatinToBalinese", () => {
 		expect(transliterateLatinToBalinese("I Made").balineseText).toBe("ᬳᬶᬫᬤᬾ");
 		// All-caps full normal names do not misfire as 2-letter abbreviations
 		expect(transliterateLatinToBalinese("NI PUTU CITTA").balineseText).toBe("ᬦᬶᬧᬸᬢᬸᬘᬶᬢ᭄ᬢ");
+	});
+});
+describe("toggleWorkbenchTile", () => {
+	it("replaces mutually exclusive suara tiles instead of stacking them", () => {
+		const start = [
+			"ba",
+			"la",
+			"ulu"
+		];
+		expect(toggleWorkbenchTile(start, "suku")).toEqual([
+			"ba",
+			"la",
+			"suku"
+		]);
+		expect(toggleWorkbenchTile([
+			"ba",
+			"la",
+			"suku"
+		], "suku")).toEqual(["ba", "la"]);
+	});
+	it("caps selected wianjana tiles at MAX_SYLLABLES while allowing toggle-off", () => {
+		const full = [
+			"ba",
+			"sa",
+			"ka",
+			"ra"
+		];
+		expect(toggleWorkbenchTile(full, "la")).toEqual(full);
+		expect(toggleWorkbenchTile(full, "ba")).toEqual([
+			"sa",
+			"ka",
+			"ra"
+		]);
 	});
 });
