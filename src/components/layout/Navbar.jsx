@@ -91,7 +91,7 @@ export function Navbar() {
 
       <div className="max-w-7xl mx-auto nv-safe-x h-[var(--nv-nav-h)] flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 sm:gap-2.5 text-chalk hover:text-champagne transition-colors shrink-0">
-          <img src={theme === "dark" ? "/images/logo-mark.png" : "/images/logo-mark-light.png"} alt="" width={32} height={32} className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
+          <img src={theme === "dark" ? "/images/logo-mark.webp" : "/images/logo-mark-light.webp"} alt="" width={32} height={32} className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
           <span data-nav-wordmark className="font-display text-[1.15rem] min-[360px]:text-[1.35rem] sm:text-[26px] tracking-tight leading-none whitespace-nowrap">
             {content.ui.brand.name}
           </span>

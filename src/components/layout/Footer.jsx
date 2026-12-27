@@ -17,7 +17,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto nv-safe-x pt-12 pb-24 md:py-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         <div className="space-y-3">
           <div className="flex items-center gap-2.5">
-            <img src={theme === "dark" ? "/images/logo-mark.png" : "/images/logo-mark-light.png"} alt="" width={28} height={28} className="w-7 h-7 object-contain shrink-0" />
+            <img src={theme === "dark" ? "/images/logo-mark.webp" : "/images/logo-mark-light.webp"} alt="" width={28} height={28} className="w-7 h-7 object-contain shrink-0" />
             <span className="font-display text-2xl text-chalk leading-none">
               {content.ui.brand.name}
             </span>
