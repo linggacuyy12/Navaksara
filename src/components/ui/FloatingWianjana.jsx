@@ -8,6 +8,7 @@ import {
 import { X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useLearning } from "@/context/LearningContext";
+import { useTheme } from "@/context/ThemeContext";
 import { WIANJANA_DATA } from "@/data/wianjanaData";
 import {
   clampDragPosition,
@@ -77,6 +78,7 @@ function readBounds(el) {
 export function FloatingWianjana() {
   const { language, content } = useLanguage();
   const { isExamActive } = useLearning();
+  const { theme } = useTheme();
 
   const [open, setOpen] = useState(false);
   const [prevExamActive, setPrevExamActive] = useState(isExamActive);
@@ -498,7 +500,10 @@ export function FloatingWianjana() {
           background: "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)",
         }}
         className={cn(
-          "fixed top-0 left-0 z-30 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none touch-none transition-[opacity,filter] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
+          "fixed top-0 left-0 z-30 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 select-none touch-none transition-[opacity,filter] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
+          theme === "light"
+            ? "shadow-[0_3px_10px_rgba(22,20,18,0.12)]"
+            : "shadow-[0_6px_16px_rgba(0,0,0,0.32)]",
           open || !positioned
             ? "opacity-0 invisible pointer-events-none"
             : "opacity-100 visible hover:brightness-105 active:brightness-95",
