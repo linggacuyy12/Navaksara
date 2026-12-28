@@ -13,6 +13,143 @@ import HistoryCard from "./HistoryCard";
 
 const NAVBAR_OFFSET_PX = 64;
 
+const ERA_MEDIA_META = [
+  { balineseDigit: "᭑", mediumId: "Tanah Liat", mediumEn: "Clay Stupika" },
+  { balineseDigit: "᭒", mediumId: "Batu Prasasti", mediumEn: "Stone Pillar" },
+  { balineseDigit: "᭓", mediumId: "Daun Lontar", mediumEn: "Lontar Leaf" },
+  { balineseDigit: "᭔", mediumId: "Mesin Cetak", mediumEn: "Metal Type" },
+  {
+    balineseDigit: "᭕",
+    mediumId: "Unicode Digital",
+    mediumEn: "Digital Unicode",
+  },
+];
+
+function TimelineEditorialBand({
+  history,
+  language,
+  activeIndex,
+  onSelectEra,
+  progressBarRef,
+}) {
+  const activeEra = history.eras[activeIndex] ?? history.eras[0];
+  const activeMeta = ERA_MEDIA_META[activeIndex] ?? ERA_MEDIA_META[0];
+  const activeMedium =
+    language === "en" ? activeMeta.mediumEn : activeMeta.mediumId;
+
+  return (
+    <div
+      data-timeline-editorial
+      className="max-w-7xl mx-auto w-full nv-safe-x shrink-0 space-y-2 [@media(min-height:760px)]:space-y-3"
+    >
+      <div className="flex items-end justify-between gap-6 border-t border-line/70 pt-2.5 [@media(min-height:820px)]:pt-4">
+        <div className="min-w-0 space-y-1">
+          <div className="hidden [@media(min-height:760px)]:flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-graphite">
+            <span
+              aria-hidden="true"
+              className="nv-tridatu-bar block h-[2px] w-7 shrink-0"
+            />
+            <span>
+              {language === "en"
+                ? "Writing media chronology · 5 phases"
+                : "Linimasa media tulis · 5 fase"}
+            </span>
+            <span aria-hidden="true" className="text-line">
+              ·
+            </span>
+            <span className="text-champagne font-medium">
+              {activeEra.period}
+            </span>
+          </div>
+          <p className="font-display font-medium text-base xl:text-[21px] text-chalk tracking-[-0.015em] leading-snug truncate">
+            <span className="font-mono text-xs xl:text-sm text-champagne mr-2.5">
+              {activeEra.index}
+            </span>
+            {activeEra.title}
+          </p>
+        </div>
+
+        <div className="shrink-0 flex items-center gap-3.5 text-right">
+          <div className="space-y-0.5">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
+              {language === "en" ? "Primary medium" : "Media utama"}
+            </span>
+            <span className="block text-xs xl:text-[13px] font-medium text-chalk">
+              {activeMedium}
+            </span>
+          </div>
+          <span aria-hidden="true" className="h-7 w-px bg-line" />
+          <span
+            aria-hidden="true"
+            lang="ban"
+            data-balinese-digit
+            className="font-balinese text-3xl xl:text-[38px] leading-none text-champagne select-none"
+          >
+            {activeMeta.balineseDigit}
+          </span>
+        </div>
+      </div>
+
+      <div className="space-y-1.5 [@media(min-height:760px)]:space-y-2">
+        <div className="relative h-px w-full bg-line overflow-hidden">
+          <div
+            ref={progressBarRef}
+            style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }}
+            className="h-full bg-champagne"
+          />
+        </div>
+
+        <div
+          role="group"
+          aria-label={
+            language === "en" ? "Timeline milestones" : "Penanda linimasa"
+          }
+          className="grid grid-cols-5 gap-2"
+        >
+          {history.eras.map((era, index) => {
+            const meta = ERA_MEDIA_META[index] ?? ERA_MEDIA_META[0];
+            const isActive = index === activeIndex;
+            const isVisited = index < activeIndex;
+            const mediumLabel =
+              language === "en" ? meta.mediumEn : meta.mediumId;
+
+            return (
+              <button
+                key={era.id}
+                type="button"
+                onClick={() => onSelectEra(index)}
+                aria-current={isActive ? "step" : undefined}
+                data-milestone={era.id}
+                className="group min-h-7 inline-flex items-center gap-2 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 rounded-[4px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 shrink-0 rotate-45 transition-transform duration-200 ${
+                    isActive
+                      ? "bg-champagne scale-125"
+                      : isVisited
+                        ? "bg-champagne/75"
+                        : "bg-line group-hover:bg-graphite"
+                  }`}
+                />
+                <span
+                  className={`font-mono text-[10.5px] tracking-[0.06em] truncate transition-colors ${
+                    isActive
+                      ? "text-chalk font-medium"
+                      : "text-graphite group-hover:text-chalk"
+                  }`}
+                >
+                  {mediumLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function EraControlsBar({ history, activeIndex, totalEras, onSelectEra }) {
   const activeEra = history.eras[activeIndex] ?? history.eras[0];
 
@@ -239,7 +376,7 @@ function DesktopHorizontalRunway({ history, language }) {
 
   return (
     <div ref={runwayRef} className="relative">
-      <div className="sticky top-[var(--nv-nav-h)] flex h-[calc(100svh-var(--nv-nav-h))] flex-col justify-between overflow-hidden py-5 lg:py-6">
+      <div className="sticky top-[var(--nv-nav-h)] flex h-[calc(100svh-var(--nv-nav-h))] flex-col justify-center gap-2 [@media(min-height:760px)]:gap-3.5 [@media(min-height:820px)]:gap-5 [@media(min-height:960px)]:gap-7 overflow-hidden py-2 [@media(min-height:760px)]:py-3 [@media(min-height:820px)]:py-5">
         <div className="max-w-7xl mx-auto w-full nv-safe-x shrink-0">
           <EraControlsBar
             history={history}
@@ -249,7 +386,15 @@ function DesktopHorizontalRunway({ history, language }) {
           />
         </div>
 
-        <div ref={viewportRef} className="w-full overflow-hidden py-3">
+        <TimelineEditorialBand
+          history={history}
+          language={language}
+          activeIndex={activeIndex}
+          onSelectEra={handleSelectEra}
+          progressBarRef={progressBarRef}
+        />
+
+        <div ref={viewportRef} className="w-full overflow-hidden py-1">
           <div
             ref={trackRef}
             className="flex w-max items-stretch gap-6 nv-safe-x lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] will-change-transform"
@@ -267,15 +412,13 @@ function DesktopHorizontalRunway({ history, language }) {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto w-full nv-safe-x shrink-0 flex items-center gap-4">
-          <div className="h-[2px] flex-1 bg-line overflow-hidden">
-            <div
-              ref={progressBarRef}
-              style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }}
-              className="h-full bg-champagne"
-            />
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-graphite shrink-0">
+        <div className="max-w-7xl mx-auto w-full nv-safe-x shrink-0 flex items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-[0.12em] text-graphite">
+          <span>
+            {language === "en"
+              ? "8th Century CE · Present"
+              : "Abad ke-8 M · Kini"}
+          </span>
+          <span>
             {language === "en"
               ? "Scroll down or pick an era tab"
               : "Gulir ke bawah atau klik tab era"}
