@@ -63,6 +63,7 @@ export function SegmentedTabs({
     active: false,
     dragging: false,
     pointerId: -1,
+    pointerType: "mouse",
     startClientX: 0,
     startClientY: 0,
     lastClientX: 0,
@@ -292,6 +293,13 @@ export function SegmentedTabs({
         : 0;
       state.dragging = true;
       state.targetIndex = activeIndexRef.current;
+      try {
+        if (state.pointerId !== -1) {
+          track.setPointerCapture(state.pointerId);
+        }
+      } catch {
+        // Ignore if pointer capture is unavailable on this platform.
+      }
       setIsGrabbing(true);
       setDragPreviewIndex(activeIndexRef.current);
       tryVibrate(10);
@@ -317,6 +325,18 @@ export function SegmentedTabs({
       const state = dragRef.current;
       const wasDragging = state.dragging;
       const targetIndex = state.targetIndex;
+      const pid = state.pointerId;
+      const track = trackRef.current;
+
+      if (pid !== -1 && track) {
+        try {
+          if (track.hasPointerCapture?.(pid)) {
+            track.releasePointerCapture(pid);
+          }
+        } catch {
+          // Ignore if pointer capture was already released.
+        }
+      }
 
       state.active = false;
       state.dragging = false;
@@ -375,6 +395,7 @@ export function SegmentedTabs({
     state.active = true;
     state.dragging = false;
     state.pointerId = event.pointerId;
+    state.pointerType = event.pointerType;
     state.startClientX = event.clientX;
     state.startClientY = event.clientY;
     state.lastClientX = event.clientX;
@@ -418,16 +439,18 @@ export function SegmentedTabs({
         if (
           moveEvent.pointerType !== "mouse" &&
           Math.abs(dy) > SCROLL_ABORT_PX &&
-          Math.abs(dy) > Math.abs(dx) * 1.15
+          Math.abs(dy) > Math.abs(dx) * 1.25
         ) {
           state.abortedByScroll = true;
           finishInteraction(true);
           return;
         }
-        if (Math.abs(dx) >= DRAG_THRESHOLD_PX) {
-          if (moveEvent.pointerType === "mouse" || startedOnActive) {
-            beginDragMode(moveEvent.clientX, index);
-          }
+        if (
+          Math.abs(dx) >= DRAG_THRESHOLD_PX &&
+          (moveEvent.pointerType === "mouse" || Math.abs(dx) >= Math.abs(dy))
+        ) {
+          clearHoldTimer();
+          beginDragMode(moveEvent.clientX, index);
         }
         return;
       }
@@ -438,6 +461,12 @@ export function SegmentedTabs({
       applyDragGeometry(moveEvent.clientX);
     };
 
+    const onTouchMove = (touchEvent) => {
+      if (state.dragging && touchEvent.cancelable) {
+        touchEvent.preventDefault();
+      }
+    };
+
     const onUp = (upEvent) => {
       if (upEvent.pointerId !== state.pointerId) return;
       finishInteraction(false);
@@ -445,18 +474,20 @@ export function SegmentedTabs({
 
     const onCancel = (cancelEvent) => {
       if (cancelEvent.pointerId !== state.pointerId) return;
-      finishInteraction(true);
+      finishInteraction(!state.dragging);
     };
 
     const onBlur = () => finishInteraction(true);
 
     window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
     window.addEventListener("blur", onBlur);
 
     windowCleanupRef.current = () => {
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
       window.removeEventListener("blur", onBlur);
@@ -500,7 +531,7 @@ export function SegmentedTabs({
         }
       }}
       className={cn(
-        "relative select-none",
+        "relative select-none touch-pan-y",
         isGrabbing && "cursor-grabbing touch-none",
         className,
       )}

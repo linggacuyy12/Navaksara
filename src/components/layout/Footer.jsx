@@ -93,8 +93,7 @@ export function Footer() {
     {
       key: "ujian",
       to: "/ujian",
-      label:
-        language === "en" ? "Lontar Exam" : "Ujian Lontar",
+      label: content.ui.nav.finalExam,
     },
   ];
 

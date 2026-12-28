@@ -118,18 +118,23 @@ export function Navbar() {
     }
   };
 
-  const linkClass = (section) =>
+  const isItemActive = (item) =>
+    item.route
+      ? location.pathname === item.route
+      : location.pathname === "/" && activeSection === item.section;
+
+  const linkClass = (item) =>
     cn(
       "relative py-1 transition-colors duration-200",
-      location.pathname === "/" && activeSection === section
+      isItemActive(item)
         ? "text-chalk font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-champagne"
         : "text-graphite hover:text-chalk",
     );
 
-  const mobileLinkClass = (section) =>
+  const mobileLinkClass = (item) =>
     cn(
       "min-h-11 flex items-center py-3 transition-colors",
-      location.pathname === "/" && activeSection === section
+      isItemActive(item)
         ? "text-champagne font-semibold"
         : "text-chalk hover:text-champagne",
     );
@@ -150,7 +155,7 @@ export function Navbar() {
       to: "/",
       section: "sejarah",
       scrollTo: "sejarah",
-      label: language === "en" ? "Balinese History" : "Sejarah Aksara Bali",
+      label: content.ui.nav.history,
       onClick: handleSectionClick("sejarah"),
     },
     {
@@ -158,7 +163,7 @@ export function Navbar() {
       to: "/",
       section: "kartu-aksara",
       scrollTo: "kartu-aksara",
-      label: language === "en" ? "Name Card" : "Kartu Aksara Bali",
+      label: language === "en" ? "Name Card" : "Kartu Aksara",
       onClick: handleSectionClick("kartu-aksara"),
     },
     {
@@ -166,8 +171,23 @@ export function Navbar() {
       to: "/",
       section: "peta-lontar",
       scrollTo: "peta-lontar",
-      label: language === "en" ? "Study Map" : "Peta Belajar",
+      label: content.ui.nav.lontarMap,
       onClick: handleSectionClick("peta-lontar"),
+    },
+    {
+      key: "lab",
+      to: "/lab",
+      route: "/lab",
+      label:
+        language === "en" ? content.ui.nav.lab : content.ui.labUi.pageTitle,
+      onClick: () => setMobileMenuOpen(false),
+    },
+    {
+      key: "ujian",
+      to: "/ujian",
+      route: "/ujian",
+      label: content.ui.nav.finalExam,
+      onClick: () => setMobileMenuOpen(false),
     },
   ];
 
@@ -243,7 +263,7 @@ export function Navbar() {
           aria-label="Primary"
           className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 lg:gap-4 xl:gap-5 shrink-0"
         >
-          <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] xl:text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-6 text-[13px] xl:text-[13.5px] font-medium tracking-[-0.005em] whitespace-nowrap">
             {navItems.map((item) =>
               isExamActive ? (
                 <span
@@ -269,7 +289,7 @@ export function Navbar() {
                     item.scrollTo ? { scrollTo: item.scrollTo } : undefined
                   }
                   onClick={item.onClick}
-                  className={linkClass(item.section)}
+                  className={linkClass(item)}
                 >
                   {item.label}
                 </Link>
@@ -396,7 +416,7 @@ export function Navbar() {
                   }
                   onClick={item.onClick}
                   className={cn(
-                    mobileLinkClass(item.section),
+                    mobileLinkClass(item),
                     !isLast && "border-b border-line",
                   )}
                 >
