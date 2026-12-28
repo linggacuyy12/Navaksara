@@ -19,8 +19,8 @@ export function LanguageToggle() {
       }}
       ariaLabel="Language switcher"
       className="inline-flex items-center border border-line bg-obsidian-surface p-0.5 rounded-[8px] font-mono text-[11px] font-medium tracking-[0.06em]"
-      thumbClassName="rounded-[6px] bg-chalk"
-      itemClassName="min-h-8 min-[360px]:min-h-9 sm:min-h-8 px-2 min-[360px]:px-2.5 sm:px-3 py-1 rounded-[6px]"
+      thumbClassName="rounded-[5px] bg-chalk"
+      itemClassName="min-h-8 min-[360px]:min-h-9 sm:min-h-8 px-2 min-[360px]:px-2.5 sm:px-3 py-1 rounded-[5px]"
       activeItemClassName="text-obsidian font-semibold"
       inactiveItemClassName="text-graphite hover:text-chalk"
     />

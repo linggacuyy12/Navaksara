@@ -191,8 +191,8 @@ export default function HistoryContext({ history, language }) {
               : "Pilih bunyi pada huruf ka"
           }
           className="grid w-full grid-cols-6 gap-0.5 sm:gap-1 rounded-[10px] border border-line bg-obsidian-surface p-1"
-          thumbClassName="rounded-[7px] bg-chalk"
-          itemClassName="min-h-11 min-w-0 rounded-[7px] px-0.5 sm:px-2 font-mono text-[11px] sm:text-xs whitespace-nowrap"
+          thumbClassName="rounded-[6px] bg-chalk"
+          itemClassName="min-h-11 min-w-0 rounded-[6px] px-0.5 sm:px-2 font-mono text-[11px] sm:text-xs whitespace-nowrap"
           activeItemClassName="text-obsidian font-semibold"
           inactiveItemClassName="text-chalk/85 hover:text-chalk"
         />

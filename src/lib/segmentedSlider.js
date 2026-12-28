@@ -1,6 +1,24 @@
 const RUBBER_BAND_DECAY = 24;
 const OVERSHOOT_RATIO_SPAN = 40;
 
+export function computeRelativeSegmentRect(
+  itemRect,
+  trackRect,
+  { borderLeft = 0, borderTop = 0, scaleX = 1, scaleY = 1 } = {},
+) {
+  const safeScaleX = scaleX > 0 ? scaleX : 1;
+  const safeScaleY = scaleY > 0 ? scaleY : 1;
+  const originLeft = trackRect.left + borderLeft * safeScaleX;
+  const originTop = trackRect.top + borderTop * safeScaleY;
+
+  return {
+    left: (itemRect.left - originLeft) / safeScaleX,
+    top: (itemRect.top - originTop) / safeScaleY,
+    width: itemRect.width / safeScaleX,
+    height: itemRect.height / safeScaleY,
+  };
+}
+
 export function applyRubberBand(overshoot, maxShift = 4) {
   if (overshoot <= 0 || maxShift <= 0) return 0;
   return maxShift * (1 - Math.exp(-overshoot / RUBBER_BAND_DECAY));

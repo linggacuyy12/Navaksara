@@ -6,7 +6,10 @@ import {
   useState,
 } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsapMotion";
-import { computeDragThumb } from "@/lib/segmentedSlider";
+import {
+  computeDragThumb,
+  computeRelativeSegmentRect,
+} from "@/lib/segmentedSlider";
 import { cn } from "@/lib/utils";
 
 const DRAG_THRESHOLD_PX = 5;
@@ -106,6 +109,9 @@ export function SegmentedTabs({
     const track = trackRef.current;
     if (!track) return [];
     const trackRect = track.getBoundingClientRect();
+    const trackStyle = getComputedStyle(track);
+    const borderLeft = parseFloat(trackStyle.borderLeftWidth) || track.clientLeft;
+    const borderTop = parseFloat(trackStyle.borderTopWidth) || track.clientTop;
     const scaleX = track.offsetWidth > 0 ? trackRect.width / track.offsetWidth : 1;
     const scaleY =
       track.offsetHeight > 0 ? trackRect.height / track.offsetHeight : 1;
@@ -114,12 +120,12 @@ export function SegmentedTabs({
       const btn = buttonRefs.current[index];
       if (!btn) return { left: 0, top: 0, width: 0, height: 0 };
       const r = btn.getBoundingClientRect();
-      return {
-        left: (r.left - trackRect.left) / scaleX,
-        top: (r.top - trackRect.top) / scaleY,
-        width: r.width / scaleX,
-        height: r.height / scaleY,
-      };
+      return computeRelativeSegmentRect(r, trackRect, {
+        borderLeft,
+        borderTop,
+        scaleX,
+        scaleY,
+      });
     });
 
     rectsRef.current = measured;
@@ -273,9 +279,11 @@ export function SegmentedTabs({
       if (!track || !thumb || segments.length === 0) return;
 
       const trackRect = track.getBoundingClientRect();
-      state.trackOriginLeft = trackRect.left;
+      const borderLeft =
+        parseFloat(getComputedStyle(track).borderLeftWidth) || track.clientLeft;
       state.trackScaleX =
         track.offsetWidth > 0 ? trackRect.width / track.offsetWidth : 1;
+      state.trackOriginLeft = trackRect.left + borderLeft * state.trackScaleX;
 
       const localX = (clientX - state.trackOriginLeft) / state.trackScaleX;
       const seg = segments[indexForCenter] ?? segments[activeIndexRef.current];

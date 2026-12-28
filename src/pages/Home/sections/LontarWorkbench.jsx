@@ -61,8 +61,8 @@ export function PresetPicker({
         language === "en" ? "Pick a word example" : "Pilih contoh kata"
       }
       className="nv-picker grid w-full grid-cols-4 gap-1 rounded-[12px] p-1"
-      thumbClassName="rounded-[9px] bg-chalk"
-      itemClassName="group h-11 min-w-0 gap-1.5 rounded-[9px] px-1.5 sm:px-3.5 text-[12px] sm:text-[13px] font-medium whitespace-nowrap"
+      thumbClassName="rounded-[7px] bg-chalk"
+      itemClassName="group h-11 min-w-0 gap-1.5 rounded-[7px] px-1.5 sm:px-3.5 text-[12px] sm:text-[13px] font-medium whitespace-nowrap"
       activeItemClassName="text-obsidian"
       inactiveItemClassName="text-chalk/75 hover:text-chalk"
     />

@@ -856,8 +856,8 @@ export default function NameCardStudio() {
                 role="radiogroup"
                 ariaLabel={language === "en" ? "Card style" : "Gaya kartu"}
                 className="grid w-full grid-cols-3 xl:inline-flex xl:w-auto rounded-[10px] border border-line bg-obsidian-surface p-1 gap-1"
-                thumbClassName="rounded-[7px] bg-chalk"
-                itemClassName="min-h-11 sm:min-h-10 min-w-0 px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-[7px] font-mono text-[10px] sm:text-[10.5px] leading-tight text-center uppercase tracking-[0.04em] sm:tracking-[0.08em] xl:whitespace-nowrap"
+                thumbClassName="rounded-[6px] bg-chalk"
+                itemClassName="min-h-11 sm:min-h-10 min-w-0 px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-[6px] font-mono text-[10px] sm:text-[10.5px] leading-tight text-center uppercase tracking-[0.04em] sm:tracking-[0.08em] xl:whitespace-nowrap"
                 activeItemClassName="text-obsidian font-semibold"
                 inactiveItemClassName="text-graphite hover:text-chalk"
               />

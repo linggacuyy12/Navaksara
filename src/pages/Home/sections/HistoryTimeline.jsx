@@ -41,8 +41,8 @@ function EraControlsBar({ history, activeIndex, totalEras, onSelectEra }) {
         role="tablist"
         ariaLabel={history.heading}
         className="grid grid-cols-5 lg:inline-flex lg:items-stretch w-full lg:w-auto rounded-[12px] border border-line bg-obsidian-surface p-1 gap-1"
-        thumbClassName="rounded-[8px] bg-chalk"
-        itemClassName="group min-h-11 min-w-0 px-1 sm:px-2 lg:px-3.5 py-2 lg:py-2.5 rounded-[8px] text-center lg:text-left"
+        thumbClassName="rounded-[7px] bg-chalk"
+        itemClassName="group min-h-11 min-w-0 px-1 sm:px-2 lg:px-3.5 py-2 lg:py-2.5 rounded-[7px] text-center lg:text-left"
         activeItemClassName="text-obsidian"
         inactiveItemClassName="text-graphite hover:text-chalk"
       />
