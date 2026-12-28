@@ -7,12 +7,15 @@ export default function HistoryCard({
   totalEras,
   variant = "mobile",
   eager = false,
+  isActive = false,
 }) {
   return (
     <article
       data-era-card
+      data-active={isActive ? "true" : undefined}
       className={cn(
-        "shrink-0 border border-line bg-obsidian-surface rounded-[14px] overflow-hidden grid",
+        "shrink-0 border bg-obsidian-surface rounded-[14px] overflow-hidden grid transition-colors duration-300",
+        isActive ? "border-champagne/40" : "border-line",
         variant === "desktop"
           ? "w-[660px] xl:w-[740px] grid-cols-12"
           : "snap-start w-[85vw] max-w-[360px] sm:max-w-none sm:w-[min(88vw,660px)] grid-cols-1 sm:grid-cols-12",
