@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { NavaksaraSplash } from "@/components/hero/NavaksaraSplash";
 import { LontarMap } from "@/components/lontar/LontarMap";
 import { shouldShowSplash } from "@/lib/homeIntro";
+import { scrollToSectionById } from "@/lib/utils";
 import Hero from "./sections/Hero";
 import HistorySection from "./sections/HistorySection";
 import NameCardStudio from "./sections/NameCardStudio";
@@ -10,6 +11,7 @@ import LearningPathSelector from "./sections/LearningPathSelector";
 
 export default function Home() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [heroOpened, setHeroOpened] = useState(() => !shouldShowSplash());
 
   const openHero = useCallback(() => {
@@ -17,21 +19,31 @@ export default function Home() {
   }, []);
 
   const scrollToSection = useCallback((id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSectionById(id);
   }, []);
 
   useEffect(() => {
-    const targetId =
-      location.state?.scrollTo ?? (location.hash ? location.hash.slice(1) : null);
-    if (targetId) {
-      requestAnimationFrame(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+    const stateTarget = location.state?.scrollTo;
+    const hashTarget = location.hash ? location.hash.slice(1) : null;
+    const targetId = stateTarget ?? hashTarget;
+    if (!targetId) return;
+
+    const rafId = requestAnimationFrame(() => {
+      scrollToSectionById(targetId);
+    });
+
+    if (stateTarget) {
+      navigate(`${location.pathname}${location.hash}`, {
+        replace: true,
+        state: null,
       });
     }
-  }, [location.state, location.hash]);
+
+    return () => cancelAnimationFrame(rafId);
+  }, [location.hash, location.key, location.pathname, location.state, navigate]);
 
   return (
-    <main id="main-content" className="flex-1 overflow-x-clip bg-obsidian text-chalk">
+    <div className="flex-1 overflow-x-clip bg-obsidian text-chalk">
       <NavaksaraSplash onOpenHero={openHero} />
       <Hero
         opened={heroOpened}
@@ -42,6 +54,6 @@ export default function Home() {
       <NameCardStudio />
       <LearningPathSelector />
       <LontarMap />
-    </main>
+    </div>
   );
 }

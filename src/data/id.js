@@ -119,6 +119,7 @@ export const idContent = {
 			chapterQuizDoneHeading: "Kuis Selesai",
 			wrongReviewHeading: "Soal yang Perlu Lebih dari 1 Percobaan",
 			yourAnswerLabel: "Jawaban Awalmu",
+			correctAnswerLabel: "Jawaban Benar",
 			noMistakes: "Semua soal langsung benar di percobaan pertama.",
 			totalScoreLabel: "Skor Percobaan 1",
 			emptyAnswerWarning: "Pilih atau ketik jawabanmu terlebih dahulu.",
@@ -138,7 +139,16 @@ export const idContent = {
 			reviewSectionAction: "Baca Ulang",
 			retakeExam: "Ulangi Ujian Lontar",
 			backToLontar: "Kembali ke Peta Belajar",
-			exitExam: "Keluar Ujian"
+			exitExam: "Keluar Ujian",
+			lockAnswer: "Kunci Jawaban",
+			answeredLabel: "Terjawab",
+			wrongLockedTitle: "Belum tepat. Jawaban dikunci.",
+			wrongLockedNote: "Di ujian akhir, soal yang salah tidak bisa diulang. Jawaban yang benar akan ditampilkan di halaman hasil setelah semua soal selesai.",
+			examScoreLabel: "Skor Ujian",
+			examCompletedNote: "Semua {total} soal ujian telah dikerjakan dalam urutan acak (1 kesempatan per soal).",
+			wrongReviewHeading: "Pembahasan Soal yang Salah",
+			yourAnswerLabel: "Jawabanmu",
+			allCorrectNote: "Sempurna. Semua 10 soal ujian berhasil kamu jawab dengan benar."
 		},
 		floatingWianjana: {
 			buttonLabel: "WIANJANA",
@@ -342,7 +352,7 @@ export const idContent = {
 				{
 					id: "rule-2",
 					title: "Ditulis bersambung tanpa spasi",
-					description: "Di lontar asli, kata-kata ditulis rapat mengalir (disebut nyejeh). Di pelajaran pemula ini kita tetap pakai spasi bantu supaya matamu gampang membedakan tiap kata.",
+					description: "Di lontar asli, kata-kata ditulis rapat mengalir (disebut Pasang Jajar Sambung). Di pelajaran pemula ini kita tetap pakai spasi bantu supaya matamu gampang membedakan tiap kata.",
 					highlightGlyph: "ᬳᬦ",
 					example: {
 						glyph: "ᬓᬘᬫᬢ",
@@ -953,10 +963,10 @@ export const idContent = {
 	finalQuiz: {
 		id: 4,
 		title: "Ujian Lontar",
-		subtitle: "Latihan campuran dari Bilah 01 sampai 03 dan contoh papan nama di Bali.",
+		subtitle: "10 soal campuran acak dari Bilah 01 sampai 03 dengan 1 kesempatan menjawab per soal.",
 		introHeading: "Uji Kemampuan Membaca Aksara Bali",
-		introDescription: "Terdiri dari 10 soal campuran dari seluruh bab. Selama ujian berjalan, panel Wianjana disembunyikan dan akses ke Lab Aksara dikunci sementara agar kamu bisa mengukur pemahamanmu sendiri.",
-		examModeNotice: "Mode Ujian aktif selama kamu mengerjakan soal. Setelah selesai atau keluar, semua akses terbuka kembali beserta ringkasan hasil per materi.",
+		introDescription: "Terdiri dari 10 soal acak (5 pilihan ganda dan 5 baca tulis). Setiap soal hanya memiliki 1 kesempatan menjawab dan jawaban yang salah langsung dikunci. Daftar Wianjana disembunyikan dan Lab Aksara dikunci sementara selama ujian berjalan.",
+		examModeNotice: "Mode Ujian aktif selama kamu mengerjakan soal. Jawaban yang benar dan pembahasan hanya akan ditampilkan di halaman hasil setelah seluruh 10 soal selesai.",
 		categoryLabels: {
 			wianjana: {
 				title: "Bilah 01 · Wianjana",
@@ -977,120 +987,105 @@ export const idContent = {
 				type: "multiple-choice",
 				chapterId: 1,
 				diagnosticCategory: "wianjana",
-				promptGlyph: "ᬫ · ᬢ",
-				prompt: "Di aturan 18 huruf Wianjana (Bilah 01), bunyi apa yang sudah melekat di huruf polos seperti ᬫ atau ᬢ?",
+				prompt: 'Setiap huruf dasar Aksara Wianjana yang berdiri polos otomatis membawa vokal "a". Bagaimana cara membaca kata ᬩᬧ dan ᬜᬫ?',
 				options: [
-					"Bunyi 'a' (dibaca ma dan ta)",
-					"Huruf mati tanpa vokal (dibaca m dan t)",
-					"Bunyi 'i' (dibaca mi dan ti)",
-					"Bunyi 'u' (dibaca mu dan tu)"
-				],
+					"bapa dan nama",
+					"bapa dan nyama",
+					"babi dan nyama",
+					"papa dan ngama"
+				]
 			},
 			{
 				id: "fq-2",
 				type: "multiple-choice",
 				chapterId: 2,
 				diagnosticCategory: "suara",
-				promptGlyph: "ᬩᬶᬬᬸ",
-				prompt: "Kenapa kata 'biu' (pisang) ditulis ᬩᬶᬬᬸ dengan tambahan huruf ya (ᬬ) di tengah?",
+				prompt: 'Pada kata "kopi", huruf ᬓ (ka) perlu diubah bunyinya menjadi "ko". Tanda vokal mana yang mengapit kiri dan kanan huruf ᬓ?',
 				options: [
-					"Supaya dua tanda vokal (ulu dan suku) tidak menumpuk di satu huruf",
-					"Karena huruf ba tidak boleh diberi tanda ulu",
-					"Karena semua nama buah wajib memakai huruf ya",
-					"Supaya bunyi 'i' berubah jadi 'o'"
-				],
+					"Ulu (◌ᬶ)",
+					"Suku (◌ᬸ)",
+					"Taleng tedong (◌ᭀ)",
+					"Pepet (◌ᭂ)"
+				]
 			},
 			{
 				id: "fq-3",
 				type: "multiple-choice",
-				chapterId: 1,
-				diagnosticCategory: "wianjana",
-				prompt: "Pasangan tanda baca mana yang berfungsi seperti koma dan titik dalam Aksara Bali?",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: 'Huruf ᬭ (ra) dan ᬮ (la) tidak boleh diberi tanda pepet (◌ᭂ), melainkan diganti ra repa (ᬋ) dan la lenga (ᬍ). Penulisan yang benar untuk "rega" dan "lega" adalah...',
 				options: [
-					"Pepet & bisah",
-					"Carik siki (᭞) & carik kalih (᭟)",
-					"Adeg-adeg & surang",
-					"Taleng & cecek"
-				],
+					"ᬭᭂᬕ dan ᬮᭂᬕ",
+					"ᬍᬕ dan ᬋᬕ",
+					"ᬋᬕ dan ᬍᬕ",
+					"ᬭᬾᬕ dan ᬮᬾᬕ"
+				]
 			},
 			{
 				id: "fq-4",
-				type: "reading",
-				chapterId: 1,
-				diagnosticCategory: "wianjana",
-				prompt: "Coba baca kata polos ini:",
-				balinesePrompt: "ᬓᬘᬫᬢ᭟",
-				meaning: "kacamata",
-				hint: "Empat huruf dasar polos berurutan (semuanya berbunyi 'a'), lalu ditutup tanda titik (carik kalih).",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: 'Agar dua tanda vokal tidak menumpuk pada satu huruf, vokal i bertemu vokal lain menyisipkan ᬬ (ya), sedangkan u menyisipkan ᬯ (wa). Manakah penulisan yang tepat untuk "biu" dan "tua"?',
+				options: [
+					"ᬩᬶᬬᬸ dan ᬢᬸᬯ",
+					"ᬩᬶᬳᬸ dan ᬢᬸᬳ",
+					"ᬩᬶᬸ dan ᬢᬸᬬ",
+					"ᬩᬶᬬᬸ dan ᬢᬸᬯᬶ"
+				]
 			},
 			{
 				id: "fq-5",
 				type: "multiple-choice",
-				chapterId: 2,
-				diagnosticCategory: "suara",
-				prompt: "Mana cara tulis yang benar untuk kata 'rega' (harga) dan 'lega' (lega)?",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: 'Konsonan mati selain -ng, -r, -h di akhir kata (seperti -l dan -d) dimatikan dengan adeg-adeg (◌᭄). Manakah penulisan yang tepat untuk "kapal" dan "Ubud"?',
 				options: [
-					"ᬭᭂᬕ dan ᬮᭂᬕ",
-					"ᬋᬕ dan ᬍᬕ",
-					"ᬭᬾᬕ dan ᬮᬾᬕ",
-					"ᬭᬶᬕ dan ᬮᬶᬕ"
-				],
+					"ᬓᬧᬮ dan ᬳᬸᬩᬸᬤ",
+					"ᬓᬧᬮᬄ dan ᬳᬸᬩᬸᬤᬄ",
+					"ᬓᬧᬮ᭄ dan ᬳᬸᬩᬸᬤ᭄",
+					"ᬓᬧᬮᬃ dan ᬳᬸᬩᬸᬤᬂ"
+				]
 			},
 			{
 				id: "fq-6",
-				type: "multiple-choice",
+				type: "reading",
 				chapterId: 2,
 				diagnosticCategory: "suara",
-				prompt: "Kenapa kata 'lima' (yang sering terdengar 'lime') tetap ditulis ᬮᬶᬫ tanpa pepet di akhir?",
-				options: [
-					"Karena akhiran 'a' di kata terbuka tetap ditulis polos tanpa pepet",
-					"Karena huruf ma tidak boleh diberi tanda vokal",
-					"Karena bunyi 'a' hanya berlaku sebelum adeg-adeg",
-					"Karena kata lima harus pakai huruf ya"
-				],
+				prompt: 'Baca dua kata berikut (tulis dengan format "... dan ..."):',
+				balinesePrompt: "ᬩᬸᬓᬸ  dan  ᬲᬢᬾ"
 			},
 			{
 				id: "fq-7",
 				type: "reading",
-				chapterId: 2,
-				diagnosticCategory: "suara",
-				prompt: "Coba baca nama kawasan ini:",
-				balinesePrompt: "ᬤᬾᬲ ᬲᬦᬸᬃ",
-				meaning: "Desa Sanur",
-				hint: "Kata pertama pakai taleng (é); kata kedua diakhiri surang (-r).",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: 'Baca dua kata berikut (tulis dengan format "... dan ..."):',
+				balinesePrompt: "ᬓᬸᬃᬲᬶ  dan  ᬬᬾᬄ"
 			},
 			{
 				id: "fq-8",
-				type: "multiple-choice",
-				chapterId: 3,
-				diagnosticCategory: "tengenan",
-				prompt: "Manakah tulisan yang SALAH karena melanggar aturan posisi cecek atau bisah?",
-				options: [
-					"ᬓᬸᬃᬲᬶ (kursi)",
-					"ᬩᬂᬓᬸ (bangku)",
-					"ᬧᬲᬃ (pasar)",
-					"ᬳᬸᬫᬄ (umah)"
-				],
+				type: "reading",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Baca kalimat berikut (sertakan tanda titik jika ada carik kalih):",
+				balinesePrompt: "ᬳᬶᬩᬸ ᬫᭂᬮᬶ ᬩᬶᬬᬸ᭟"
 			},
 			{
 				id: "fq-9",
 				type: "reading",
-				chapterId: 3,
-				diagnosticCategory: "tengenan",
-				prompt: "Coba baca papan nama pasar di Denpasar ini:",
-				balinesePrompt: "ᬧᬲᬃ ᬩᬤᬸᬂ",
-				meaning: "Pasar Badung",
-				hint: "Kata pertama diakhiri surang (-r), kata kedua diakhiri cecek (-ng).",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				prompt: "Baca kalimat berikut (sertakan tanda titik jika ada carik kalih):",
+				balinesePrompt: "ᬤᬶᬩᬮᬾᬕᭂᬤᬾ᭟"
 			},
 			{
 				id: "fq-10",
 				type: "reading",
 				chapterId: 3,
 				diagnosticCategory: "tengenan",
-				prompt: "Coba baca papan nama tempat layanan kesehatan ini:",
-				balinesePrompt: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
-				meaning: "Rumah Sakit",
-				hint: "Kata pertama ditutup bisah (-h); kata kedua memakai ulu (i) dan ditutup adeg-adeg di huruf terakhir.",
+				prompt: "Baca kalimat berikut (sertakan tanda titik jika ada carik kalih):",
+				balinesePrompt: "ᬩᬧᬗᬩᬓᭀᬧᬶᬤᬶᬕᭂᬮᬲ᭄᭟"
 			}
 		]
 	}

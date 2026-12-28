@@ -1,15 +1,28 @@
-import { useLanguage } from "@/context/LanguageContext";
-import { cn } from "@/lib/utils";
-const BUTTON_BASE = "inline-flex h-9 min-[360px]:h-10 sm:h-9 min-w-8.5 min-[360px]:min-w-10 sm:min-w-0 items-center justify-center px-2 min-[360px]:px-2.5 font-mono text-[11px] font-medium tracking-[0.1em] sm:tracking-[0.12em] transition-colors cursor-pointer";
-export function LanguageToggle({ className }) {
-	const { language, setLanguage, content } = useLanguage();
-	return <div role="group" aria-label={content.ui.nav.languageLabel} className={cn("inline-flex shrink-0 rounded-[4px] overflow-hidden border border-line bg-obsidian-surface", className)}>
-      <button type="button" onClick={() => setLanguage("id")} aria-pressed={language === "id"} className={cn(BUTTON_BASE, language === "id" ? "bg-chalk text-obsidian font-semibold" : "bg-transparent text-graphite hover:text-chalk hover:bg-tint")}>
-        ID
-      </button>
-      <span className="w-px bg-line" aria-hidden="true" />
-      <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"} className={cn(BUTTON_BASE, language === "en" ? "bg-chalk text-obsidian font-semibold" : "bg-transparent text-graphite hover:text-chalk hover:bg-tint")}>
-        EN
-      </button>
-    </div>;
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+import { prefetchEnglishContent, useLanguage } from "@/context/LanguageContext";
+
+const LANG_ITEMS = [
+  { value: "id", label: "ID", ariaLabel: "Bahasa Indonesia" },
+  { value: "en", label: "EN", ariaLabel: "English" },
+];
+
+export function LanguageToggle() {
+  const { language, setLanguage } = useLanguage();
+
+  return (
+    <SegmentedTabs
+      items={LANG_ITEMS}
+      value={language}
+      onChange={setLanguage}
+      onItemHover={(hovered) => {
+        if (hovered === "en") prefetchEnglishContent();
+      }}
+      ariaLabel="Language switcher"
+      className="inline-flex items-center border border-line bg-obsidian-surface p-0.5 rounded-[8px] font-mono text-[11px] font-medium tracking-[0.06em]"
+      thumbClassName="rounded-[6px] bg-chalk"
+      itemClassName="min-h-8 min-[360px]:min-h-9 sm:min-h-8 px-2 min-[360px]:px-2.5 sm:px-3 py-1 rounded-[6px]"
+      activeItemClassName="text-obsidian font-semibold"
+      inactiveItemClassName="text-graphite hover:text-chalk"
+    />
+  );
 }

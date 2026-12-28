@@ -127,4 +127,25 @@ describe("learningProgress", () => {
 		expect(computePercentage(deduped.filter((r) => r.isCorrect).length, 2)).toBe(50);
 		expect(buildQuizScoreRecord(10, 4).percentage).toBe(100);
 	});
+	it("persists and sanitizes per-question records inside quizScores", () => {
+		const sampleRecords = [
+			{
+				questionId: "fq-1",
+				diagnosticCategory: "wianjana",
+				isCorrect: true,
+				attempts: 1,
+				userAnswer: "bapa dan nyama",
+				selectedOptionIndex: 1
+			},
+			{
+				questionId: "bad",
+				diagnosticCategory: "invalid",
+				isCorrect: true,
+				userAnswer: "x"
+			}
+		];
+		const state = mergeQuizScore(DEFAULT_LEARNING_STATE, 4, 1, 1, "2026-12-28T00:00:00.000Z", sampleRecords);
+		const hydrated = parseStoredLearningState(JSON.stringify(state));
+		expect(hydrated.quizScores[4]?.records).toEqual([sampleRecords[0]]);
+	});
 });

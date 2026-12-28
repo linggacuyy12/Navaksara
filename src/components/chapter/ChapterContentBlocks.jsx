@@ -114,7 +114,7 @@ export function SuaraBlocks({ chapter }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
           {chapter.signs.map((sign) => <div key={sign.id} className="border-r border-b border-line bg-obsidian-surface p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <PenganggeGlyph kind={suaraIconKey(sign.id)} className="w-9 h-9 text-champagne" />
+                <PenganggeGlyph kind={suaraIconKey(sign.id)} className="w-12 h-12 text-champagne" />
                 <span className="font-mono text-xs font-semibold px-2 py-0.5 border border-line bg-obsidian-well text-champagne rounded-[4px]">
                   {sign.sound}
                 </span>
@@ -182,7 +182,7 @@ export function SuaraBlocks({ chapter }) {
 export function TengenanBlocks({ chapter }) {
 	return <div className="space-y-12">
       <div className="space-y-3 max-w-3xl">
-        <h2 className="font-display font-semibold text-3xl text-chalk">{chapter.introHeading}</h2>
+        <h2 className="font-display font-semibold text-2xl sm:text-3xl leading-tight text-chalk">{chapter.introHeading}</h2>
         {chapter.introParagraphs.map((p, idx) => <p key={idx} className="text-base text-chalk/88 leading-relaxed">{p}</p>)}
       </div>
 
@@ -206,7 +206,7 @@ export function TengenanBlocks({ chapter }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line">
           {chapter.signs.map((sign) => <div key={sign.id} className="border-r border-b border-line bg-obsidian-surface p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <PenganggeGlyph kind={tengenanIconKey(sign.id)} className="w-9 h-9 text-sage-light" />
+                <PenganggeGlyph kind={tengenanIconKey(sign.id)} className="w-12 h-12 text-sage-light" />
                 <span className="font-mono text-xs font-semibold px-2 py-0.5 border border-line bg-obsidian-well text-sage-light rounded-[4px]">
                   {sign.sound}
                 </span>

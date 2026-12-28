@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
 import { AksaraLabBuilder } from "@/components/aksara/AksaraLabBuilder";
-import { PageBladeTransition } from "@/components/layout/PageBladeTransition";
 import { SuaraBlocks, TengenanBlocks, WianjanaBlocks } from "@/components/chapter/ChapterContentBlocks";
 import { PublicImplementationCard } from "@/components/chapter/PublicImplementationCard";
 import { SimpleQuiz } from "@/components/quiz/SimpleQuiz";
@@ -48,7 +47,7 @@ const INITIAL_LAB_BY_SLUG = {
 export function ChapterPage() {
 	const { slug } = useParams();
 	const { language, content } = useLanguage();
-	const { isChapterCompleted } = useLearning();
+	const { isChapterCompleted, quizScores } = useLearning();
 	const articleRef = useRef(null);
 	const parsedSlug = parseChapterSlug(slug);
 	const [labStateBySlug, setLabStateBySlug] = useState(() => ({
@@ -72,15 +71,15 @@ export function ChapterPage() {
 	const chapterId = chapter.id;
 	const blade = content.blades.find((b) => b.id === chapterId);
 	const completed = isChapterCompleted(chapterId);
+	const savedScore = quizScores[chapterId];
 	const { chapterUi } = content.ui;
 	const labMode = parsedSlug === "wianjana" ? "chapter1" : parsedSlug === "pengangge-suara" ? "chapter2" : "chapter3";
 	const publicExamplesForChapter = chapterId === 1 ? content.history.publicExamples.slice(0, 2) : chapterId === 2 ? content.history.publicExamples.slice(1, 3) : content.history.publicExamples.slice(2, 4);
 	const prevPath = parsedSlug === "pengangge-suara" ? "/bab/wianjana" : parsedSlug === "pengangge-tengenan" ? "/bab/pengangge-suara" : null;
 	const nextPath = parsedSlug === "wianjana" ? "/bab/pengangge-suara" : parsedSlug === "pengangge-suara" ? "/bab/pengangge-tengenan" : "/ujian";
 	const nextLabel = parsedSlug === "pengangge-tengenan" ? chapterUi.goToFinalQuiz : chapterUi.nextChapter;
-	return <main id="main-content" className="flex-1 -mt-[var(--nv-nav-h)] pt-[calc(var(--nv-nav-h)+1.5rem)] sm:pt-[calc(var(--nv-nav-h)+2.5rem)] [@media(orientation:landscape)_and_(max-height:520px)]:pt-[calc(var(--nv-nav-h)+1.25rem)] pb-28 sm:pb-20 text-chalk nv-page-canvas relative">
+	return <div className="flex-1 -mt-[var(--nv-nav-h)] pt-[calc(var(--nv-nav-h)+1.5rem)] sm:pt-[calc(var(--nv-nav-h)+2.5rem)] [@media(orientation:landscape)_and_(max-height:520px)]:pt-[calc(var(--nv-nav-h)+1.25rem)] pb-28 sm:pb-20 text-chalk nv-page-canvas relative">
       <div aria-hidden="true" className="nv-arch-grid-dark pointer-events-none absolute inset-0 max-w-6xl mx-auto" />
-      <PageBladeTransition routeKey={parsedSlug}>
       <article ref={articleRef} className="relative max-w-6xl mx-auto nv-safe-x space-y-10 sm:space-y-14">
         {/* Chapter Header */}
         <header data-chapter-reveal className="pb-8 sm:pb-10 border-b border-line">
@@ -96,20 +95,23 @@ export function ChapterPage() {
               </span>
               {blade && <span className="inline-flex items-center gap-1 font-mono text-[11px] text-graphite">
                   <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{blade.estimatedMinutes} min</span>
+                  <span>{blade.estimatedMinutes} {content.ui.lontarMap.minutesUnit}</span>
                 </span>}
             </div>
 
-            {completed && <span className="inline-flex items-center gap-1.5 bg-sage-light/18 border border-sage-light/40 text-sage-light px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] font-semibold rounded-[4px]">
+            {completed && <a href="#kuis-bab" className="inline-flex items-center gap-1.5 bg-sage-light/18 border border-sage-light/40 text-sage-light px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] font-semibold rounded-[4px] hover:bg-sage-light/26 transition-colors">
                 <Check className="w-3 h-3" aria-hidden="true" />
-                {chapterUi.completedBadge}
-              </span>}
+                <span>
+                  {chapterUi.completedBadge}
+                  {savedScore ? ` · ${savedScore.score}/${savedScore.total} (${savedScore.percentage}%)` : ""}
+                </span>
+              </a>}
           </div>
 
           {blade && <p className="mt-5 font-balinese text-2xl sm:text-3xl text-champagne" lang="ban">
               {blade.accentGlyphs}
             </p>}
-          <h1 className="mt-1 font-display font-semibold text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl text-chalk tracking-[-0.032em] leading-[1.08] sm:leading-[1.03]">
+          <h1 className="mt-1 font-display font-semibold text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl text-chalk tracking-[-0.018em] leading-[1.08] sm:leading-[1.03]">
             {chapter.title}
           </h1>
           <p className="mt-3 text-base sm:text-lg text-graphite max-w-3xl leading-relaxed">
@@ -188,7 +190,7 @@ export function ChapterPage() {
         <PatraDivider />
 
         {/* 4. Kuis Sederhana */}
-        <section className="space-y-5">
+        <section id="kuis-bab" className="space-y-5 scroll-mt-[calc(var(--nv-nav-h)+1rem)]">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-sage-light font-semibold">
               {chapterUi.chapterIndicator} 0{chapterId}
@@ -218,6 +220,5 @@ export function ChapterPage() {
           </Link>
         </nav>
       </article>
-      </PageBladeTransition>
-    </main>;
+    </div>;
 }

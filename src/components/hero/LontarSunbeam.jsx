@@ -171,7 +171,8 @@ export function LontarSunbeam({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || lowPower) {
+    // Skip WebGL2 shader initialization on touch/coarse-pointer devices for smooth scrolling.
+    if (!canvas || lowPower || !finePointer) {
       if (canvas) {
         delete canvas.dataset.ready;
       }
@@ -392,7 +393,7 @@ export function LontarSunbeam({
       canvas.removeEventListener("webglcontextlost", handleLost);
       canvas.removeEventListener("webglcontextrestored", handleRestored);
     };
-  }, [lowPower]);
+  }, [lowPower, finePointer]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

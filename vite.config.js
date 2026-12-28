@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -19,6 +18,31 @@ export default defineConfig({
   preview: {
     proxy: {
       "/api": "http://localhost:3001",
+    },
+  },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor-gsap",
+              test: /node_modules[\\/]gsap/,
+              priority: 20,
+            },
+            {
+              name: "vendor-react",
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)/,
+              priority: 15,
+            },
+            {
+              name: "vendor-icons",
+              test: /node_modules[\\/]lucide-react/,
+              priority: 10,
+            },
+          ],
+        },
+      },
     },
   },
 });

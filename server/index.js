@@ -2,7 +2,7 @@ import express from "express";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gradeQuizSubmission } from "./quizBank.js";
+import { getQuizReview, gradeQuizSubmission } from "./quizBank.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -18,7 +18,8 @@ export function createApp() {
   });
 
   app.post("/api/quiz/check", (req, res) => {
-    const { questionId, selectedOptionIndex, textAnswer } = req.body ?? {};
+    const { questionId, selectedOptionIndex, textAnswer, language, mode } =
+      req.body ?? {};
     if (typeof questionId !== "string" || !questionId.trim()) {
       return res.status(400).json({ error: "questionId is required" });
     }
@@ -27,6 +28,8 @@ export function createApp() {
       questionId: questionId.trim(),
       selectedOptionIndex,
       textAnswer,
+      language,
+      mode,
     });
 
     if (graded.error) {
@@ -34,6 +37,17 @@ export function createApp() {
     }
 
     return res.status(200).json(graded.result);
+  });
+
+  app.post("/api/quiz/review", (req, res) => {
+    const { questionIds, language } = req.body ?? {};
+    const review = getQuizReview({ questionIds, language });
+
+    if (review.error) {
+      return res.status(review.status).json({ error: review.error });
+    }
+
+    return res.status(200).json(review.result);
   });
 
   if (process.env.NODE_ENV === "production" && fs.existsSync(distDir)) {
@@ -64,7 +78,8 @@ export function createApp() {
 }
 
 const isMainModule =
-  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isMainModule) {
   const port = Number(process.env.PORT ?? 3001);

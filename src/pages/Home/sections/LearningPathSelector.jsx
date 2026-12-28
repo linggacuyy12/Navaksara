@@ -1,9 +1,7 @@
-import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useLearning } from "@/context/LearningContext";
-import { createRevealContext } from "@/lib/gsapMotion";
 
 const LEVEL_ORDER = ["beginner", "intermediate", "explorer"];
 
@@ -40,25 +38,14 @@ const LEVEL_CHALLENGE = {
 export default function LearningPathSelector() {
   const { language, content } = useLanguage();
   const { selectedLevel, setSelectedLevel } = useLearning();
-  const sectionRef = useRef(null);
   const activeChallenge = selectedLevel
     ? LEVEL_CHALLENGE[selectedLevel]
     : LEVEL_CHALLENGE.beginner;
 
-  useEffect(() => {
-    const context = createRevealContext(sectionRef.current, "[data-level-card]", {
-      y: 16,
-      duration: 0.52,
-      stagger: 0.08,
-      scrollTrigger: true,
-    });
-    return () => context?.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="mulai-belajar"
+      aria-labelledby="level-selector-heading"
       className="nv-flow-level nv-cv-auto scroll-mt-[var(--nv-nav-h)] text-chalk"
     >
       <div className="nv-safe-x mx-auto max-w-7xl py-9 sm:py-12 lg:py-16">
@@ -66,7 +53,10 @@ export default function LearningPathSelector() {
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-champagne">
             03 · {language === "en" ? "Learning Path" : "Jalur Belajar"}
           </p>
-          <h2 className="font-display text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.018em] text-chalk sm:text-4xl">
+          <h2
+            id="level-selector-heading"
+            className="font-display text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.018em] text-chalk sm:text-4xl"
+          >
             {content.ui.levelSelector.heading}
           </h2>
           <p className="text-sm leading-relaxed text-graphite sm:text-[15px]">
@@ -85,25 +75,39 @@ export default function LearningPathSelector() {
             return (
               <button
                 key={levelKey}
-                data-level-card
                 type="button"
                 onClick={() => setSelectedLevel(levelKey)}
                 aria-pressed={isSelected}
-                className={`group relative flex w-full cursor-pointer items-stretch justify-between gap-3 rounded-[10px] border px-3.5 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 sm:gap-5 sm:px-5 sm:py-4 lg:flex-col lg:gap-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-6 lg:py-7 lg:first:pl-0 lg:last:pr-0 lg:focus-visible:outline-offset-[-2px] ${isSelected ? "border-champagne/70 bg-champagne/[0.06]" : "border-line bg-obsidian-surface/60 hover:border-champagne/40 active:bg-obsidian-elevated"}`}
+                className={`group relative flex w-full cursor-pointer items-stretch justify-between gap-3 rounded-[10px] border px-3.5 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 sm:gap-5 sm:px-5 sm:py-4 lg:flex-col lg:gap-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-6 lg:py-7 lg:first:pl-0 lg:last:pr-0 lg:focus-visible:outline-offset-[-2px] ${
+                  isSelected
+                    ? "border-champagne/70 bg-champagne/[0.06]"
+                    : "border-line bg-obsidian-surface/60 hover:border-champagne/40 active:bg-obsidian-elevated"
+                }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 hidden h-[2px] transition-colors lg:block ${isSelected ? "bg-champagne" : "bg-transparent"}`}
+                  className={`absolute inset-x-0 top-0 hidden h-[2px] transition-colors lg:block ${
+                    isSelected ? "bg-champagne" : "bg-transparent"
+                  }`}
                 />
 
                 <div className="order-2 flex min-w-[100px] max-w-[44%] shrink-0 flex-col items-end justify-center border-l border-line/70 pl-3 text-right sm:min-w-[144px] sm:pl-5 lg:order-1 lg:min-w-0 lg:max-w-none lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-start lg:gap-x-3 lg:gap-y-1 lg:border-l-0 lg:pl-0 lg:text-left">
                   <span
-                    className={`font-balinese text-[21px] leading-[1.55] transition-colors min-[380px]:text-[25px] sm:text-3xl lg:text-4xl ${isSelected ? "text-champagne" : "text-chalk/90 group-hover:text-champagne"}`}
+                    lang="ban"
+                    className={`font-balinese text-[21px] leading-[1.55] transition-colors min-[380px]:text-[25px] sm:text-3xl lg:text-4xl ${
+                      isSelected
+                        ? "text-champagne"
+                        : "text-chalk/90 group-hover:text-champagne"
+                    }`}
                   >
                     {challenge.glyph}
                   </span>
                   <span
-                    className={`font-mono text-[11px] transition-colors sm:text-xs ${isSelected ? "font-medium text-champagne" : "text-graphite/75 group-hover:text-champagne/80"}`}
+                    className={`font-mono text-[11px] transition-colors sm:text-xs ${
+                      isSelected
+                        ? "font-medium text-champagne"
+                        : "text-graphite/75 group-hover:text-champagne/80"
+                    }`}
                   >
                     {isSelected ? `= ${challenge.reading}` : "= ?"}
                   </span>
@@ -113,7 +117,9 @@ export default function LearningPathSelector() {
                   <div className="space-y-1">
                     <h3 className="font-display text-[15px] font-semibold leading-snug text-chalk sm:text-lg lg:text-xl">
                       <span
-                        className={`mr-1.5 font-mono text-xs font-normal tabular-nums transition-colors sm:mr-2 ${isSelected ? "text-champagne" : "text-graphite"}`}
+                        className={`mr-1.5 font-mono text-xs font-normal tabular-nums transition-colors sm:mr-2 ${
+                          isSelected ? "text-champagne" : "text-graphite"
+                        }`}
                       >
                         0{index + 1} ·
                       </span>
@@ -125,7 +131,9 @@ export default function LearningPathSelector() {
                   </div>
 
                   <span
-                    className={`font-mono text-[10.5px] leading-snug transition-colors sm:text-[11px] ${isSelected ? "text-champagne" : "text-graphite/85"}`}
+                    className={`font-mono text-[10.5px] leading-snug transition-colors sm:text-[11px] ${
+                      isSelected ? "text-champagne" : "text-graphite/85"
+                    }`}
                   >
                     {item.recommendation}
                   </span>
@@ -152,7 +160,9 @@ export default function LearningPathSelector() {
             className="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-[8px] border border-champagne/40 bg-champagne/[0.07] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-champagne transition-colors hover:text-chalk focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 sm:w-auto sm:justify-end sm:border-0 sm:bg-transparent sm:px-0 sm:py-0"
           >
             <span>
-              {language === "en" ? activeChallenge.ctaEn : activeChallenge.ctaId}
+              {language === "en"
+                ? activeChallenge.ctaEn
+                : activeChallenge.ctaId}
             </span>
             <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
           </Link>

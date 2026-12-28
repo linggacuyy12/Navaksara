@@ -1,267 +1,499 @@
-import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight } from "lucide-react"
-import { ensureGsapPlugins, gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsapMotion"
-import HistoryCard from "./HistoryCard"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import {
+  ensureGsapPlugins,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from "@/lib/gsapMotion";
+import { scrollWindowInstant } from "@/lib/utils";
+import HistoryCard from "./HistoryCard";
 
-const NAVBAR_OFFSET = 64
+const NAVBAR_OFFSET_PX = 64;
 
-function EraControls({ history, activeIndex, onSelectEra }) {
-  const activeEra = history.eras[activeIndex] ?? history.eras[0]
+function EraControlsBar({ history, activeIndex, totalEras, onSelectEra }) {
+  const activeEra = history.eras[activeIndex] ?? history.eras[0];
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-[10px] border border-line bg-obsidian-surface sm:flex-row sm:items-center sm:justify-between">
-      <div className="grid grid-cols-5 border-b border-line sm:flex sm:items-stretch sm:border-b-0" role="tablist">
-        {history.eras.map((era, index) => {
-          const isActive = index === activeIndex
-
-          return (
-            <button
-              className={`min-h-11 border-r border-line px-2 py-3 text-center transition-colors last:border-r-0 sm:px-4 sm:text-left ${isActive ? 'bg-chalk text-obsidian' : 'text-graphite hover:bg-white/5 hover:text-chalk'}`}
-              key={era.id}
-              onClick={() => onSelectEra(index)}
-              role="tab"
-              aria-selected={isActive}
-              type="button"
-            >
-              <span className={`block font-mono text-xs font-medium tracking-wide ${isActive ? 'font-semibold text-obsidian' : 'text-champagne'}`}>
+    <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-2.5 lg:gap-3">
+      <SegmentedTabs
+        items={history.eras.map((era) => ({
+          value: era.id,
+          ariaLabel: `${era.index} ${era.period}`,
+          label: (
+            <span className="flex flex-col items-center lg:items-start leading-tight">
+              <span className="block font-mono text-[11px] font-medium tracking-[0.12em] text-champagne group-data-[highlighted=true]:text-obsidian group-data-[highlighted=true]:font-semibold transition-colors">
                 {era.index}
               </span>
-              <span className="mt-1 hidden whitespace-nowrap font-mono text-xs sm:block">{era.period}</span>
-            </button>
-          )
-        })}
-      </div>
+              <span className="hidden md:block font-mono text-[10px] mt-0.5 whitespace-nowrap">
+                {era.period}
+              </span>
+            </span>
+          ),
+        }))}
+        value={activeEra.id}
+        onChange={(eraId) => {
+          const nextIdx = history.eras.findIndex((era) => era.id === eraId);
+          if (nextIdx >= 0) onSelectEra(nextIdx);
+        }}
+        role="tablist"
+        ariaLabel={history.heading}
+        className="grid grid-cols-5 lg:inline-flex lg:items-stretch w-full lg:w-auto rounded-[12px] border border-line bg-obsidian-surface p-1 gap-1"
+        thumbClassName="rounded-[8px] bg-chalk"
+        itemClassName="group min-h-11 min-w-0 px-1 sm:px-2 lg:px-3.5 py-2 lg:py-2.5 rounded-[8px] text-center lg:text-left"
+        activeItemClassName="text-obsidian"
+        inactiveItemClassName="text-graphite hover:text-chalk"
+      />
 
-      <div className="flex shrink-0 items-center justify-between sm:ml-auto sm:justify-end sm:border-l sm:border-line">
-        <span className="truncate px-4 py-2 font-mono text-xs text-graphite">
-          {activeEra.index} / 0{history.eras.length}
-          <span className="sm:hidden"> · {activeEra.period}</span>
+      <div className="flex items-center justify-between lg:justify-end rounded-[12px] border border-line bg-obsidian-surface overflow-hidden shrink-0">
+        <span className="px-3.5 py-2 lg:py-0 font-mono text-[11px] text-graphite truncate">
+          {activeEra.index} / 0{totalEras}
+          <span className="md:hidden"> · {activeEra.period}</span>
         </span>
-        <div className="flex shrink-0 items-center">
+        <div className="flex items-center shrink-0">
           <button
-            className="inline-flex size-11 items-center justify-center border-l border-line text-lg text-chalk transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-35 sm:size-12"
+            type="button"
             onClick={() => onSelectEra(activeIndex - 1)}
             disabled={activeIndex === 0}
-            type="button"
             aria-label={history.prevEraLabel}
+            className="min-w-11 min-h-11 sm:h-full inline-flex items-center justify-center border-l border-line text-chalk hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:-outline-offset-2"
           >
-            <ArrowLeft className="size-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
-            className="inline-flex size-11 items-center justify-center border-l border-line text-lg text-chalk transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-35 sm:size-12"
-            onClick={() => onSelectEra(activeIndex + 1)}
-            disabled={activeIndex >= history.eras.length - 1}
             type="button"
+            onClick={() => onSelectEra(activeIndex + 1)}
+            disabled={activeIndex >= totalEras - 1}
             aria-label={history.nextEraLabel}
+            className="min-w-11 min-h-11 sm:h-full inline-flex items-center justify-center border-l border-line text-chalk hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:-outline-offset-2"
           >
-            <ArrowRight className="size-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-function DesktopTimeline({ history, language }) {
-  const runwayRef = useRef(null)
-  const viewportRef = useRef(null)
-  const trackRef = useRef(null)
-  const progressBarRef = useRef(null)
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [metrics, setMetrics] = useState({ maxTranslate: 0, runwayHeight: 0 })
-  const totalEras = history.eras.length
+function DesktopHorizontalRunway({ history, language }) {
+  const runwayRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const maxTranslateRef = useRef(0);
+  const snapOffsetsRef = useRef([]);
+  const activeLockRef = useRef({ index: 0, timer: null });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [nearViewport, setNearViewport] = useState(false);
+
+  const totalEras = history.eras.length;
 
   useEffect(() => {
-    const measure = () => {
-      const track = trackRef.current
-      const viewport = viewportRef.current
-      if (!track || !viewport) return
-
-      const viewportHeight = Math.max(540, window.innerHeight - NAVBAR_OFFSET)
-      const maxTranslate = Math.max(0, track.scrollWidth - viewport.clientWidth)
-      const runwayHeight = Math.max(viewportHeight, maxTranslate + viewportHeight)
-
-      setMetrics((previous) => {
-        if (previous.maxTranslate === maxTranslate && previous.runwayHeight === runwayHeight) return previous
-        return { maxTranslate, runwayHeight }
-      })
+    const el = runwayRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
     }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-    measure()
-    const observer = new ResizeObserver(measure)
-    if (trackRef.current) observer.observe(trackRef.current)
-    if (viewportRef.current) observer.observe(viewportRef.current)
-    window.addEventListener('resize', measure)
+  const measure = useCallback(() => {
+    const runway = runwayRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!runway || !viewport || !track) return;
+
+    const cards = Array.from(track.querySelectorAll("[data-era-card]"));
+    if (cards.length === 0) return;
+
+    const containerWidth = viewport.clientWidth;
+    const maxTx = Math.max(0, track.scrollWidth - containerWidth);
+    maxTranslateRef.current = maxTx;
+    const trackPaddingLeft =
+      Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
+
+    snapOffsetsRef.current = cards.map((card, index) => {
+      if (index === 0) return 0;
+      if (index === cards.length - 1) return maxTx;
+      return Math.min(maxTx, Math.max(0, card.offsetLeft - trackPaddingLeft));
+    });
+
+    const stickyHeight = window.innerHeight - NAVBAR_OFFSET_PX;
+    // Update runway height imperatively to avoid React re-renders during resize.
+    runway.style.height = `${Math.round(stickyHeight + maxTx)}px`;
+  }, []);
+
+  useLayoutEffect(() => {
+    ensureGsapPlugins();
+    const runway = runwayRef.current;
+    const track = trackRef.current;
+    const progressBar = progressBarRef.current;
+    if (!runway || !track) return;
+
+    measure();
+    const quickX = gsap.quickTo(track, "x", {
+      duration: 0.45,
+      ease: "power3.out",
+    });
+
+    const st = ScrollTrigger.create({
+      trigger: runway,
+      start: `top ${NAVBAR_OFFSET_PX}px`,
+      end: () => `+=${Math.max(1, maxTranslateRef.current)}`,
+      onUpdate: (self) => {
+        const tx = self.progress * maxTranslateRef.current;
+        quickX(-tx);
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+        }
+        if (activeLockRef.current.timer !== null) return;
+
+        const offsets = snapOffsetsRef.current;
+        if (offsets.length === 0) return;
+        let closest = 0;
+        let minDiff = Infinity;
+        for (let i = 0; i < offsets.length; i++) {
+          const diff = Math.abs(offsets[i] - tx);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = i;
+          }
+        }
+        setActiveIndex((prev) => (prev === closest ? prev : closest));
+      },
+    });
+
+    const clearLock = () => {
+      if (activeLockRef.current.timer !== null) {
+        window.clearTimeout(activeLockRef.current.timer);
+        activeLockRef.current.timer = null;
+      }
+    };
+    window.addEventListener("wheel", clearLock, { passive: true });
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            measure();
+            ScrollTrigger.refresh();
+          })
+        : null;
+    ro?.observe(track);
+    if (viewportRef.current) ro?.observe(viewportRef.current);
 
     return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', measure)
-    }
-  }, [])
+      clearLock();
+      window.removeEventListener("wheel", clearLock);
+      ro?.disconnect();
+      st.kill();
+    };
+  }, [measure, language, totalEras]);
 
-  useEffect(() => {
-    const runway = runwayRef.current
-    const track = trackRef.current
-    const bar = progressBarRef.current
-    if (!runway || !track) return
+  const handleSelectEra = useCallback(
+    (idx) => {
+      const runway = runwayRef.current;
+      if (!runway) return;
+      const clamped = Math.max(0, Math.min(totalEras - 1, idx));
+      const targetOffset = snapOffsetsRef.current[clamped] ?? 0;
+      const runwayTop =
+        runway.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET_PX;
 
-    ensureGsapPlugins()
-    const reduce = prefersReducedMotion()
-    const ctx = gsap.context(() => {
-      const trigger = ScrollTrigger.create({
-        trigger: runway,
-        start: 'top 64px',
-        end: 'bottom bottom',
-        scrub: reduce ? false : 0.45,
-        onUpdate: (self) => {
-          const p = self.progress
-          gsap.set(track, { x: -p * metrics.maxTranslate })
-          if (bar) {
-            gsap.set(bar, { scaleX: 0.2 + p * 0.8 })
-          }
-          const nextIndex = Math.min(totalEras - 1, Math.max(0, Math.round(p * (totalEras - 1))))
-          setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex))
-        },
-      })
-      return () => trigger.kill()
-    }, runwayRef)
-
-    return () => ctx.revert()
-  }, [metrics.maxTranslate, metrics.runwayHeight, totalEras])
-
-  const scrollToEra = (index) => {
-    const runway = runwayRef.current
-    if (!runway) return
-
-    const boundedIndex = Math.min(totalEras - 1, Math.max(0, index))
-    const stickyHeight = Math.max(540, window.innerHeight - NAVBAR_OFFSET)
-    const runwayTop = runway.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET
-    const maxScroll = Math.max(1, runway.offsetHeight - stickyHeight)
-    const progress = totalEras > 1 ? boundedIndex / (totalEras - 1) : 0
-
-    window.scrollTo({ top: runwayTop + progress * maxScroll, behavior: 'smooth' })
-  }
-
-  return (
-    <div className="relative" ref={runwayRef} style={metrics.runwayHeight ? { height: metrics.runwayHeight } : undefined}>
-      <div className="sticky top-16 flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-x-clip py-4">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 sm:px-10 lg:px-16">
-          <EraControls history={history} activeIndex={activeIndex} onSelectEra={scrollToEra} />
-          <div className="w-full" ref={viewportRef}>
-            <div className="flex w-max gap-6 py-2 will-change-transform" ref={trackRef}>
-              {history.eras.map((era) => <HistoryCard era={era} history={history} key={era.id} totalEras={totalEras} />)}
-            </div>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <div className="h-0.5 flex-1 overflow-hidden bg-line">
-              <div ref={progressBarRef} className="h-full origin-left bg-champagne" style={{ transform: 'scaleX(0.2)' }} />
-            </div>
-            <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-graphite uppercase">
-              {language === "en" ? "Scroll down or slide tabs to switch eras" : "Gulir ke bawah atau geser tab untuk pindah era"}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function MobileTimeline({ history, language }) {
-  const trackRef = useRef(null)
-  const drag = useRef({ active: false, startX: 0, startScrollLeft: 0 })
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const totalEras = history.eras.length
-
-  const updateScroll = () => {
-    const track = trackRef.current
-    if (!track) return
-
-    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth)
-    setScrollProgress(Math.max(0, Math.min(1, track.scrollLeft / maxScroll)) * 100)
-
-    const cards = Array.from(track.querySelectorAll('[data-era-card]'))
-    const trackLeft = track.getBoundingClientRect().left
-    let closestIndex = 0
-    let closestDistance = Number.POSITIVE_INFINITY
-
-    cards.forEach((card, index) => {
-      const distance = Math.abs(card.getBoundingClientRect().left - trackLeft)
-      if (distance < closestDistance) {
-        closestDistance = distance
-        closestIndex = index
+      if (activeLockRef.current.timer !== null) {
+        window.clearTimeout(activeLockRef.current.timer);
       }
-    })
-    setActiveIndex(closestIndex)
-  }
+      activeLockRef.current.index = clamped;
+      setActiveIndex(clamped);
+      activeLockRef.current.timer = window.setTimeout(() => {
+        activeLockRef.current.timer = null;
+      }, 600);
 
-  const scrollToEra = (index) => {
-    const track = trackRef.current
-    if (!track) return
-
-    const boundedIndex = Math.min(totalEras - 1, Math.max(0, index))
-    const card = track.querySelectorAll('[data-era-card]')[boundedIndex]
-    if (!card) return
-
-    track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' })
-    setActiveIndex(boundedIndex)
-  }
-
-  const startDrag = (event) => {
-    if (event.pointerType !== 'mouse' || !trackRef.current) return
-    drag.current = { active: true, startX: event.clientX, startScrollLeft: trackRef.current.scrollLeft }
-  }
-
-  const moveDrag = (event) => {
-    if (!drag.current.active || !trackRef.current) return
-    trackRef.current.scrollLeft = drag.current.startScrollLeft - (event.clientX - drag.current.startX)
-  }
-
-  const stopDrag = () => {
-    drag.current.active = false
-  }
+      scrollWindowInstant(Math.max(0, Math.round(runwayTop + targetOffset)));
+      if (trackRef.current) {
+        gsap.to(trackRef.current, {
+          x: -targetOffset,
+          duration: 0.45,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      }
+      if (progressBarRef.current && maxTranslateRef.current > 0) {
+        progressBarRef.current.style.transform = `scaleX(${(
+          targetOffset / maxTranslateRef.current
+        ).toFixed(4)})`;
+      }
+    },
+    [totalEras],
+  );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5 px-5 pb-14 sm:px-10 md:pb-20 lg:px-16">
-      <EraControls history={history} activeIndex={activeIndex} onSelectEra={scrollToEra} />
-      <div className="space-y-4">
-        <div
-          className="no-scrollbar flex snap-x snap-mandatory cursor-grab gap-5 overflow-x-auto scroll-smooth pb-2 active:cursor-grabbing"
-          onPointerCancel={stopDrag}
-          onPointerDown={startDrag}
-          onPointerLeave={stopDrag}
-          onPointerMove={moveDrag}
-          onPointerUp={stopDrag}
-          onScroll={updateScroll}
-          ref={trackRef}
-        >
-          {history.eras.map((era) => <HistoryCard era={era} history={history} key={era.id} totalEras={totalEras} />)}
+    <div ref={runwayRef} className="relative">
+      <div className="sticky top-[var(--nv-nav-h)] flex h-[calc(100svh-var(--nv-nav-h))] flex-col justify-between overflow-hidden py-5 lg:py-6">
+        <div className="max-w-7xl mx-auto w-full nv-safe-x shrink-0">
+          <EraControlsBar
+            history={history}
+            activeIndex={activeIndex}
+            totalEras={totalEras}
+            onSelectEra={handleSelectEra}
+          />
         </div>
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-4">
-          <div className="h-0.5 w-full overflow-hidden bg-line sm:flex-1">
-            <div className="h-full bg-champagne transition-[width] duration-150" style={{ width: `${Math.max(20, scrollProgress)}%` }} />
+
+        <div ref={viewportRef} className="w-full overflow-hidden py-3">
+          <div
+            ref={trackRef}
+            className="flex w-max items-stretch gap-6 nv-safe-x lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] will-change-transform"
+          >
+            {history.eras.map((era, index) => (
+              <HistoryCard
+                key={era.id}
+                era={era}
+                history={history}
+                totalEras={totalEras}
+                variant="desktop"
+                eager={nearViewport || index < 2}
+              />
+            ))}
           </div>
-          <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-graphite uppercase">
-            {language === "en" ? "Swipe cards or slide tabs to switch eras" : "Geser kartu atau tab untuk pindah era"}
+        </div>
+
+        <div className="max-w-7xl mx-auto w-full nv-safe-x shrink-0 flex items-center gap-4">
+          <div className="h-[2px] flex-1 bg-line overflow-hidden">
+            <div
+              ref={progressBarRef}
+              style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }}
+              className="h-full bg-champagne"
+            />
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-graphite shrink-0">
+            {language === "en"
+              ? "Scroll down or pick an era tab"
+              : "Gulir ke bawah atau klik tab era"}
           </span>
         </div>
       </div>
     </div>
-  )
+  );
+}
+
+function MobileHorizontalTrack({ history, language, reduceMotion }) {
+  const trackRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const dragRef = useRef({ active: false, startX: 0, startScrollLeft: 0 });
+  const animRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const totalEras = history.eras.length;
+
+  const stopProgrammaticScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (animRef.current) {
+      animRef.current.kill();
+      animRef.current = null;
+    }
+    if (track && !dragRef.current.active) {
+      track.style.scrollSnapType = "";
+      track.style.scrollBehavior = "";
+    }
+  }, []);
+
+  const syncFromScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (track.scrollLeft >= maxScroll - 4) {
+      setActiveIndex(totalEras - 1);
+      return;
+    }
+
+    const cards = Array.from(track.querySelectorAll("[data-era-card]"));
+    if (cards.length === 0) return;
+    const trackLeft = track.getBoundingClientRect().left;
+    let closest = 0;
+    let minDiff = Infinity;
+    cards.forEach((card, index) => {
+      const diff = Math.abs(card.getBoundingClientRect().left - trackLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = index;
+      }
+    });
+    setActiveIndex((prev) => (prev === closest ? prev : closest));
+  }, [totalEras]);
+
+  useEffect(() => {
+    syncFromScroll();
+    return () => stopProgrammaticScroll();
+  }, [stopProgrammaticScroll, syncFromScroll, language]);
+
+  const handleSelectEra = useCallback(
+    (idx) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const clamped = Math.max(0, Math.min(totalEras - 1, idx));
+      const cards = Array.from(track.querySelectorAll("[data-era-card]"));
+      const targetCard = cards[clamped];
+      if (!targetCard) return;
+
+      const paddingLeft =
+        Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const targetLeft = Math.min(
+        maxScroll,
+        Math.max(0, targetCard.offsetLeft - paddingLeft),
+      );
+
+      setActiveIndex(clamped);
+      stopProgrammaticScroll();
+
+      if (reduceMotion) {
+        track.scrollLeft = targetLeft;
+        syncFromScroll();
+        return;
+      }
+
+      track.style.scrollSnapType = "none";
+      track.style.scrollBehavior = "auto";
+      animRef.current = gsap.to(track, {
+        scrollLeft: targetLeft,
+        duration: 0.45,
+        ease: "power3.out",
+        onUpdate: syncFromScroll,
+        onComplete: () => {
+          track.style.scrollSnapType = "";
+          track.style.scrollBehavior = "";
+          animRef.current = null;
+        },
+      });
+    },
+    [reduceMotion, stopProgrammaticScroll, syncFromScroll, totalEras],
+  );
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const track = trackRef.current;
+    if (!track) return;
+    stopProgrammaticScroll();
+    dragRef.current = {
+      active: true,
+      startX: event.clientX,
+      startScrollLeft: track.scrollLeft,
+    };
+    track.style.scrollSnapType = "none";
+    track.style.scrollBehavior = "auto";
+    setIsDragging(true);
+    try {
+      track.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore if pointer capture is unavailable.
+    }
+  };
+
+  const handlePointerMove = (event) => {
+    const track = trackRef.current;
+    if (!dragRef.current.active || !track) return;
+    track.scrollLeft =
+      dragRef.current.startScrollLeft - (event.clientX - dragRef.current.startX);
+  };
+
+  const finishDrag = (event) => {
+    const track = trackRef.current;
+    if (!dragRef.current.active || !track) return;
+    dragRef.current.active = false;
+    setIsDragging(false);
+    track.style.scrollSnapType = "";
+    track.style.scrollBehavior = "";
+    try {
+      if (track.hasPointerCapture(event.pointerId)) {
+        track.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Ignore if already released.
+    }
+  };
+
+  return (
+    <div className="space-y-4 pb-12 md:pb-16">
+      <div className="max-w-7xl mx-auto nv-safe-x">
+        <EraControlsBar
+          history={history}
+          activeIndex={activeIndex}
+          totalEras={totalEras}
+          onSelectEra={handleSelectEra}
+        />
+      </div>
+
+      <div
+        ref={trackRef}
+        onScroll={syncFromScroll}
+        onTouchStart={stopProgrammaticScroll}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 nv-safe-x ${
+          isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+        }`}
+      >
+        {history.eras.map((era, index) => (
+          <HistoryCard
+            key={era.id}
+            era={era}
+            history={history}
+            totalEras={totalEras}
+            variant="mobile"
+            eager={index === 0}
+          />
+        ))}
+      </div>
+
+      <div className="max-w-7xl mx-auto nv-safe-x flex items-center gap-4">
+        <div className="h-[2px] flex-1 bg-line overflow-hidden">
+          <div
+            ref={progressBarRef}
+            style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }}
+            className="h-full bg-champagne"
+          />
+        </div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-graphite shrink-0">
+          {language === "en"
+            ? "Swipe cards or slide tabs to switch eras"
+            : "Geser kartu atau tab untuk pindah era"}
+        </span>
+      </div>
+    </div>
+  );
 }
 
 export default function HistoryTimeline({ history, language }) {
-  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia("(min-width: 1024px) and (min-height: 640px)").matches)
-  const reduceMotion = prefersReducedMotion()
+  const isDesktop = useMediaQuery(
+    "(min-width: 1024px) and (min-height: 640px)",
+  );
+  const reduced = prefersReducedMotion();
 
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px) and (min-height: 640px)")
-    const updateLayout = (event) => setIsDesktop(event.matches)
-    query.addEventListener("change", updateLayout)
-    return () => query.removeEventListener("change", updateLayout)
-  }, [])
-
-  return isDesktop && !reduceMotion
-    ? <DesktopTimeline history={history} language={language} />
-    : <MobileTimeline history={history} language={language} />
+  return isDesktop && !reduced ? (
+    <DesktopHorizontalRunway history={history} language={language} />
+  ) : (
+    <MobileHorizontalTrack
+      history={history}
+      language={language}
+      reduceMotion={reduced}
+    />
+  );
 }

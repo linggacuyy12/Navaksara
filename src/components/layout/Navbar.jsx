@@ -1,136 +1,241 @@
-import { useEffect, useRef, useState } from "react";
-import { Lock, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useLanguage } from "@/context/LanguageContext";
 import { useLearning } from "@/context/LearningContext";
 import { useTheme } from "@/context/ThemeContext";
-import { createRevealContext } from "@/lib/gsapMotion";
-import { cn } from "@/lib/utils";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { assetUrl } from "@/lib/assets";
+import { cn, scrollToSectionById } from "@/lib/utils";
+
 export function Navbar() {
-	const { language, content } = useLanguage();
-	const { completedChapters, overallProgress, isExamActive } = useLearning();
-	const { theme } = useTheme();
-	const location = useLocation();
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-	const [scrollY, setScrollY] = useState(0);
-	const [activeSection, setActiveSection] = useState(null);
-	const mobileDrawerRef = useRef(null);
-	const isLabActive = location.pathname === "/lab";
-	const isExamRoute = location.pathname === "/ujian";
-	useEffect(() => {
-		const updateScroll = () => {
-			const y = window.scrollY;
-			setScrollY(y);
-			if (location.pathname !== "/" || y < 260) {
-				setActiveSection(null);
-			}
-		};
-		updateScroll();
-		window.addEventListener("scroll", updateScroll, { passive: true });
-		return () => window.removeEventListener("scroll", updateScroll);
-	}, [location.pathname]);
-	useEffect(() => {
-		if (location.pathname !== "/") {
-			return;
-		}
-		const sectionIds = [
-			"sejarah",
-			"kartu-aksara",
-			"mulai-belajar",
-			"peta-lontar"
-		];
-		const elements = sectionIds.map((id) => document.getElementById(id)).filter((el) => el !== null);
-		if (elements.length === 0) return;
-		const observer = new IntersectionObserver((entries) => {
-			if (window.scrollY < 260) {
-				setActiveSection(null);
-				return;
-			}
-			const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-			if (visible.length > 0) {
-				const id = visible[0].target.id;
-				setActiveSection(id === "mulai-belajar" ? "peta-lontar" : id);
-			}
-		}, {
-			rootMargin: "-30% 0px -55% 0px",
-			threshold: [
-				0,
-				.2,
-				.5
-			]
-		});
-		elements.forEach((el) => observer.observe(el));
-		return () => observer.disconnect();
-	}, [location.pathname]);
-	useEffect(() => {
-		if (!mobileMenuOpen) return;
-		const handleKeyDown = (event) => {
-			if (event.key === "Escape") {
-				setMobileMenuOpen(false);
-			}
-		};
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [mobileMenuOpen]);
-	useEffect(() => {
-		if (!mobileMenuOpen) return;
-		const ctx = createRevealContext(mobileDrawerRef.current, "[data-nav-item]", {
-			y: 8,
-			duration: .28,
-			stagger: .03
-		});
-		return () => ctx?.revert();
-	}, [mobileMenuOpen]);
-	const isTransparent = scrollY < 16 && !mobileMenuOpen;
-	return <header className={cn("sticky top-0 z-40 w-full border-b text-chalk transition-colors duration-300", isTransparent ? "bg-transparent border-transparent" : "bg-obsidian/84 backdrop-blur-md border-line")}>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-chalk focus:text-obsidian focus:px-3 focus:py-2 focus:rounded-[4px] focus:font-mono focus:text-xs focus:font-semibold">
+  const { language, content } = useLanguage();
+  const { completedChapters } = useLearning();
+  const { theme } = useTheme();
+  const location = useLocation();
+  const isDesktopNav = useMediaQuery("(min-width: 1024px)");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [prevNavKey, setPrevNavKey] = useState(
+    `${location.pathname}:${isDesktopNav}`,
+  );
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
+
+  const navKey = `${location.pathname}:${isDesktopNav}`;
+  if (navKey !== prevNavKey) {
+    setPrevNavKey(navKey);
+    if (mobileMenuOpen) {
+      setMobileMenuOpen(false);
+    }
+  }
+
+  useEffect(() => {
+    const updateScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y >= 16);
+      if (location.pathname !== "/" || y < 260) {
+        setActiveSection(null);
+      }
+    };
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateScroll);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.pathname !== "/") return;
+
+    const sectionIds = [
+      "sejarah",
+      "kartu-aksara",
+      "mulai-belajar",
+      "peta-lontar",
+    ];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el) => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 260) {
+          setActiveSection(null);
+          return;
+        }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const id = visible[0].target.id;
+          setActiveSection(id === "mulai-belajar" ? "peta-lontar" : id);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.2, 0.5] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const isTransparent = !isScrolled && !mobileMenuOpen;
+
+  const handleHomeClick = (event) => {
+    setMobileMenuOpen(false);
+    if (location.pathname === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleSectionClick = (sectionId) => (event) => {
+    setMobileMenuOpen(false);
+    if (location.pathname === "/") {
+      event.preventDefault();
+      scrollToSectionById(sectionId);
+    }
+  };
+
+  const linkClass = (section) =>
+    cn(
+      "relative py-1 transition-colors duration-200",
+      location.pathname === "/" && activeSection === section
+        ? "text-chalk font-semibold after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-champagne"
+        : "text-graphite hover:text-chalk",
+    );
+
+  const mobileLinkClass = (section) =>
+    cn(
+      "min-h-11 flex items-center py-3 transition-colors",
+      location.pathname === "/" && activeSection === section
+        ? "text-champagne font-semibold"
+        : "text-chalk hover:text-champagne",
+    );
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-40 w-full border-b text-chalk transition-colors duration-300",
+        isTransparent
+          ? "bg-transparent border-transparent"
+          : "bg-obsidian/96 lg:bg-obsidian/84 lg:backdrop-blur-md border-line",
+      )}
+    >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-chalk focus:text-obsidian focus:px-3 focus:py-2 focus:rounded-[4px] focus:text-xs focus:font-semibold"
+      >
         Skip to content
       </a>
 
       <div className="max-w-7xl mx-auto nv-safe-x h-[var(--nv-nav-h)] flex items-center justify-between gap-2 sm:gap-4">
-        <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 sm:gap-2.5 text-chalk hover:text-champagne transition-colors shrink-0">
-          <img src={theme === "dark" ? "/images/logo-mark.webp" : "/images/logo-mark-light.webp"} alt="" width={32} height={32} className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
-          <span data-nav-wordmark className="font-display text-[1.15rem] min-[360px]:text-[1.35rem] sm:text-[26px] tracking-tight leading-none whitespace-nowrap">
+        <Link
+          to="/"
+          onClick={handleHomeClick}
+          className="flex items-center gap-2 sm:gap-2.5 text-chalk hover:text-champagne transition-colors shrink-0"
+        >
+          <img
+            src={assetUrl(
+              theme === "dark"
+                ? "/images/logo-mark.webp"
+                : "/images/logo-mark-light.webp",
+            )}
+            alt=""
+            width={32}
+            height={32}
+            decoding="async"
+            className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 object-contain shrink-0"
+          />
+          <span
+            data-nav-wordmark
+            className="font-display font-bold text-[1.125rem] min-[360px]:text-[1.25rem] sm:text-[1.425rem] tracking-[-0.03em] leading-none whitespace-nowrap"
+          >
             {content.ui.brand.name}
           </span>
-          <span className="hidden xl:inline-block h-4 w-px bg-line" aria-hidden="true" />
-          <span className="hidden xl:inline font-balinese text-base leading-none text-champagne whitespace-nowrap" lang="ban">
+          <span
+            className="hidden xl:inline-block h-4 w-px bg-line"
+            aria-hidden="true"
+          />
+          <span
+            className="hidden xl:inline font-balinese text-base leading-none text-champagne whitespace-nowrap"
+            lang="ban"
+          >
             ᬦᬯᬓ᭄ᬱᬭ
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 lg:gap-4 xl:gap-5 shrink-0">
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6 font-mono text-[11px] uppercase tracking-[0.12em] xl:tracking-[0.14em] whitespace-nowrap">
-            <Link to="/" state={{ scrollTo: "peta-lontar" }} className={cn("transition-colors", location.pathname === "/" && activeSection === "peta-lontar" ? "text-champagne font-semibold border-b border-champagne/70 pb-0.5" : "text-graphite hover:text-chalk")}>
-              {content.ui.nav.lontarMap}
+        <nav
+          aria-label="Primary"
+          className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 lg:gap-4 xl:gap-5 shrink-0"
+        >
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] xl:text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap">
+            <Link to="/" onClick={handleHomeClick} className={linkClass(null)}>
+              Home
             </Link>
-
-            {isExamActive ? <span aria-disabled="true" title={content.ui.nav.lockedDuringExam} className="inline-flex items-center gap-1.5 text-graphite/70 cursor-not-allowed select-none">
-                <Lock className="w-3 h-3 text-champagne" aria-hidden="true" />
-                <span>{content.ui.nav.lab}</span>
-                <span className="text-[10px] tracking-[0.06em] normal-case text-champagne">
-                  ({content.ui.nav.lockedDuringExam})
-                </span>
-              </span> : <Link to="/lab" className={cn("transition-colors", isLabActive ? "text-champagne font-semibold border-b border-champagne/70 pb-0.5" : "text-graphite hover:text-chalk")}>
-                {content.ui.nav.lab}
-              </Link>}
-
-            <Link to="/ujian" className={cn("transition-colors", isExamRoute ? "text-champagne font-semibold border-b border-champagne/70 pb-0.5" : "text-graphite hover:text-champagne")}>
-              {content.ui.nav.finalExam}
+            <Link
+              to="/"
+              replace={location.pathname === "/"}
+              state={{ scrollTo: "sejarah" }}
+              onClick={handleSectionClick("sejarah")}
+              className={linkClass("sejarah")}
+            >
+              {language === "en" ? "Balinese History" : "Sejarah Aksara Bali"}
+            </Link>
+            <Link
+              to="/"
+              replace={location.pathname === "/"}
+              state={{ scrollTo: "kartu-aksara" }}
+              onClick={handleSectionClick("kartu-aksara")}
+              className={linkClass("kartu-aksara")}
+            >
+              {language === "en" ? "Name Card" : "Kartu Aksara Bali"}
+            </Link>
+            <Link
+              to="/"
+              replace={location.pathname === "/"}
+              state={{ scrollTo: "peta-lontar" }}
+              onClick={handleSectionClick("peta-lontar")}
+              className={linkClass("peta-lontar")}
+            >
+              {language === "en" ? "Study Map" : "Peta Belajar"}
             </Link>
           </div>
 
-          <span className="hidden lg:inline-block h-4 w-px bg-line" aria-hidden="true" />
+          <span
+            className="hidden lg:inline-block h-4 w-px bg-line"
+            aria-hidden="true"
+          />
 
-          <div className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-chalk" title={`${content.ui.nav.progressLabel}: ${completedChapters.length}/4 (${overallProgress}%)`}>
-            <span aria-hidden="true" className={cn("w-1.5 h-1.5 rounded-full", completedChapters.length > 0 ? "bg-sage-light" : "bg-tridatu")} />
+          <div
+            className="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.005em] text-chalk"
+            title={content.ui.nav.progressLabel}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "w-1.5 h-1.5 rounded-full",
+                completedChapters.length > 0 ? "bg-sage-light" : "bg-tridatu",
+              )}
+            />
             <span className="hidden xl:inline text-graphite">
               {content.ui.nav.progressLabel}
             </span>
-            <span className="font-semibold">{completedChapters.length}/4</span>
-            <span className="text-champagne font-medium">({overallProgress}%)</span>
+            <span className="tabular-nums font-semibold">
+              {completedChapters.length}/4
+            </span>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -138,43 +243,91 @@ export function Navbar() {
             <LanguageToggle />
           </div>
 
-          <button type="button" onClick={() => setMobileMenuOpen((prev) => !prev)} aria-expanded={mobileMenuOpen} aria-controls="mobile-nav-drawer" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} className="lg:hidden inline-flex items-center justify-center w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 sm:w-9 sm:h-9 border border-line rounded-[4px] text-chalk hover:bg-obsidian-elevated transition-colors cursor-pointer shrink-0">
-            {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 sm:w-9 sm:h-9 border border-line rounded-[8px] text-chalk hover:bg-obsidian-elevated transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Menu className="w-4 h-4" aria-hidden="true" />
+            )}
           </button>
         </nav>
       </div>
 
-      {mobileMenuOpen && <div ref={mobileDrawerRef} id="mobile-nav-drawer" className="lg:hidden border-t border-line bg-obsidian/96 backdrop-blur-md text-chalk nv-safe-x py-2 flex flex-col font-mono text-xs uppercase tracking-[0.14em] max-h-[calc(100dvh-var(--nv-nav-h))] overflow-y-auto overscroll-contain">
-          <div data-nav-item className="sm:hidden flex items-center justify-between gap-3 min-h-11 py-3 border-b border-line normal-case">
-            <span className="inline-flex items-center gap-2 text-graphite uppercase">
-              <span aria-hidden="true" className={cn("w-1.5 h-1.5 rounded-full", completedChapters.length > 0 ? "bg-sage-light" : "bg-tridatu")} />
-              {content.ui.nav.progressLabel}
-            </span>
-            <span className="font-semibold text-chalk">
-              {completedChapters.length}/4 <span className="text-champagne">({overallProgress}%)</span>
-            </span>
-          </div>
-          <Link data-nav-item to="/" state={{ scrollTo: "sejarah" }} onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center py-3 text-chalk hover:text-champagne border-b border-line transition-colors">
-            {content.ui.nav.history}
-          </Link>
-          <Link to="/" state={{ scrollTo: "kartu-aksara" }} onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center py-3 text-chalk hover:text-champagne border-b border-line transition-colors">
-            {language === "en" ? "Name Card" : "Kartu Aksara"}
-          </Link>
-          <Link to="/" state={{ scrollTo: "peta-lontar" }} onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center py-3 text-chalk hover:text-champagne border-b border-line transition-colors">
-            {content.ui.nav.lontarMap}
-          </Link>
-          {isExamActive ? <span className="min-h-11 py-3 inline-flex items-center gap-2 text-graphite border-b border-line">
-              <Lock className="w-3.5 h-3.5 text-champagne" aria-hidden="true" />
-              <span>{content.ui.nav.lab}</span>
-              <span className="normal-case text-[11px] text-champagne">
-                · {content.ui.nav.lockedDuringExam}
+      {mobileMenuOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+            className="lg:hidden fixed inset-0 top-[var(--nv-nav-h)] z-0 bg-black/45"
+          />
+          <div
+            id="mobile-nav-drawer"
+            className="lg:hidden relative z-10 border-t border-line bg-obsidian/98 text-chalk nv-safe-x py-2 flex flex-col text-[15px] font-medium tracking-[-0.01em] max-h-[calc(100dvh-var(--nv-nav-h))] overflow-y-auto overscroll-contain"
+          >
+            <div className="sm:hidden flex items-center justify-between gap-3 min-h-11 py-3 border-b border-line text-[13.5px]">
+              <span className="inline-flex items-center gap-2 text-graphite">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "w-1.5 h-1.5 rounded-full",
+                    completedChapters.length > 0
+                      ? "bg-sage-light"
+                      : "bg-tridatu",
+                  )}
+                />
+                {content.ui.nav.progressLabel}
               </span>
-            </span> : <Link to="/lab" onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center py-3 text-chalk hover:text-champagne border-b border-line transition-colors">
-              {content.ui.nav.lab}
-            </Link>}
-          <Link to="/ujian" onClick={() => setMobileMenuOpen(false)} className="min-h-11 flex items-center py-3 text-chalk hover:text-champagne transition-colors">
-            {content.ui.nav.finalExam}
-          </Link>
-        </div>}
-    </header>;
+              <span className="tabular-nums font-semibold text-chalk">
+                {completedChapters.length}/4
+              </span>
+            </div>
+            <Link
+              to="/"
+              onClick={handleHomeClick}
+              className={cn(mobileLinkClass(null), "border-b border-line")}
+            >
+              Home
+            </Link>
+            <Link
+              to="/"
+              replace={location.pathname === "/"}
+              state={{ scrollTo: "sejarah" }}
+              onClick={handleSectionClick("sejarah")}
+              className={cn(mobileLinkClass("sejarah"), "border-b border-line")}
+            >
+              {language === "en" ? "Balinese History" : "Sejarah Aksara Bali"}
+            </Link>
+            <Link
+              to="/"
+              replace={location.pathname === "/"}
+              state={{ scrollTo: "kartu-aksara" }}
+              onClick={handleSectionClick("kartu-aksara")}
+              className={cn(
+                mobileLinkClass("kartu-aksara"),
+                "border-b border-line",
+              )}
+            >
+              {language === "en" ? "Name Card" : "Kartu Aksara Bali"}
+            </Link>
+            <Link
+              to="/"
+              replace={location.pathname === "/"}
+              state={{ scrollTo: "peta-lontar" }}
+              onClick={handleSectionClick("peta-lontar")}
+              className={mobileLinkClass("peta-lontar")}
+            >
+              {language === "en" ? "Study Map" : "Peta Belajar"}
+            </Link>
+          </div>
+        </>
+      )}
+    </header>
+  );
 }

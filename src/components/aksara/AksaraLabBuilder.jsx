@@ -15,26 +15,26 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 	const { labUi } = content.ui;
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [transientNotice, setTransientNotice] = useState(null);
-	const [addBlockedMsg, setAddBlockedMsg] = useState(null);
+	const [addBlockedNotice, setAddBlockedNotice] = useState(null);
 	const safeIndex = Math.min(activeIndex, Math.max(0, syllables.length - 1));
 	const activeSyllable = syllables[safeIndex] ?? DEFAULT_SYLLABLE;
 	const result = composeWord(syllables);
 	const showSuara = mode === "chapter2" || mode === "chapter3" || mode === "full";
 	const showTengenan = mode === "chapter3" || mode === "full";
 	const handleSelectWianjana = (wianjanaId) => {
-		setAddBlockedMsg(null);
+		setAddBlockedNotice(null);
 		const { next, notice } = updateSyllable(syllables, safeIndex, { wianjanaId });
 		setTransientNotice(notice);
 		onChange(next);
 	};
 	const handleSelectSuara = (suaraId) => {
-		setAddBlockedMsg(null);
+		setAddBlockedNotice(null);
 		const { next, notice } = updateSyllable(syllables, safeIndex, { suaraId });
 		setTransientNotice(notice);
 		onChange(next);
 	};
 	const handleSelectTengenan = (tengenanId) => {
-		setAddBlockedMsg(null);
+		setAddBlockedNotice(null);
 		const { next, notice } = updateSyllable(syllables, safeIndex, { tengenanId });
 		setTransientNotice(notice);
 		onChange(next);
@@ -42,10 +42,13 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 	const handleAddSyllable = () => {
 		const check = canAddSyllable(syllables);
 		if (!check.allowed) {
-			setAddBlockedMsg(language === "en" ? check.reasonEn ?? "" : check.reasonId ?? "");
+			setAddBlockedNotice({
+				id: check.reasonId ?? "",
+				en: check.reasonEn ?? ""
+			});
 			return;
 		}
-		setAddBlockedMsg(null);
+		setAddBlockedNotice(null);
 		setTransientNotice(null);
 		const next = [...syllables, {
 			...DEFAULT_SYLLABLE,
@@ -56,18 +59,19 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 	};
 	const handleRemoveSyllable = (idx) => {
 		if (syllables.length <= 1) return;
-		setAddBlockedMsg(null);
+		setAddBlockedNotice(null);
 		setTransientNotice(null);
 		const next = syllables.filter((_, i) => i !== idx);
 		onChange(next);
-		setActiveIndex(Math.min(safeIndex, next.length - 1));
+		setActiveIndex(idx < safeIndex ? safeIndex - 1 : Math.min(safeIndex, next.length - 1));
 	};
 	const handleReset = () => {
-		setAddBlockedMsg(null);
+		setAddBlockedNotice(null);
 		setTransientNotice(null);
 		setActiveIndex(0);
 		onChange([{ ...DEFAULT_SYLLABLE }]);
 	};
+	const addBlockedMsg = addBlockedNotice ? (language === "en" ? addBlockedNotice.en : addBlockedNotice.id) : null;
 	// Deduplicate transient notice + engine activeRules
 	const allNotices = [...result.activeRules];
 	if (transientNotice && !allNotices.some((r) => r.id === transientNotice.id)) {
@@ -119,7 +123,8 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 		return <div key={`slot-${idx}`} className={cn("inline-flex items-stretch border rounded-[6px] overflow-hidden", isActive ? "border-chalk bg-chalk text-obsidian" : "border-line bg-obsidian-elevated text-chalk")}>
                     <button type="button" onClick={() => {
 			setActiveIndex(idx);
-			setAddBlockedMsg(null);
+			setAddBlockedNotice(null);
+			setTransientNotice(null);
 		}} className="min-h-11 px-3 py-2 flex items-center gap-2.5 cursor-pointer">
                       <span className="font-mono text-[10px] opacity-70">0{idx + 1}</span>
                       <span className="font-balinese text-2xl leading-none" lang="ban">
@@ -244,7 +249,7 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 		const isSelected = activeSyllable.suaraId === opt.id;
 		return <button key={opt.id} type="button" onClick={() => handleSelectSuara(opt.id)} aria-pressed={isSelected} className={cn("border-r border-b border-line p-2.5 sm:p-3 text-left flex flex-col justify-between gap-2 transition-colors cursor-pointer", isSelected ? "bg-chalk text-obsidian" : "bg-obsidian-well hover:bg-obsidian-elevated text-chalk")}>
                     <div className="flex items-center justify-between gap-2">
-                      <PenganggeGlyph kind={opt.iconKey} className={cn("w-8 h-8", isSelected ? "text-obsidian" : "text-champagne")} />
+                      <PenganggeGlyph kind={opt.iconKey} className={cn("w-10 h-10", isSelected ? "text-obsidian" : "text-champagne")} />
                       <span className={cn("font-mono text-xs font-semibold px-1.5 py-0.5 border rounded-[4px]", isSelected ? "border-obsidian/25 text-obsidian" : "border-line text-champagne")}>
                         {opt.vowel}
                       </span>
@@ -272,7 +277,7 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 		const blockedMidWord = opt.endOnly && !isLast;
 		return <button key={opt.id} type="button" onClick={() => handleSelectTengenan(opt.id)} aria-pressed={isSelected} className={cn("border-r border-b border-line p-2.5 sm:p-3 text-left flex flex-col justify-between gap-2 transition-colors cursor-pointer", isSelected ? "bg-sage-light text-obsidian" : blockedMidWord ? "bg-obsidian text-graphite/70 hover:bg-obsidian-elevated" : "bg-obsidian-well hover:bg-obsidian-elevated text-chalk")}>
                     <div className="flex items-center justify-between gap-2">
-                      <PenganggeGlyph kind={opt.iconKey} className={cn("w-8 h-8", isSelected ? "text-obsidian" : "text-sage-light")} />
+                      <PenganggeGlyph kind={opt.iconKey} className={cn("w-10 h-10", isSelected ? "text-obsidian" : "text-sage-light")} />
                       <span className={cn("font-mono text-xs font-semibold px-1.5 py-0.5 border rounded-[4px]", isSelected ? "border-obsidian/25 text-obsidian" : "border-line text-sage-light")}>
                         {opt.coda}
                       </span>

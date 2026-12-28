@@ -1,47 +1,274 @@
-import { useEffect, useRef } from "react";
-import { gsap, prefersReducedMotion } from "@/lib/gsapMotion";
+import { useEffect, useId, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  DRAG_MAX_RADIUS,
+  HOVER_MAX_RADIUS,
+  HOVER_RELEASE_DISTANCE,
+  PIS_BOLONG_REST_Y,
+  softBoundOffset,
+} from "@/lib/lontarPhysics";
 
-/**
- * Traditional Balinese Pis Bolong coin suspended beneath Blade 04.
- * Uses a gentle GSAP sway when motion is allowed.
- */
-export function PisBolongPendulum() {
-  const coinRef = useRef(null);
+export function PisBolongPendulum({
+  restY = PIS_BOLONG_REST_Y,
+  reduceMotion = false,
+  registerCoinRefs,
+  onTargetChange,
+  onActiveChange,
+}) {
+  const { language } = useLanguage();
+  const gradientId = useId();
+  const anchorRef = useRef(null);
+  const coinWrapRef = useRef(null);
+  const cordBaseRef = useRef(null);
+  const cordDashRef = useRef(null);
+  const anchorRectRef = useRef({ left: 0, top: 0, stale: true });
+  const moveRafRef = useRef(null);
+  const latestPointerRef = useRef(null);
+
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const isActive = isFollowing || isDragging;
 
   useEffect(() => {
-    if (prefersReducedMotion() || !coinRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.to(coinRef.current, {
-        rotation: 2.5,
-        duration: 2.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        transformOrigin: "50% -28px",
-      });
-    });
-    return () => ctx.revert();
-  }, []);
+    registerCoinRefs(
+      coinWrapRef.current,
+      cordBaseRef.current,
+      cordDashRef.current,
+    );
+    return () => registerCoinRefs(null, null, null);
+  }, [registerCoinRefs]);
+
+  useEffect(() => {
+    onActiveChange(isActive);
+  }, [isActive, onActiveChange]);
+
+  useEffect(() => {
+    if (!isActive || reduceMotion) return;
+
+    const cancelPendingFrame = () => {
+      if (moveRafRef.current !== null) {
+        cancelAnimationFrame(moveRafRef.current);
+        moveRafRef.current = null;
+      }
+      latestPointerRef.current = null;
+    };
+
+    const readAnchorOrigin = () => {
+      const el = anchorRef.current;
+      if (!el) return anchorRectRef.current;
+      if (anchorRectRef.current.stale) {
+        const rect = el.getBoundingClientRect();
+        anchorRectRef.current = { left: rect.left, top: rect.top, stale: false };
+      }
+      return anchorRectRef.current;
+    };
+
+    const markStale = () => {
+      anchorRectRef.current.stale = true;
+    };
+
+    const releaseToRest = () => {
+      cancelPendingFrame();
+      setIsDragging(false);
+      setIsFollowing(false);
+      onTargetChange(0, 0);
+    };
+
+    const flushPointer = () => {
+      moveRafRef.current = null;
+      const pt = latestPointerRef.current;
+      if (!pt) return;
+
+      const origin = readAnchorOrigin();
+      const dx = pt.x - origin.left;
+      const dy = pt.y - (origin.top + restY);
+      const dist = Math.hypot(dx, dy);
+
+      if (!isDragging && dist > HOVER_RELEASE_DISTANCE) {
+        releaseToRest();
+        return;
+      }
+
+      const bounded = softBoundOffset(
+        dx,
+        dy,
+        isDragging ? DRAG_MAX_RADIUS : HOVER_MAX_RADIUS,
+      );
+      onTargetChange(bounded.x, bounded.y);
+    };
+
+    const handlePointerMove = (event) => {
+      latestPointerRef.current = { x: event.clientX, y: event.clientY };
+      if (moveRafRef.current === null) {
+        moveRafRef.current = requestAnimationFrame(flushPointer);
+      }
+    };
+
+    const handlePointerUp = () => {
+      if (isDragging) releaseToRest();
+    };
+
+    const handleWindowLeave = () => {
+      if (!isDragging) releaseToRest();
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("scroll", markStale, { passive: true });
+    window.addEventListener("resize", markStale);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+    window.addEventListener("blur", releaseToRest);
+    document.addEventListener("mouseleave", handleWindowLeave);
+
+    return () => {
+      cancelPendingFrame();
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("scroll", markStale);
+      window.removeEventListener("resize", markStale);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+      window.removeEventListener("blur", releaseToRest);
+      document.removeEventListener("mouseleave", handleWindowLeave);
+    };
+  }, [isActive, isDragging, onTargetChange, reduceMotion, restY]);
+
+  const measureAndTarget = (clientX, clientY, maxRadius) => {
+    const el = anchorRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    anchorRectRef.current = { left: rect.left, top: rect.top, stale: false };
+    const bounded = softBoundOffset(
+      clientX - rect.left,
+      clientY - (rect.top + restY),
+      maxRadius,
+    );
+    onTargetChange(bounded.x, bounded.y);
+  };
+
+  const handleCoinPointerEnter = (event) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    setIsFollowing(true);
+    measureAndTarget(event.clientX, event.clientY, HOVER_MAX_RADIUS);
+  };
+
+  const handleCoinPointerDown = (event) => {
+    if (reduceMotion) return;
+    event.preventDefault();
+    setIsDragging(true);
+    setIsFollowing(true);
+    measureAndTarget(event.clientX, event.clientY, DRAG_MAX_RADIUS);
+  };
+
+  const tooltipLabel =
+    language === "id"
+      ? "Pis Bolong · geser atau sentuh pelan"
+      : "Pis Bolong · drag or hover gently";
 
   return (
     <div
-      aria-hidden="true"
-      className="relative z-10 flex flex-col items-center pointer-events-none select-none mt-2"
+      ref={anchorRef}
+      className="absolute bottom-20 left-1/2 z-20 w-0 h-0 select-none"
     >
-      {/* Hanging cord */}
-      <div className="w-0.5 h-10 bg-gradient-to-b from-[#A88138] to-[#5E462C]" />
-
-      {/* Pis Bolong coin */}
-      <div
-        ref={coinRef}
-        className="w-14 h-14 rounded-full border-2 border-[#A88138] flex items-center justify-center shadow-[0_10px_24px_rgba(0,0,0,0.55)]"
-        style={{
-          background:
-            "radial-gradient(circle at 32% 28%, #E6C27A 0%, #B88A44 58%, #6E4E2B 100%)",
-        }}
+      <svg
+        aria-hidden="true"
+        width="1"
+        height="1"
+        className="overflow-visible pointer-events-none absolute top-0 left-0"
       >
-        {/* Square center hole (Kepeng / Pis Bolong) */}
-        <div className="w-3.5 h-3.5 bg-obsidian border border-[#6E4E2B] rotate-45" />
+        <path
+          ref={cordBaseRef}
+          d={`M 0 -2 C 0 18, 0 38, 0 ${restY - 6}`}
+          fill="none"
+          stroke="#5E462C"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <path
+          ref={cordDashRef}
+          d={`M 0 -2 C 0 18, 0 38, 0 ${restY - 6}`}
+          fill="none"
+          stroke="#DEC08A"
+          strokeWidth="1.3"
+          strokeDasharray="3 4"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <div
+        ref={coinWrapRef}
+        style={{
+          top: restY,
+          left: 0,
+          marginLeft: -27,
+          marginTop: -27,
+        }}
+        className="absolute w-[54px] h-[54px] will-change-transform"
+      >
+        <button
+          type="button"
+          aria-label={tooltipLabel}
+          title={tooltipLabel}
+          onPointerEnter={handleCoinPointerEnter}
+          onPointerDown={handleCoinPointerDown}
+          style={{
+            transformOrigin: "50% 15%",
+            transform: isActive && !reduceMotion ? "scale(1.04)" : "scale(1)",
+            transition: "transform 0.25s ease-out",
+          }}
+          className="group relative flex items-center justify-center p-2 -m-2 rounded-full touch-none cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+        >
+          <svg
+            width="54"
+            height="54"
+            viewBox="0 0 54 54"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            className="md:drop-shadow-[0_6px_10px_rgba(22,20,18,0.25)] transition-filter duration-200 md:group-hover:drop-shadow-[0_8px_14px_rgba(22,20,18,0.32)]"
+          >
+            <defs>
+              <radialGradient id={gradientId} cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stopColor="#E6CA94" />
+                <stop offset="55%" stopColor="#B88E45" />
+                <stop offset="100%" stopColor="#85602B" />
+              </radialGradient>
+            </defs>
+
+            <circle
+              cx="27"
+              cy="27"
+              r="23"
+              fill={`url(#${gradientId})`}
+              stroke="#6E4E25"
+              strokeWidth="2"
+            />
+            <circle
+              cx="27"
+              cy="27"
+              r="18"
+              stroke="#F0D8A8"
+              strokeOpacity="0.65"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M27 11.5V14.5M27 39.5V42.5M11.5 27H14.5M39.5 27H42.5"
+              stroke="#6E4E25"
+              strokeOpacity="0.65"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+            <rect
+              x="21"
+              y="21"
+              width="12"
+              height="12"
+              className="fill-obsidian"
+              stroke="#6E4E25"
+              strokeWidth="1.6"
+            />
+            <circle cx="27" cy="21" r="2.2" fill="#E6C27A" />
+          </svg>
+        </button>
       </div>
     </div>
   );

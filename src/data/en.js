@@ -119,6 +119,7 @@ export const enContent = {
 			chapterQuizDoneHeading: "Quiz Done",
 			wrongReviewHeading: "Questions That Took Extra Tries",
 			yourAnswerLabel: "First Attempt",
+			correctAnswerLabel: "Right Answer",
 			noMistakes: "You got every question right on the first try.",
 			totalScoreLabel: "First-Try Score",
 			emptyAnswerWarning: "Pick or type an answer first.",
@@ -138,7 +139,16 @@ export const enContent = {
 			reviewSectionAction: "Reread",
 			retakeExam: "Retake Lontar Exam",
 			backToLontar: "Back to Study Map",
-			exitExam: "Exit Exam"
+			exitExam: "Exit Exam",
+			lockAnswer: "Lock Answer",
+			answeredLabel: "Answered",
+			wrongLockedTitle: "Not quite right. Answer locked.",
+			wrongLockedNote: "In the final exam, missed questions cannot be retried. The right answer will be shown on the results page once all questions are finished.",
+			examScoreLabel: "Exam Score",
+			examCompletedNote: "All {total} exam questions completed in randomized order (1 attempt per question).",
+			wrongReviewHeading: "Review of Missed Questions",
+			yourAnswerLabel: "Your Answer",
+			allCorrectNote: "Perfect score. You answered all 10 exam questions correctly."
 		},
 		floatingWianjana: {
 			buttonLabel: "WIANJANA",
@@ -342,7 +352,7 @@ export const enContent = {
 				{
 					id: "rule-2",
 					title: "Traditionally written without spaces",
-					description: "Old palm-leaf texts run words right into each other (called nyejeh). Here, beginner examples add spaces so your eyes can spot each word easily.",
+					description: "Old palm-leaf texts run words right into each other (called Pasang Jajar Sambung). Here, beginner examples add spaces so your eyes can spot each word easily.",
 					highlightGlyph: "ᬳᬦ",
 					example: {
 						glyph: "ᬓᬘᬫᬢ",
@@ -953,10 +963,10 @@ export const enContent = {
 	finalQuiz: {
 		id: 4,
 		title: "The Lontar Exam",
-		subtitle: "Mixed practice covering Blades 01 to 03 and real public signs from Bali.",
+		subtitle: "10 randomized questions from Blades 01 to 03 with 1 attempt per question.",
 		introHeading: "Test Your Balinese Reading",
-		introDescription: "10 mixed questions across all chapters. While the exam runs, the Wianjana chart stays hidden and Script Lab access is locked so you can check what you truly remember.",
-		examModeNotice: "Exam mode stays on until you finish or exit. After that, all menus unlock and you will see your results by topic.",
+		introDescription: "10 shuffled questions (5 multiple-choice and 5 reading). Each question gives you 1 attempt, and missed answers lock immediately. The Wianjana chart stays hidden and Script Lab access is locked while the exam runs.",
+		examModeNotice: "Exam mode stays active while you answer. Right answers and explanations are shown only on the results page after all 10 questions are done.",
 		categoryLabels: {
 			wianjana: {
 				title: "Blade 01 · Wianjana",
@@ -977,120 +987,105 @@ export const enContent = {
 				type: "multiple-choice",
 				chapterId: 1,
 				diagnosticCategory: "wianjana",
-				promptGlyph: "ᬫ · ᬢ",
-				prompt: "Under the Wianjana rule (Blade 01), what sound is already built into plain letters like ᬫ or ᬢ?",
+				prompt: 'Every plain base Aksara Wianjana letter automatically carries the vowel "a". How do you read ᬩᬧ and ᬜᬫ?',
 				options: [
-					"The 'a' sound (reads ma and ta)",
-					"No vowel at all (reads m and t)",
-					"The 'i' sound (reads mi and ti)",
-					"The 'u' sound (reads mu and tu)"
-				],
+					"bapa and nama",
+					"bapa and nyama",
+					"babi and nyama",
+					"papa and ngama"
+				]
 			},
 			{
 				id: "fq-2",
 				type: "multiple-choice",
 				chapterId: 2,
 				diagnosticCategory: "suara",
-				promptGlyph: "ᬩᬶᬬᬸ",
-				prompt: "Why is 'biu' (banana) written ᬩᬶᬬᬸ with a ya (ᬬ) in the middle?",
+				prompt: 'In the word "kopi", the letter ᬓ (ka) needs to change its sound to "ko". Which vowel sign brackets both the left and right sides of ᬓ?',
 				options: [
-					"So two vowel marks (ulu and suku) never stack on one letter",
-					"Because the letter ba cannot wear ulu",
-					"Because every fruit name needs the letter ya",
-					"To turn 'i' into 'o'"
-				],
+					"Ulu (◌ᬶ)",
+					"Suku (◌ᬸ)",
+					"Taleng tedong (◌ᭀ)",
+					"Pepet (◌ᭂ)"
+				]
 			},
 			{
 				id: "fq-3",
 				type: "multiple-choice",
-				chapterId: 1,
-				diagnosticCategory: "wianjana",
-				prompt: "Which pair works like a comma and period in Balinese script?",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: 'The letters ᬭ (ra) and ᬮ (la) cannot take pepet (◌ᭂ); they are replaced by ra repa (ᬋ) and la lenga (ᬍ). Which spelling is right for "rega" and "lega"?',
 				options: [
-					"Pepet & bisah",
-					"Carik siki (᭞) & carik kalih (᭟)",
-					"Adeg-adeg & surang",
-					"Taleng & cecek"
-				],
+					"ᬭᭂᬕ and ᬮᭂᬕ",
+					"ᬍᬕ and ᬋᬕ",
+					"ᬋᬕ and ᬍᬕ",
+					"ᬭᬾᬕ and ᬮᬾᬕ"
+				]
 			},
 			{
 				id: "fq-4",
-				type: "reading",
-				chapterId: 1,
-				diagnosticCategory: "wianjana",
-				prompt: "Read this plain word:",
-				balinesePrompt: "ᬓᬘᬫᬢ᭟",
-				meaning: "eyeglasses",
-				hint: "Four plain base letters in a row (all carry 'a'), ending with the period mark (carik kalih).",
+				type: "multiple-choice",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: 'So two vowel signs never stack on one letter, i before another vowel inserts ᬬ (ya), while u inserts ᬯ (wa). Which spelling is right for "biu" and "tua"?',
+				options: [
+					"ᬩᬶᬬᬸ and ᬢᬸᬯ",
+					"ᬩᬶᬳᬸ and ᬢᬸᬳ",
+					"ᬩᬶᬸ and ᬢᬸᬬ",
+					"ᬩᬶᬬᬸ and ᬢᬸᬯᬶ"
+				]
 			},
 			{
 				id: "fq-5",
 				type: "multiple-choice",
-				chapterId: 2,
-				diagnosticCategory: "suara",
-				prompt: "Which spelling is right for 'rega' (price) and 'lega' (glad)?",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: 'Final silent consonants other than -ng, -r, -h (such as -l and -d) are silenced with adeg-adeg (◌᭄). Which spelling is right for "kapal" and "Ubud"?',
 				options: [
-					"ᬭᭂᬕ and ᬮᭂᬕ",
-					"ᬋᬕ and ᬍᬕ",
-					"ᬭᬾᬕ and ᬮᬾᬕ",
-					"ᬭᬶᬕ and ᬮᬶᬕ"
-				],
+					"ᬓᬧᬮ and ᬳᬸᬩᬸᬤ",
+					"ᬓᬧᬮᬄ and ᬳᬸᬩᬸᬤᬄ",
+					"ᬓᬧᬮ᭄ and ᬳᬸᬩᬸᬤ᭄",
+					"ᬓᬧᬮᬃ and ᬳᬸᬩᬸᬤᬂ"
+				]
 			},
 			{
 				id: "fq-6",
-				type: "multiple-choice",
+				type: "reading",
 				chapterId: 2,
 				diagnosticCategory: "suara",
-				prompt: "Why does 'lima' stay written ᬮᬶᬫ with no final pepet?",
-				options: [
-					"Open word endings stay bare with no pepet",
-					"The letter ma cannot take vowel marks",
-					"'a' only sounds 'a' before adeg-adeg",
-					"Lima needs a ya in the middle"
-				],
+				prompt: 'Read these two words (write as "... and ..." or "... dan ..."):',
+				balinesePrompt: "ᬩᬸᬓᬸ  and  ᬲᬢᬾ"
 			},
 			{
 				id: "fq-7",
 				type: "reading",
-				chapterId: 2,
-				diagnosticCategory: "suara",
-				prompt: "Read this neighborhood sign from Bali:",
-				balinesePrompt: "ᬤᬾᬲ ᬲᬦᬸᬃ",
-				meaning: "Sanur Village",
-				hint: "Taleng (é) in the first word; surang (-r) closing the second word.",
+				chapterId: 3,
+				diagnosticCategory: "tengenan",
+				prompt: 'Read these two words (write as "... and ..." or "... dan ..."):',
+				balinesePrompt: "ᬓᬸᬃᬲᬶ  and  ᬬᬾᬄ"
 			},
 			{
 				id: "fq-8",
-				type: "multiple-choice",
-				chapterId: 3,
-				diagnosticCategory: "tengenan",
-				prompt: "Which spelling is WRONG because it puts cecek or bisah in the wrong place?",
-				options: [
-					"ᬓᬸᬃᬲᬶ (kursi)",
-					"ᬩᬂᬓᬸ (bangku)",
-					"ᬧᬲᬃ (pasar)",
-					"ᬳᬸᬫᬄ (umah)"
-				],
+				type: "reading",
+				chapterId: 2,
+				diagnosticCategory: "suara",
+				prompt: "Read this sentence (include the period if carik kalih is shown):",
+				balinesePrompt: "ᬳᬶᬩᬸ ᬫᭂᬮᬶ ᬩᬶᬬᬸ᭟"
 			},
 			{
 				id: "fq-9",
 				type: "reading",
-				chapterId: 3,
-				diagnosticCategory: "tengenan",
-				prompt: "Read this market sign from Denpasar:",
-				balinesePrompt: "ᬧᬲᬃ ᬩᬤᬸᬂ",
-				meaning: "Badung Market",
-				hint: "Surang (-r) closes word 1; cecek (-ng) closes word 2.",
+				chapterId: 1,
+				diagnosticCategory: "wianjana",
+				prompt: "Read this sentence (include the period if carik kalih is shown):",
+				balinesePrompt: "ᬤᬶᬩᬮᬾᬕᭂᬤᬾ᭟"
 			},
 			{
 				id: "fq-10",
 				type: "reading",
 				chapterId: 3,
 				diagnosticCategory: "tengenan",
-				prompt: "Read this hospital sign:",
-				balinesePrompt: "ᬭᬸᬫᬄ ᬲᬓᬶᬢ᭄",
-				meaning: "Hospital",
-				hint: "Word 1 ends with bisah (-h); word 2 uses ulu (i) and ends with adeg-adeg on the last letter.",
+				prompt: "Read this sentence (include the period if carik kalih is shown):",
+				balinesePrompt: "ᬩᬧᬗᬩᬓᭀᬧᬶᬤᬶᬕᭂᬮᬲ᭄᭟"
 			}
 		]
 	}
