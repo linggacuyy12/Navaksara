@@ -2,8 +2,8 @@ export function PublicImplementationCard({ example }) {
 	return <article className="border border-line bg-obsidian-surface rounded-[10px] overflow-hidden flex flex-col justify-between">
       {/* Recessed Obsidian Signboard Mock */}
       <div className="bg-obsidian border-b border-line p-4">
-        <div className="border border-champagne/40 rounded-[4px] p-4 text-center space-y-2">
-          <p className="font-balinese text-2xl sm:text-3xl text-chalk leading-relaxed break-words" lang="ban">
+        <div className="border border-champagne/40 rounded-[4px] p-4 text-center space-y-3">
+          <p className="font-balinese text-2xl sm:text-3xl text-chalk leading-[1.85] break-words" lang="ban">
             {example.balineseText}
           </p>
           <p className="font-mono text-xs uppercase tracking-[0.12em] sm:tracking-[0.2em] text-champagne break-words">

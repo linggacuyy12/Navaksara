@@ -86,9 +86,9 @@ function LontarLeafBody({
         <div className="hidden md:block md:col-span-2" aria-hidden="true" />
 
         <div className="md:col-span-5 flex items-center justify-between md:justify-end gap-3 pl-0 md:pl-6">
-          <div className="w-full md:w-auto flex flex-wrap items-center justify-between md:flex-col md:items-end gap-2 md:gap-1.5 pt-1.5 md:pt-0 border-t border-[#6E4E2B]/20 md:border-t-0">
+          <div className="w-full md:w-auto flex flex-wrap items-center justify-between md:flex-col md:items-end gap-2 md:gap-2 pt-1.5 md:pt-0 border-t border-[#6E4E2B]/20 md:border-t-0">
             <span
-              className="font-balinese text-lg sm:text-xl text-ink-deep leading-none"
+              className="font-balinese text-lg sm:text-xl text-ink-deep leading-[1.6]"
               lang="ban"
             >
               {blade.accentGlyphs}

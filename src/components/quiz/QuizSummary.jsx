@@ -249,7 +249,7 @@ export function QuizSummary({
                     </div>
                     {question.type === "reading" && (
                       <span
-                        className="font-balinese text-2xl text-champagne bg-obsidian border border-line px-3 py-1 rounded-[6px] leading-[1.55] shrink-0"
+                        className="font-balinese text-2xl text-champagne bg-obsidian border border-line px-3 py-1 rounded-[6px] leading-[1.75] shrink-0"
                         lang="ban"
                       >
                         {question.balinesePrompt}

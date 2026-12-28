@@ -91,10 +91,10 @@ export default function LearningPathSelector() {
                   }`}
                 />
 
-                <div className="order-2 flex min-w-[100px] max-w-[44%] shrink-0 flex-col items-end justify-center border-l border-line/70 pl-3 text-right sm:min-w-[144px] sm:pl-5 lg:order-1 lg:min-w-0 lg:max-w-none lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-start lg:gap-x-3 lg:gap-y-1 lg:border-l-0 lg:pl-0 lg:text-left">
+                <div className="order-2 flex min-w-[100px] max-w-[44%] shrink-0 flex-col items-end justify-center gap-y-2 border-l border-line/70 pl-3 text-right sm:min-w-[144px] sm:pl-5 lg:order-1 lg:min-w-0 lg:max-w-none lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-start lg:gap-x-3 lg:gap-y-1 lg:border-l-0 lg:pl-0 lg:text-left">
                   <span
                     lang="ban"
-                    className={`font-balinese text-[21px] leading-[1.55] transition-colors min-[380px]:text-[25px] sm:text-3xl lg:text-4xl ${
+                    className={`font-balinese text-[21px] leading-[1.85] transition-colors min-[380px]:text-[25px] sm:text-3xl lg:text-4xl ${
                       isSelected
                         ? "text-champagne"
                         : "text-chalk/90 group-hover:text-champagne"

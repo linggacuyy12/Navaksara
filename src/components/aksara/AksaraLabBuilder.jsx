@@ -91,8 +91,8 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
             </button>
           </div>
 
-          <div className="py-5 text-center space-y-3">
-            <p className="font-balinese text-5xl sm:text-7xl text-champagne leading-[1.4] tracking-wide break-words max-w-full" lang="ban">
+          <div className="py-5 text-center space-y-4">
+            <p className="font-balinese text-5xl sm:text-7xl text-champagne leading-[1.75] tracking-wide break-words max-w-full" lang="ban">
               {result.balineseText}
             </p>
             <p className="font-display font-semibold text-2xl sm:text-4xl text-chalk tracking-tight break-words">
@@ -127,7 +127,7 @@ export function AksaraLabBuilder({ mode, syllables, onChange }) {
 			setTransientNotice(null);
 		}} className="min-h-11 px-3 py-2 flex items-center gap-2.5 cursor-pointer">
                       <span className="font-mono text-[10px] opacity-70">0{idx + 1}</span>
-                      <span className="font-balinese text-2xl leading-none" lang="ban">
+                      <span className="font-balinese text-2xl leading-[1.6]" lang="ban">
                         {b.resultGlyph}
                       </span>
                       <span className="font-mono text-xs font-semibold">

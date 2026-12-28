@@ -793,15 +793,15 @@ export default function NameCardStudio() {
                     ) : (
                       <div
                         key={`${token.latin}-${idx}`}
-                        className="flex flex-col items-center justify-between min-w-[66px] rounded-[6px] border border-line bg-obsidian-elevated px-2.5 py-2"
+                        className="flex flex-col items-center justify-between min-w-[66px] rounded-[6px] border border-line bg-obsidian-elevated px-2.5 py-2.5"
                       >
                         <span
-                          className="font-balinese text-[26px] leading-snug text-champagne"
+                          className="font-balinese text-[26px] leading-[1.9] text-champagne"
                           lang="ban"
                         >
                           {token.glyph}
                         </span>
-                        <span className="font-mono text-[11px] font-semibold text-chalk mt-0.5">
+                        <span className="font-mono text-[11px] font-semibold text-chalk mt-1">
                           {token.latin}
                         </span>
                         {token.ruleId && (

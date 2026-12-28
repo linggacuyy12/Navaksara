@@ -138,14 +138,14 @@ export default function HistoryContext({ history, language }) {
         <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-5 sm:gap-7 items-center">
           <div
             aria-live="polite"
-            className="w-full sm:w-36 h-32 sm:h-36 rounded-[10px] border border-line bg-obsidian flex flex-col items-center justify-center gap-2 shrink-0 overflow-hidden"
+            className="w-full sm:w-40 h-40 sm:h-44 rounded-[10px] border border-line bg-obsidian flex flex-col items-center justify-center shrink-0 overflow-hidden"
           >
             <div
               ref={specimenRef}
               className="flex flex-col items-center justify-center gap-2"
             >
               <span
-                className="font-balinese text-5xl sm:text-6xl text-champagne !leading-none"
+                className="font-balinese text-5xl sm:text-6xl text-champagne leading-[1.85]"
                 lang="ban"
               >
                 {active.glyph}

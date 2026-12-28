@@ -667,7 +667,7 @@ export function SimpleQuiz({
                         </div>
                         {question.type === "reading" && (
                           <span
-                            className="font-balinese text-xl text-champagne shrink-0 leading-[1.45]"
+                            className="font-balinese text-xl text-champagne shrink-0 leading-[1.75]"
                             lang="ban"
                           >
                             {question.balinesePrompt}
@@ -856,7 +856,7 @@ export function SimpleQuiz({
           currentQuestion.promptGlyph && (
             <div className="mt-5 inline-flex max-w-full items-center justify-center bg-obsidian rounded-[10px] px-5 sm:px-7 py-4 sm:py-5 border border-line">
               <span
-                className="font-balinese text-3xl sm:text-5xl text-champagne leading-[1.45] break-words max-w-full"
+                className="font-balinese text-3xl sm:text-5xl text-champagne leading-[1.75] break-words max-w-full"
                 lang="ban"
               >
                 {currentQuestion.promptGlyph}
@@ -867,7 +867,7 @@ export function SimpleQuiz({
         {currentQuestion.type === "reading" && (
           <div className="mt-5 bg-obsidian rounded-[10px] p-6 sm:p-8 text-center border border-line">
             <p
-              className="font-balinese text-3xl sm:text-5xl text-champagne leading-[1.7] tracking-wide break-words"
+              className="font-balinese text-3xl sm:text-5xl text-champagne leading-[1.85] tracking-wide break-words"
               lang="ban"
             >
               {currentQuestion.balinesePrompt}
