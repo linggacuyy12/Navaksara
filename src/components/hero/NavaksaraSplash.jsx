@@ -53,7 +53,7 @@ export function NavaksaraSplash({ onOpenHero }) {
     const root = document.documentElement;
     const isLight = themeRef.current === "light";
     const inkColor = isLight ? "#111113" : "#FFFFFF";
-    const goldColor = isLight ? "#9A6B1F" : "#F0CE86";
+    const goldColor = isLight ? "#7D5312" : "#F0CE86";
     let handedOff = false;
     let cancelled = false;
     let timeline;

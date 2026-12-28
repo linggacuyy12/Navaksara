@@ -15,9 +15,10 @@ export default function Home() {
   const hasInitialScrollTarget = Boolean(
     location.state?.scrollTo || location.hash,
   );
-  const [heroOpened, setHeroOpened] = useState(
-    () => hasInitialScrollTarget || !shouldShowSplash(),
+  const [mountSplash] = useState(
+    () => !hasInitialScrollTarget && shouldShowSplash(),
   );
+  const [heroOpened, setHeroOpened] = useState(() => !mountSplash);
 
   const openHero = useCallback(() => {
     setHeroOpened(true);
@@ -60,7 +61,7 @@ export default function Home() {
 
   return (
     <div className="flex-1 overflow-x-clip bg-obsidian text-chalk">
-      {!heroOpened && <NavaksaraSplash onOpenHero={openHero} />}
+      {mountSplash && <NavaksaraSplash onOpenHero={openHero} />}
       <Hero
         opened={heroOpened}
         onExplore={() => scrollToSection("peta-lontar")}
