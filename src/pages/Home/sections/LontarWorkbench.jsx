@@ -425,7 +425,7 @@ export const LontarDock = memo(function LontarDock({
         )}
       </div>
 
-      <ul className="flex min-h-10 min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <ul className="flex min-h-11 py-1.5 pr-1.5 -my-1.5 min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar">
         {selectedTiles.map((id) => {
           const tile = WORKBENCH_TILE_MAP[id];
           if (!tile) return null;
@@ -440,7 +440,7 @@ export const LontarDock = memo(function LontarDock({
                     : `Hapus ${tile.label}`
                 }
                 title={tile.label}
-                className="group relative grid size-10 sm:size-9 cursor-pointer place-items-center rounded-[8px] border border-line bg-tint text-chalk transition-colors hover:bg-obsidian-elevated focus-visible:outline-2 focus-visible:outline-champagne"
+                className="group relative grid size-11 sm:size-9 cursor-pointer place-items-center rounded-[8px] border border-line bg-tint text-chalk transition-colors hover:bg-obsidian-elevated focus-visible:outline-2 focus-visible:outline-champagne"
               >
                 {tile.glyph ? (
                   <span

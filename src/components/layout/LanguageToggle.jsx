@@ -7,12 +7,12 @@ const LANG_ITEMS = [
 ];
 
 export function LanguageToggle() {
-  const { language, setLanguage } = useLanguage();
+  const { requestedLanguage, setLanguage } = useLanguage();
 
   return (
     <SegmentedTabs
       items={LANG_ITEMS}
-      value={language}
+      value={requestedLanguage}
       onChange={setLanguage}
       onItemHover={(hovered) => {
         if (hovered === "en") prefetchEnglishContent();
@@ -20,7 +20,7 @@ export function LanguageToggle() {
       ariaLabel="Language switcher"
       className="inline-flex items-center border border-line bg-obsidian-surface p-0.5 rounded-[8px] font-mono text-[11px] font-medium tracking-[0.06em]"
       thumbClassName="rounded-[5px] bg-chalk"
-      itemClassName="min-h-8 min-[360px]:min-h-9 sm:min-h-8 px-2 min-[360px]:px-2.5 sm:px-3 py-1 rounded-[5px]"
+      itemClassName="min-h-9 min-[375px]:min-h-10 lg:min-h-8 px-2 min-[360px]:px-2.5 sm:px-3 py-1 rounded-[5px]"
       activeItemClassName="text-obsidian font-semibold"
       inactiveItemClassName="text-graphite hover:text-chalk"
     />

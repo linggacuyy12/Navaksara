@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Lock, RotateCcw, ShieldCheck } from "lucide-react";
 import { QuizSummary } from "@/components/quiz/QuizSummary";
@@ -55,9 +55,28 @@ export function FinalQuizPage() {
   );
   const [reviewMap, setReviewMap] = useState({});
   const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState(false);
+  const [reviewRetryKey, setReviewRetryKey] = useState(0);
+  const bypassingGuardRef = useRef(false);
+
+  const releaseExamGuard = () => {
+    if (window.history.state?.navaksaraExamGuard) {
+      bypassingGuardRef.current = true;
+      window.addEventListener(
+        "popstate",
+        (event) => {
+          bypassingGuardRef.current = false;
+          event.stopImmediatePropagation();
+        },
+        { capture: true, once: true },
+      );
+      window.history.back();
+    }
+  };
 
   useEffect(() => {
     if (phase !== "running") return;
+    bypassingGuardRef.current = false;
 
     if (!window.history.state?.navaksaraExamGuard) {
       window.history.pushState(
@@ -68,6 +87,11 @@ export function FinalQuizPage() {
     }
 
     const handlePopState = (event) => {
+      if (bypassingGuardRef.current) {
+        bypassingGuardRef.current = false;
+        event.stopImmediatePropagation();
+        return;
+      }
       event.stopImmediatePropagation();
       window.history.pushState(
         { ...window.history.state, navaksaraExamGuard: true },
@@ -104,10 +128,11 @@ export function FinalQuizPage() {
     });
     const load = async () => {
       try {
+        setReviewError(false);
         const res = await fetchQuizReview({ questionIds: missedIds, language });
         if (!cancelled) setReviewMap(res.items ?? {});
       } catch {
-        // Summary still displays user answers if review fetch is unavailable.
+        if (!cancelled) setReviewError(true);
       } finally {
         finished = true;
         if (!cancelled) setReviewLoading(false);
@@ -118,7 +143,7 @@ export function FinalQuizPage() {
       cancelled = true;
       window.cancelAnimationFrame(id);
     };
-  }, [phase, examRecords, language]);
+  }, [phase, examRecords, language, reviewRetryKey]);
 
   const handleStartExam = () => {
     clearQuizDraft(EXAM_DRAFT_KEY);
@@ -171,6 +196,7 @@ export function FinalQuizPage() {
     setExamDraft(null);
     setShowLockNotice(false);
     setExamActive(false);
+    releaseExamGuard();
     setExamRecords(records);
     setPhase("summary");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -180,6 +206,7 @@ export function FinalQuizPage() {
     setExamDraft(loadQuizDraft(EXAM_DRAFT_KEY, finalQuiz.questions));
     setShowLockNotice(false);
     setExamActive(false);
+    releaseExamGuard();
     setPhase("intro");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -362,6 +389,8 @@ export function FinalQuizPage() {
             records={examRecords}
             reviewMap={reviewMap}
             reviewLoading={reviewLoading}
+            reviewError={reviewError}
+            onRetryReview={() => setReviewRetryKey((k) => k + 1)}
             onRetake={handleStartExam}
           />
         )}

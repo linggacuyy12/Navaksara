@@ -168,24 +168,26 @@ html[data-theme="light"] {
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
-  word-spacing: 0.01em;
-}
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    word-spacing: 0.01em;
+  }
 
-.font-hero {
-  font-family: var(--font-hero);
-  font-optical-sizing: auto;
-  letter-spacing: -0.025em;
-  word-spacing: 0.01em;
-}
+  .font-hero {
+    font-family: var(--font-hero);
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+    word-spacing: 0.01em;
+  }
 
-.font-balinese {
-  font-family: var(--font-balinese);
-  line-height: 1.75;
+  .font-balinese {
+    font-family: var(--font-balinese);
+    line-height: 1.75;
+  }
 }
 
 /* Contrast grading for archival photography */
@@ -289,43 +291,45 @@ html[data-theme="light"] .nv-arch-grid-dark {
     linear-gradient(to right, rgba(17, 17, 19, 0.055) 1px, transparent 1px);
 }
 
-/* Corner-bracket hairline button */
-.nv-bracket-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.72rem 1.35rem;
-  background-image:
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor);
-  background-size:
-    7px 1px, 1px 7px,
-    7px 1px, 1px 7px,
-    7px 1px, 1px 7px,
-    7px 1px, 1px 7px;
-  background-position:
-    0 0, 0 0,
-    100% 0, 100% 0,
-    0 100%, 0 100%,
-    100% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
-}
+@layer components {
+  /* Corner-bracket hairline button */
+  .nv-bracket-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.35rem;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor);
+    background-size:
+      7px 1px, 1px 7px,
+      7px 1px, 1px 7px,
+      7px 1px, 1px 7px,
+      7px 1px, 1px 7px;
+    background-position:
+      0 0, 0 0,
+      100% 0, 100% 0,
+      0 100%, 0 100%,
+      100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  }
 
-.nv-bracket-btn:hover {
-  background-size:
-    12px 1px, 1px 12px,
-    12px 1px, 1px 12px,
-    12px 1px, 1px 12px,
-    12px 1px, 1px 12px;
+  .nv-bracket-btn:hover {
+    background-size:
+      12px 1px, 1px 12px,
+      12px 1px, 1px 12px,
+      12px 1px, 1px 12px,
+      12px 1px, 1px 12px;
+  }
 }
 
 /* Clean scrollbar hiding for horizontal scroll gallery */
@@ -348,23 +352,25 @@ html[data-cv-unlock="1"] .nv-cv-auto {
   content-visibility: visible;
 }
 
-/* Safe-area horizontal padding for inner containers so backgrounds bleed edge-to-edge */
-.nv-safe-x {
-  padding-left: max(1rem, env(safe-area-inset-left));
-  padding-right: max(1rem, env(safe-area-inset-right));
-}
-
-@media (min-width: 640px) {
+@layer components {
+  /* Safe-area horizontal padding for inner containers so backgrounds bleed edge-to-edge */
   .nv-safe-x {
-    padding-left: max(1.5rem, env(safe-area-inset-left));
-    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
   }
-}
 
-@media (min-width: 1024px) {
-  .nv-safe-x {
-    padding-left: max(2rem, env(safe-area-inset-left));
-    padding-right: max(2rem, env(safe-area-inset-right));
+  @media (min-width: 640px) {
+    .nv-safe-x {
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nv-safe-x {
+      padding-left: max(2rem, env(safe-area-inset-left));
+      padding-right: max(2rem, env(safe-area-inset-right));
+    }
   }
 }
 

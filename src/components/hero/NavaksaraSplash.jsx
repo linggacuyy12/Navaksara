@@ -57,6 +57,8 @@ export function NavaksaraSplash({ onOpenHero }) {
     let handedOff = false;
     let cancelled = false;
     let timeline;
+    let moveTimeline;
+    let failsafeId;
 
     const openHeroOnce = () => {
       if (openedRef.current) return;
@@ -65,6 +67,7 @@ export function NavaksaraSplash({ onOpenHero }) {
     };
 
     const finish = () => {
+      window.clearTimeout(failsafeId);
       root.removeAttribute("data-splash");
       setVisible(false);
     };
@@ -83,7 +86,7 @@ export function NavaksaraSplash({ onOpenHero }) {
 
       const from = lettersBox.getBoundingClientRect();
       const to = navWordmark.getBoundingClientRect();
-      const moveTimeline = gsap.timeline({ onComplete: finish });
+      moveTimeline = gsap.timeline({ onComplete: finish });
 
       moveTimeline.to(
         [dot, aura, subtitle, baseline],
@@ -192,10 +195,13 @@ export function NavaksaraSplash({ onOpenHero }) {
 
     fontReady.then(startIntro).catch(startIntro);
 
+    failsafeId = window.setTimeout(() => skip(), 5000);
     window.addEventListener("keydown", skip, { once: true });
     return () => {
       cancelled = true;
+      window.clearTimeout(failsafeId);
       timeline?.kill();
+      moveTimeline?.kill();
       window.removeEventListener("keydown", skip);
       skipRef.current = () => {};
       root.removeAttribute("data-splash");

@@ -110,6 +110,8 @@ function DesktopHorizontalRunway({ history, language }) {
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const progressBarRef = useRef(null);
+  const quickXRef = useRef(null);
+  const navHeightRef = useRef(NAVBAR_OFFSET_PX);
   const maxTranslateRef = useRef(0);
   const snapOffsetsRef = useRef([]);
   const activeLockRef = useRef({ index: 0, timer: null });
@@ -146,19 +148,25 @@ function DesktopHorizontalRunway({ history, language }) {
     const cards = Array.from(track.querySelectorAll("[data-era-card]"));
     if (cards.length === 0) return;
 
+    const navH =
+      document.querySelector("header")?.offsetHeight || NAVBAR_OFFSET_PX;
+    navHeightRef.current = navH;
+
     const containerWidth = viewport.clientWidth;
+    const pad = Math.max(32, (containerWidth - 1280) / 2 + 32);
+    track.style.paddingLeft = `${pad}px`;
+    track.style.paddingRight = `${pad}px`;
+
     const maxTx = Math.max(0, track.scrollWidth - containerWidth);
     maxTranslateRef.current = maxTx;
-    const trackPaddingLeft =
-      Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
 
     snapOffsetsRef.current = cards.map((card, index) => {
       if (index === 0) return 0;
       if (index === cards.length - 1) return maxTx;
-      return Math.min(maxTx, Math.max(0, card.offsetLeft - trackPaddingLeft));
+      return Math.min(maxTx, Math.max(0, card.offsetLeft - pad));
     });
 
-    const stickyHeight = window.innerHeight - NAVBAR_OFFSET_PX;
+    const stickyHeight = window.innerHeight - navH;
     // Update runway height imperatively to avoid React re-renders during resize.
     runway.style.height = `${Math.round(stickyHeight + maxTx)}px`;
   }, []);
@@ -175,10 +183,11 @@ function DesktopHorizontalRunway({ history, language }) {
       duration: 0.45,
       ease: "power3.out",
     });
+    quickXRef.current = quickX;
 
     const st = ScrollTrigger.create({
       trigger: runway,
-      start: `top ${NAVBAR_OFFSET_PX}px`,
+      start: () => `top ${navHeightRef.current}px`,
       end: () => `+=${Math.max(1, maxTranslateRef.current)}`,
       onUpdate: (self) => {
         const tx = self.progress * maxTranslateRef.current;
@@ -211,12 +220,15 @@ function DesktopHorizontalRunway({ history, language }) {
     };
     window.addEventListener("wheel", clearLock, { passive: true });
 
+    const handleResize = () => {
+      measure();
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", handleResize);
+
     const ro =
       typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => {
-            measure();
-            ScrollTrigger.refresh();
-          })
+        ? new ResizeObserver(handleResize)
         : null;
     ro?.observe(track);
     if (viewportRef.current) ro?.observe(viewportRef.current);
@@ -224,8 +236,11 @@ function DesktopHorizontalRunway({ history, language }) {
     return () => {
       clearLock();
       window.removeEventListener("wheel", clearLock);
+      window.removeEventListener("resize", handleResize);
       ro?.disconnect();
       st.kill();
+      quickX.tween?.kill();
+      quickXRef.current = null;
     };
   }, [measure, language, totalEras]);
 
@@ -236,7 +251,9 @@ function DesktopHorizontalRunway({ history, language }) {
       const clamped = Math.max(0, Math.min(totalEras - 1, idx));
       const targetOffset = snapOffsetsRef.current[clamped] ?? 0;
       const runwayTop =
-        runway.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET_PX;
+        runway.getBoundingClientRect().top +
+        window.scrollY -
+        navHeightRef.current;
 
       if (activeLockRef.current.timer !== null) {
         window.clearTimeout(activeLockRef.current.timer);
@@ -248,14 +265,7 @@ function DesktopHorizontalRunway({ history, language }) {
       }, 600);
 
       scrollWindowInstant(Math.max(0, Math.round(runwayTop + targetOffset)));
-      if (trackRef.current) {
-        gsap.to(trackRef.current, {
-          x: -targetOffset,
-          duration: 0.45,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
-      }
+      quickXRef.current?.(-targetOffset);
       if (progressBarRef.current && maxTranslateRef.current > 0) {
         progressBarRef.current.style.transform = `scaleX(${(
           targetOffset / maxTranslateRef.current
@@ -267,7 +277,7 @@ function DesktopHorizontalRunway({ history, language }) {
 
   return (
     <div ref={runwayRef} className="relative">
-      <div className="sticky top-[var(--nv-nav-h)] relative flex h-[calc(100svh-var(--nv-nav-h))] flex-col justify-center gap-4 [@media(min-height:820px)]:gap-6 overflow-hidden py-4">
+      <div className="sticky top-[var(--nv-nav-h)] flex h-[calc(100svh-var(--nv-nav-h))] flex-col justify-center gap-4 [@media(min-height:820px)]:gap-6 overflow-hidden py-4">
         <div
           aria-hidden="true"
           className="nv-arch-grid-dark pointer-events-none absolute inset-0 max-w-7xl mx-auto opacity-75"
@@ -286,7 +296,7 @@ function DesktopHorizontalRunway({ history, language }) {
         <div ref={viewportRef} className="relative z-10 w-full overflow-hidden py-1">
           <div
             ref={trackRef}
-            className="flex w-max items-stretch gap-6 nv-safe-x lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] will-change-transform"
+            className="flex w-max items-stretch gap-6 will-change-transform"
           >
             {history.eras.map((era, index) => (
               <HistoryCard
@@ -364,7 +374,8 @@ function MobileHorizontalTrack({ history, language, reduceMotion }) {
 
     const cards = Array.from(track.querySelectorAll("[data-era-card]"));
     if (cards.length === 0) return;
-    const trackLeft = track.getBoundingClientRect().left;
+    const padLeft = Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const trackLeft = track.getBoundingClientRect().left + padLeft;
     let closest = 0;
     let minDiff = Infinity;
     cards.forEach((card, index) => {
@@ -488,7 +499,7 @@ function MobileHorizontalTrack({ history, language, reduceMotion }) {
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
         onPointerCancel={finishDrag}
-        className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 nv-safe-x ${
+        className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 nv-safe-x scroll-pl-[max(1rem,env(safe-area-inset-left))] sm:scroll-pl-[max(1.5rem,env(safe-area-inset-left))] lg:scroll-pl-[max(2rem,env(safe-area-inset-left))] ${
           isDragging ? "cursor-grabbing select-none" : "cursor-grab"
         }`}
       >
@@ -525,7 +536,7 @@ function MobileHorizontalTrack({ history, language, reduceMotion }) {
 
 export default function HistoryTimeline({ history, language }) {
   const isDesktop = useMediaQuery(
-    "(min-width: 1024px) and (min-height: 640px)",
+    "(min-width: 1024px) and (min-height: 680px)",
   );
   const reduced = prefersReducedMotion();
 

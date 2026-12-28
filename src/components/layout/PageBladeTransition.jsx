@@ -66,7 +66,9 @@ export function PageBladeTransition({ routeKey, children }) {
         }`}
         style={{ opacity: 0 }}
       />
-      <div ref={contentRef}>{children}</div>
+      <div ref={contentRef} className="flex-1 flex flex-col">
+        {children}
+      </div>
     </>
   );
 }

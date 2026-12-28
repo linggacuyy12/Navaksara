@@ -494,6 +494,11 @@ export function SegmentedTabs({
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       onPointerLeave={() => onItemHoverRef.current?.(null)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          onItemHoverRef.current?.(null);
+        }
+      }}
       className={cn(
         "relative select-none",
         isGrabbing && "cursor-grabbing touch-none",
@@ -533,7 +538,11 @@ export function SegmentedTabs({
             data-highlighted={isHighlighted ? "true" : undefined}
             data-active={isActive ? "true" : undefined}
             onPointerDown={handlePointerDown(index)}
-            onPointerEnter={() => onItemHoverRef.current?.(item.value)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") {
+                onItemHoverRef.current?.(item.value);
+              }
+            }}
             onFocus={() => onItemHoverRef.current?.(item.value)}
             onClick={(event) => {
               if (suppressClickRef.current) {

@@ -106,7 +106,7 @@ export default function LearningPathSelector() {
                     className={`font-mono text-[11px] transition-colors sm:text-xs ${
                       isSelected
                         ? "font-medium text-champagne"
-                        : "text-graphite/75 group-hover:text-champagne/80"
+                        : "text-graphite group-hover:text-champagne"
                     }`}
                   >
                     {isSelected ? `= ${challenge.reading}` : "= ?"}
@@ -132,7 +132,7 @@ export default function LearningPathSelector() {
 
                   <span
                     className={`font-mono text-[10.5px] leading-snug transition-colors sm:text-[11px] ${
-                      isSelected ? "text-champagne" : "text-graphite/85"
+                      isSelected ? "text-champagne" : "text-graphite"
                     }`}
                   >
                     {item.recommendation}

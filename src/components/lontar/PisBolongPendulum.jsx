@@ -17,6 +17,7 @@ export function PisBolongPendulum({
 }) {
   const { language } = useLanguage();
   const gradientId = useId();
+  const maskId = useId();
   const anchorRef = useRef(null);
   const coinWrapRef = useRef(null);
   const cordBaseRef = useRef(null);
@@ -152,7 +153,9 @@ export function PisBolongPendulum({
   };
 
   const handleCoinPointerDown = (event) => {
-    if (reduceMotion) return;
+    if (reduceMotion || (event.pointerType === "mouse" && event.button !== 0)) {
+      return;
+    }
     event.preventDefault();
     setIsDragging(true);
     setIsFollowing(true);
@@ -224,7 +227,7 @@ export function PisBolongPendulum({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
-            className="md:drop-shadow-[0_6px_10px_rgba(22,20,18,0.25)] transition-filter duration-200 md:group-hover:drop-shadow-[0_8px_14px_rgba(22,20,18,0.32)]"
+            className="md:drop-shadow-[0_6px_10px_rgba(22,20,18,0.25)] transition-[filter] duration-200 md:group-hover:drop-shadow-[0_8px_14px_rgba(22,20,18,0.32)]"
           >
             <defs>
               <radialGradient id={gradientId} cx="38%" cy="32%" r="68%">
@@ -232,37 +235,43 @@ export function PisBolongPendulum({
                 <stop offset="55%" stopColor="#B88E45" />
                 <stop offset="100%" stopColor="#85602B" />
               </radialGradient>
+              <mask id={maskId}>
+                <rect width="54" height="54" fill="white" />
+                <rect x="21" y="21" width="12" height="12" fill="black" />
+              </mask>
             </defs>
 
-            <circle
-              cx="27"
-              cy="27"
-              r="23"
-              fill={`url(#${gradientId})`}
-              stroke="#6E4E25"
-              strokeWidth="2"
-            />
-            <circle
-              cx="27"
-              cy="27"
-              r="18"
-              stroke="#F0D8A8"
-              strokeOpacity="0.65"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M27 11.5V14.5M27 39.5V42.5M11.5 27H14.5M39.5 27H42.5"
-              stroke="#6E4E25"
-              strokeOpacity="0.65"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
+            <g mask={`url(#${maskId})`}>
+              <circle
+                cx="27"
+                cy="27"
+                r="23"
+                fill={`url(#${gradientId})`}
+                stroke="#6E4E25"
+                strokeWidth="2"
+              />
+              <circle
+                cx="27"
+                cy="27"
+                r="18"
+                stroke="#F0D8A8"
+                strokeOpacity="0.65"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M27 11.5V14.5M27 39.5V42.5M11.5 27H14.5M39.5 27H42.5"
+                stroke="#6E4E25"
+                strokeOpacity="0.65"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </g>
             <rect
               x="21"
               y="21"
               width="12"
               height="12"
-              className="fill-obsidian"
+              fill="none"
               stroke="#6E4E25"
               strokeWidth="1.6"
             />

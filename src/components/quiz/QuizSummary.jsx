@@ -6,12 +6,15 @@ import { cn } from "@/lib/utils";
 
 const DIAGNOSTIC_CATEGORIES = ["wianjana", "suara", "tengenan"];
 const BALINESE_SCRIPT_RE = /[\u1B00-\u1B7F]/;
+const PURE_BALINESE_RE = /^[\u1B00-\u1B7F\s·]+$/;
 
 export function QuizSummary({
   questions,
   records,
   reviewMap = {},
   reviewLoading = false,
+  reviewError = false,
+  onRetryReview,
   onRetake,
 }) {
   const { language, content } = useLanguage();
@@ -183,6 +186,27 @@ export function QuizSummary({
           </div>
         ) : (
           <div className="space-y-3">
+            {reviewError && !reviewLoading && (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-rust-light/50 bg-rust-light/10 px-3.5 py-2.5 text-xs text-rust-light"
+              >
+                <span>
+                  {language === "en"
+                    ? "Failed to load answer explanations."
+                    : "Gagal memuat pembahasan jawaban."}
+                </span>
+                {onRetryReview && (
+                  <button
+                    type="button"
+                    onClick={onRetryReview}
+                    className="font-mono uppercase tracking-[0.1em] underline underline-offset-4 hover:text-chalk cursor-pointer"
+                  >
+                    {language === "en" ? "Retry" : "Coba lagi"}
+                  </button>
+                )}
+              </div>
+            )}
             {wrongItems.map(({ record, question }) => {
               if (!question) return null;
               const userAnswerLabel =
@@ -196,6 +220,12 @@ export function QuizSummary({
                 review?.type === "multiple-choice"
                   ? question.options[review.correctIndex]
                   : review?.correctAnswer;
+              const userHasBalinese = BALINESE_SCRIPT_RE.test(
+                String(userAnswerLabel ?? ""),
+              );
+              const rightHasBalinese = BALINESE_SCRIPT_RE.test(
+                String(rightAnswerLabel ?? ""),
+              );
 
               return (
                 <div
@@ -232,14 +262,48 @@ export function QuizSummary({
                       <span className="font-mono uppercase tracking-wider mr-1.5">
                         {examUi.yourAnswerLabel}:
                       </span>
-                      {userAnswerLabel}
+                      <span
+                        lang={
+                          PURE_BALINESE_RE.test(String(userAnswerLabel ?? ""))
+                            ? "ban"
+                            : undefined
+                        }
+                        className={cn(
+                          userHasBalinese &&
+                            (PURE_BALINESE_RE.test(
+                              String(userAnswerLabel ?? ""),
+                            )
+                              ? "font-balinese text-base leading-[1.75]"
+                              : "text-sm leading-[1.75]"),
+                        )}
+                      >
+                        {userAnswerLabel}
+                      </span>
                     </p>
                     {rightAnswerLabel && (
                       <p className="text-sage-light">
                         <span className="font-mono uppercase tracking-wider mr-1.5">
                           {quizUi.correctAnswerLabel}:
                         </span>
-                        {rightAnswerLabel}
+                        <span
+                          lang={
+                            PURE_BALINESE_RE.test(
+                              String(rightAnswerLabel ?? ""),
+                            )
+                              ? "ban"
+                              : undefined
+                          }
+                          className={cn(
+                            rightHasBalinese &&
+                              (PURE_BALINESE_RE.test(
+                                String(rightAnswerLabel ?? ""),
+                              )
+                                ? "font-balinese text-base leading-[1.75]"
+                                : "text-sm leading-[1.75]"),
+                          )}
+                        >
+                          {rightAnswerLabel}
+                        </span>
                       </p>
                     )}
                   </div>

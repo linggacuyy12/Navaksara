@@ -124,7 +124,7 @@ export function Footer() {
           replace={Boolean(item.scrollTo) && location.pathname === "/"}
           state={item.scrollTo ? { scrollTo: item.scrollTo } : undefined}
           onClick={item.onClick}
-          className="min-h-10 inline-flex items-center text-[13.5px] text-graphite hover:text-chalk transition-colors focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 rounded-[4px]"
+          className="min-h-11 sm:min-h-10 inline-flex items-center text-[13.5px] text-graphite hover:text-chalk transition-colors focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2 rounded-[4px]"
         >
           {item.label}
         </Link>

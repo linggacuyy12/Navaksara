@@ -137,7 +137,7 @@ export const LontarLeaf = memo(function LontarLeaf({
   useEffect(() => {
     registerRefs(index, leafRef.current, sheenRef.current);
     return () => registerRefs(index, null, null);
-  }, [index, registerRefs]);
+  }, [index, isDesktop, reduceMotion, registerRefs]);
 
   useEffect(() => {
     if (!isDragging || !isDesktop || reduceMotion) return;
@@ -187,7 +187,14 @@ export const LontarLeaf = memo(function LontarLeaf({
   ]);
 
   const handlePointerDown = (event) => {
-    if (!isDesktop || reduceMotion || event.pointerType !== "mouse") return;
+    if (
+      !isDesktop ||
+      reduceMotion ||
+      event.pointerType !== "mouse" ||
+      event.button !== 0
+    ) {
+      return;
+    }
     dragStartRef.current = { x: event.clientX, y: event.clientY };
     didDragRef.current = false;
     onDraggingChange(index, true);

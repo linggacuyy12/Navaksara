@@ -11,7 +11,9 @@ const apiProc = spawn("node", ["server/index.js"], {
   env: { ...process.env, PORT: process.env.PORT ?? "3001" },
 });
 
-const viteProc = spawn("npx", ["vite"], {
+const viteBin = path.join(rootDir, "node_modules", "vite", "bin", "vite.js");
+
+const viteProc = spawn(process.execPath, [viteBin], {
   cwd: rootDir,
   stdio: "inherit",
   env: process.env,

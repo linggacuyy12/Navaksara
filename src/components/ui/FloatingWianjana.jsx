@@ -90,6 +90,7 @@ export function FloatingWianjana() {
   const posRef = useRef({ x: 0, y: 0 });
   const dragRef = useRef(null);
   const isDraggingRef = useRef(false);
+  const animateNextSyncRef = useRef(false);
   const suppressClickRef = useRef(false);
   const suppressTimerRef = useRef(null);
 
@@ -125,7 +126,9 @@ export function FloatingWianjana() {
 
   useLayoutEffect(() => {
     if (isExamActive || isDraggingRef.current) return;
-    syncDockedPosition(dockState, false);
+    const shouldAnimate = animateNextSyncRef.current;
+    animateNextSyncRef.current = false;
+    syncDockedPosition(dockState, shouldAnimate);
   }, [dockState, isExamActive, open, syncDockedPosition]);
 
   useEffect(() => {
@@ -318,17 +321,16 @@ export function FloatingWianjana() {
     const nextState = { side: target.side, yRatio: target.yRatio };
     posRef.current = { x: target.x, y: target.y };
 
-    setDockState(nextState);
     persistDockState(nextState);
-
-    const reduced = prefersReducedMotion();
-    gsap.to(event.currentTarget, {
-      x: target.x,
-      y: target.y,
-      duration: reduced ? 0.08 : 0.42,
-      ease: reduced ? "power1.out" : "back.out(1.25)",
-      overwrite: "auto",
-    });
+    if (
+      nextState.side === dockState.side &&
+      nextState.yRatio === dockState.yRatio
+    ) {
+      syncDockedPosition(nextState, true);
+    } else {
+      animateNextSyncRef.current = true;
+      setDockState(nextState);
+    }
   };
 
   const handleTriggerClick = () => {
@@ -369,9 +371,16 @@ export function FloatingWianjana() {
 
     if (!nextState) return;
     event.preventDefault();
-    setDockState(nextState);
     persistDockState(nextState);
-    syncDockedPosition(nextState, true);
+    if (
+      nextState.side === dockState.side &&
+      nextState.yRatio === dockState.yRatio
+    ) {
+      syncDockedPosition(nextState, true);
+    } else {
+      animateNextSyncRef.current = true;
+      setDockState(nextState);
+    }
   };
 
   if (isExamActive) {
@@ -489,7 +498,7 @@ export function FloatingWianjana() {
           background: "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)",
         }}
         className={cn(
-          "fixed top-0 left-0 z-40 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none touch-none transition-[opacity,filter] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
+          "fixed top-0 left-0 z-30 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none touch-none transition-[opacity,filter] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
           open || !positioned
             ? "opacity-0 invisible pointer-events-none"
             : "opacity-100 visible hover:brightness-105 active:brightness-95",

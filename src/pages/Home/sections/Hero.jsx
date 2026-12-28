@@ -21,15 +21,15 @@ function RollingLine({ text, delay = 0, simple = false }) {
 
   useLayoutEffect(() => {
     const el = lineRef.current;
-    if (!el) return;
+    if (!el || prefersReducedMotion()) return;
 
     if (simple) {
-      gsap.fromTo(
+      const tween = gsap.fromTo(
         el,
         { opacity: 0, y: 10 },
         { opacity: 1, y: 0, duration: 0.24, delay: delay * 0.4, ease: "power2.out" },
       );
-      return;
+      return () => tween.kill();
     }
 
     const chars = el.querySelectorAll("[data-rolling-char]");
@@ -209,15 +209,26 @@ export default function Hero({ onExplore, onReadHistory, opened = true }) {
     setPeekPresetId(null);
   }, []);
 
+  const handlePeekPreset = useCallback(
+    (id) => {
+      if (!finePointer) return;
+      setPeekPresetId(id);
+    },
+    [finePointer],
+  );
+
   const handleToggleTile = useCallback((id) => {
+    setPeekPresetId(null);
     setSelectedTiles((current) => toggleWorkbenchTile(current, id));
   }, []);
 
   const handleRemoveTile = useCallback((id) => {
+    setPeekPresetId(null);
     setSelectedTiles((current) => current.filter((item) => item !== id));
   }, []);
 
   const handleReset = useCallback(() => {
+    setPeekPresetId(null);
     setSelectedTiles(preset.tiles);
   }, [preset.tiles]);
 
@@ -334,7 +345,7 @@ export default function Hero({ onExplore, onReadHistory, opened = true }) {
               active={presetId}
               hoveredTile={hoveredTile}
               onPick={handlePickPreset}
-              onPeek={setPeekPresetId}
+              onPeek={handlePeekPreset}
             />
           </div>
 

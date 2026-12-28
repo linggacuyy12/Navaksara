@@ -684,7 +684,7 @@ export default function NameCardStudio() {
                   }
                   autoComplete="off"
                   spellCheck={false}
-                  className="w-full h-13 rounded-[8px] border border-line bg-obsidian-surface pl-4 pr-12 text-[17px] font-medium text-chalk placeholder:text-graphite/60 focus:border-champagne focus:outline-none transition-colors"
+                  className="w-full h-13 rounded-[8px] border border-line bg-obsidian-surface pl-4 pr-14 text-[17px] font-medium text-chalk placeholder:text-graphite focus:border-champagne focus:outline-none transition-colors"
                 />
                 {nameInput.length > 0 && (
                   <button
@@ -696,7 +696,7 @@ export default function NameCardStudio() {
                     }}
                     aria-label={language === "en" ? "Clear input" : "Hapus teks"}
                     title={language === "en" ? "Clear" : "Hapus"}
-                    className="absolute right-2 grid size-9 place-items-center rounded-[6px] text-graphite hover:text-chalk hover:bg-tint transition-colors cursor-pointer"
+                    className="absolute right-1.5 grid size-11 sm:size-9 place-items-center rounded-[6px] text-graphite hover:text-chalk hover:bg-tint transition-colors cursor-pointer"
                   >
                     <RotateCcw className="size-4" aria-hidden="true" />
                   </button>
@@ -732,7 +732,7 @@ export default function NameCardStudio() {
                 <button
                   type="button"
                   onClick={handleInsertAcuteE}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[6px] border border-champagne/55 bg-obsidian-surface px-3 py-1.5 font-mono text-xs font-semibold text-champagne hover:bg-champagne hover:text-obsidian transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
+                  className="inline-flex min-h-11 sm:min-h-9 shrink-0 items-center gap-1.5 rounded-[6px] border border-champagne/55 bg-obsidian-surface px-3 py-1.5 font-mono text-xs font-semibold text-champagne hover:bg-champagne hover:text-obsidian transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
                 >
                   {language === "en" ? "Insert é" : "Sisipkan é"}
                 </button>
@@ -1129,7 +1129,7 @@ export default function NameCardStudio() {
                 <button
                   type="button"
                   onClick={() => setSaveModalOpen(true)}
-                  className="inline-flex min-h-9 items-center font-mono text-[11px] text-champagne hover:text-chalk underline underline-offset-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center font-mono text-[11px] text-champagne hover:text-chalk underline underline-offset-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
                 >
                   {language === "en"
                     ? "Didn't download? Save manually"
@@ -1138,7 +1138,7 @@ export default function NameCardStudio() {
               </div>
             )}
 
-            <p className="font-mono text-[10.5px] leading-relaxed text-graphite/80">
+            <p className="font-mono text-[10.5px] leading-relaxed text-graphite">
               {language === "en"
                 ? "Written in Traditional Connected Orthography style (no spaces): closing consonants connect to the next word using gantungan or gempelan, while commas (,) become carik siki (᭞) and periods (.) become carik kalih (᭟)."
                 : "Ditulis dengan pakem Pasang Jajar Sambung (tanpa spasi): huruf mati di akhir kata menyambung ke kata berikutnya dengan gantungan atau gempelan, koma (,) menjadi carik siki (᭞), dan titik (.) menjadi carik kalih (᭟)."}

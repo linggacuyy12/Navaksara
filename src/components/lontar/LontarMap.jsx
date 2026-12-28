@@ -301,7 +301,10 @@ export function LontarMap() {
 
   useEffect(() => {
     startLoopRef.current = startLoop;
-  }, [startLoop]);
+    if (enableRichFx && physicsRef.current.isInView) {
+      startLoop();
+    }
+  }, [startLoop, enableRichFx]);
 
   useEffect(() => {
     const el = assemblyRef.current;

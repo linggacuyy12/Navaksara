@@ -25,5 +25,5 @@ export function scrollToSectionById(targetId, behavior = "smooth") {
   cvUnlockTimer = window.setTimeout(() => {
     delete root.dataset.cvUnlock;
     cvUnlockTimer = null;
-  }, 950);
+  }, 1600);
 }

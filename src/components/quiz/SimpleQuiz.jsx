@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const BALINESE_SCRIPT_RE = /[\u1B00-\u1B7F]/;
+const PURE_BALINESE_RE = /^[\u1B00-\u1B7F\s·]+$/;
 
 function scrollQuizCardIfNeeded(cardEl) {
   if (!cardEl) return;
@@ -107,10 +108,18 @@ export function SimpleQuiz({
   const [isChecking, setIsChecking] = useState(false);
   const [checkError, setCheckError] = useState(null);
   const [solvedExplanation, setSolvedExplanation] = useState(null);
-  const [lastFeedback, setLastFeedback] = useState(null);
+  const [lastFeedback, setLastFeedback] = useState(() => {
+    if (!bootState.attemptState.isSolved) return null;
+    const q = bootState.orderedQuestions[bootState.currentIndex];
+    const rec = q ? bootState.records.find((r) => r.questionId === q.id) : null;
+    if (isExam && rec && !rec.isCorrect) return "locked-wrong";
+    return "solved";
+  });
   const [showHint, setShowHint] = useState(false);
   const [reviewMap, setReviewMap] = useState({});
   const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState(false);
+  const [reviewRetryKey, setReviewRetryKey] = useState(0);
 
   const cardRef = useRef(null);
   const questionBodyRef = useRef(null);
@@ -194,10 +203,11 @@ export function SimpleQuiz({
     });
     const load = async () => {
       try {
+        setReviewError(false);
         const res = await fetchQuizReview({ questionIds: missedIds, language });
         if (!cancelled) setReviewMap(res.items ?? {});
       } catch {
-        // Keep user answer review visible even if review fetch fails.
+        if (!cancelled) setReviewError(true);
       } finally {
         finished = true;
         if (!cancelled) setReviewLoading(false);
@@ -208,7 +218,44 @@ export function SimpleQuiz({
       cancelled = true;
       window.cancelAnimationFrame(id);
     };
-  }, [isCompleted, isExam, language, activeRecords, validQuestionIds]);
+  }, [isCompleted, isExam, language, activeRecords, validQuestionIds, reviewRetryKey]);
+
+  useEffect(() => {
+    if (isExam || isCompleted || !attemptState.isSolved || !currentQuestion) {
+      return;
+    }
+    if (
+      solvedExplanation &&
+      solvedExplanation.questionId === currentQuestion.id &&
+      solvedExplanation.language === language
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const res = await fetchQuizReview({
+          questionIds: [currentQuestion.id],
+          language,
+        });
+        const item = res.items?.[currentQuestion.id];
+        if (!cancelled && item?.explanation) {
+          setSolvedExplanation({
+            questionId: currentQuestion.id,
+            language,
+            text: item.explanation,
+          });
+        }
+      } catch {
+        // Keep previously visible explanation if network is unavailable.
+      }
+    };
+    void refresh();
+    return () => {
+      cancelled = true;
+    };
+  }, [isExam, isCompleted, attemptState.isSolved, currentQuestion, language, solvedExplanation]);
 
   if (!currentQuestion && !isCompleted) return null;
 
@@ -293,7 +340,11 @@ export function SimpleQuiz({
             attemptState.firstWrongOptionIndex ?? selectedOption,
         };
         upsertRecord(record);
-        setSolvedExplanation(res.explanation ?? null);
+        setSolvedExplanation(
+          res.explanation
+            ? { questionId: currentQuestion.id, language, text: res.explanation }
+            : null,
+        );
         setAttemptState((prev) => ({
           ...prev,
           attempts: nextAttempts,
@@ -380,7 +431,11 @@ export function SimpleQuiz({
         userAnswer: attemptState.firstWrongAnswer ?? trimmed,
       };
       upsertRecord(record);
-      setSolvedExplanation(res.explanation ?? null);
+      setSolvedExplanation(
+        res.explanation
+          ? { questionId: currentQuestion.id, language, text: res.explanation }
+          : null,
+      );
       setAttemptState((prev) => ({
         ...prev,
         attempts: nextAttempts,
@@ -548,6 +603,25 @@ export function SimpleQuiz({
                     </span>
                   </p>
                 )}
+                {reviewError && !reviewLoading && (
+                  <div
+                    role="alert"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-rust-light/50 bg-rust-light/10 px-3.5 py-2.5 text-xs text-rust-light"
+                  >
+                    <span>
+                      {language === "en"
+                        ? "Failed to load answer explanations."
+                        : "Gagal memuat pembahasan jawaban."}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setReviewRetryKey((k) => k + 1)}
+                      className="font-mono uppercase tracking-[0.1em] underline underline-offset-4 hover:text-chalk cursor-pointer"
+                    >
+                      {language === "en" ? "Retry" : "Coba lagi"}
+                    </button>
+                  </div>
+                )}
                 {wrongItems.map(({ record, question }) => {
                   if (!question) return null;
                   const userAnswerLabel =
@@ -561,6 +635,12 @@ export function SimpleQuiz({
                     review?.type === "multiple-choice"
                       ? question.options[review.correctIndex]
                       : review?.correctAnswer;
+                  const userHasBalinese = BALINESE_SCRIPT_RE.test(
+                    String(userAnswerLabel ?? ""),
+                  );
+                  const rightHasBalinese = BALINESE_SCRIPT_RE.test(
+                    String(rightAnswerLabel ?? ""),
+                  );
 
                   return (
                     <div
@@ -600,14 +680,50 @@ export function SimpleQuiz({
                           <span className="font-mono uppercase tracking-wider mr-1.5">
                             {quizUi.yourAnswerLabel}:
                           </span>
-                          {userAnswerLabel}
+                          <span
+                            lang={
+                              PURE_BALINESE_RE.test(
+                                String(userAnswerLabel ?? ""),
+                              )
+                                ? "ban"
+                                : undefined
+                            }
+                            className={cn(
+                              userHasBalinese &&
+                                (PURE_BALINESE_RE.test(
+                                  String(userAnswerLabel ?? ""),
+                                )
+                                  ? "font-balinese text-base leading-[1.75]"
+                                  : "text-sm leading-[1.75]"),
+                            )}
+                          >
+                            {userAnswerLabel}
+                          </span>
                         </p>
                         {rightAnswerLabel && (
                           <p className="text-sage-light">
                             <span className="font-mono uppercase tracking-wider mr-1.5">
                               {quizUi.correctAnswerLabel}:
                             </span>
-                            {rightAnswerLabel}
+                            <span
+                              lang={
+                                PURE_BALINESE_RE.test(
+                                  String(rightAnswerLabel ?? ""),
+                                )
+                                  ? "ban"
+                                  : undefined
+                              }
+                              className={cn(
+                                rightHasBalinese &&
+                                  (PURE_BALINESE_RE.test(
+                                    String(rightAnswerLabel ?? ""),
+                                  )
+                                    ? "font-balinese text-base leading-[1.75]"
+                                    : "text-sm leading-[1.75]"),
+                              )}
+                            >
+                              {rightAnswerLabel}
+                            </span>
                           </p>
                         )}
                       </div>
@@ -858,9 +974,13 @@ export function SimpleQuiz({
                       {OPTION_LETTERS[idx] ?? idx + 1}
                     </span>
                     <span
+                      lang={PURE_BALINESE_RE.test(option) ? "ban" : undefined}
                       className={cn(
-                        "text-sm sm:text-base",
-                        optionHasBalinese ? "leading-[1.75]" : "leading-snug",
+                        PURE_BALINESE_RE.test(option)
+                          ? "font-balinese text-xl sm:text-2xl leading-[1.6]"
+                          : optionHasBalinese
+                            ? "text-sm sm:text-base leading-[1.75]"
+                            : "text-sm sm:text-base leading-snug",
                       )}
                     >
                       {option}
@@ -958,7 +1078,7 @@ export function SimpleQuiz({
             <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
               {currentQuestion.type === "reading"
                 ? quizUi.tryAgainReading
-                : quizUi.tryAgainMc}
+                : quizUi.tryAgainMultipleChoice}
             </p>
           </div>
         )}
@@ -997,9 +1117,9 @@ export function SimpleQuiz({
                 </span>
               )}
             </div>
-            {!isExam && solvedExplanation && (
+            {!isExam && solvedExplanation?.text && (
               <p className="text-sm text-chalk/90 leading-relaxed">
-                {solvedExplanation}
+                {solvedExplanation.text}
               </p>
             )}
             {!isExam && currentQuestion.meaning && (

@@ -59,19 +59,23 @@ export function Navbar() {
 
     if (elements.length === 0) return;
 
+    const ratios = new Map();
     const observer = new IntersectionObserver(
       (entries) => {
         if (window.scrollY < 260) {
           setActiveSection(null);
           return;
         }
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          const id = visible[0].target.id;
-          setActiveSection(id === "mulai-belajar" ? "peta-lontar" : id);
-        }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            ratios.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            ratios.delete(entry.target.id);
+          }
+        });
+        if (ratios.size === 0) return;
+        const [topId] = [...ratios.entries()].sort((a, b) => b[1] - a[1])[0];
+        setActiveSection(topId === "mulai-belajar" ? "peta-lontar" : topId);
       },
       { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.2, 0.5] },
     );
@@ -82,13 +86,18 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   const isTransparent = !isScrolled && !mobileMenuOpen;
@@ -303,7 +312,7 @@ export function Navbar() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 sm:w-9 sm:h-9 border border-line rounded-[8px] text-chalk hover:bg-obsidian-elevated transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 min-[375px]:w-11 min-[375px]:h-11 sm:w-10 sm:h-10 border border-line rounded-[8px] text-chalk hover:bg-obsidian-elevated transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-champagne focus-visible:outline-offset-2"
           >
             {mobileMenuOpen ? (
               <X className="w-4 h-4" aria-hidden="true" />
