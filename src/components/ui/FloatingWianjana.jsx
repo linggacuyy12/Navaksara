@@ -81,6 +81,7 @@ export function FloatingWianjana() {
   const [open, setOpen] = useState(false);
   const [prevExamActive, setPrevExamActive] = useState(isExamActive);
   const [dockState, setDockState] = useState(() => readStoredDockState());
+  const [positioned, setPositioned] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [previewSide, setPreviewSide] = useState(null);
 
@@ -108,6 +109,7 @@ export function FloatingWianjana() {
     gsap.killTweensOf(el);
     if (!animated) {
       gsap.set(el, { x: pos.x, y: pos.y });
+      setPositioned((prev) => (prev ? prev : true));
       return;
     }
 
@@ -122,12 +124,12 @@ export function FloatingWianjana() {
   }, []);
 
   useLayoutEffect(() => {
-    if (open || isExamActive || isDraggingRef.current) return;
+    if (isExamActive || isDraggingRef.current) return;
     syncDockedPosition(dockState, false);
   }, [dockState, isExamActive, open, syncDockedPosition]);
 
   useEffect(() => {
-    if (open || isExamActive) return;
+    if (isExamActive) return;
 
     const handleResize = () => {
       if (isDraggingRef.current) return;
@@ -150,7 +152,7 @@ export function FloatingWianjana() {
       window.removeEventListener("resize", handleResize);
       observer?.disconnect();
     };
-  }, [dockState, isExamActive, open, syncDockedPosition]);
+  }, [dockState, isExamActive, syncDockedPosition]);
 
   useEffect(() => {
     if (!isDragging) return;
@@ -469,65 +471,66 @@ export function FloatingWianjana() {
         </div>
       )}
 
-      {!open && (
-        <button
-          ref={triggerRef}
-          type="button"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={finishDrag}
-          onLostPointerCapture={finishDrag}
-          onClick={handleTriggerClick}
-          onKeyDown={handleTriggerKeyDown}
-          aria-label={triggerLabel}
-          title={triggerLabel}
-          style={{
-            background: "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)",
-          }}
-          className={cn(
-            "fixed top-0 left-0 z-40 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none touch-none transition-transform duration-150 hover:scale-[1.03] active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
-            isDragging
-              ? "cursor-grabbing will-change-transform transition-none hover:scale-100"
-              : "cursor-grab",
-          )}
+      <button
+        ref={triggerRef}
+        type="button"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onLostPointerCapture={finishDrag}
+        onClick={handleTriggerClick}
+        onKeyDown={handleTriggerKeyDown}
+        tabIndex={open ? -1 : 0}
+        aria-hidden={open || undefined}
+        aria-label={triggerLabel}
+        title={triggerLabel}
+        style={{
+          background: "linear-gradient(180deg, #DEC08A 0%, #C79E5E 100%)",
+        }}
+        className={cn(
+          "fixed top-0 left-0 z-40 h-11 w-11 lg:w-auto px-0 lg:px-3.5 rounded-[12px] border border-[#8A6338] overflow-hidden flex items-center justify-center gap-0 lg:gap-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)] select-none touch-none transition-[opacity,filter] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
+          open || !positioned
+            ? "opacity-0 invisible pointer-events-none"
+            : "opacity-100 visible hover:brightness-105 active:brightness-95",
+          isDragging ? "cursor-grabbing will-change-transform" : "cursor-grab",
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className="lg:hidden absolute inset-[3px] rounded-[9px] border border-[#6E4E2B]/30 pointer-events-none"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-x-2 top-2.5 h-px bg-[#6E4E2B]/30 pointer-events-none"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-x-2 bottom-2.5 h-px bg-[#6E4E2B]/30 pointer-events-none"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden lg:flex relative z-10 w-5 h-5 rounded-full bg-ink-deep/90 ring-1 ring-[#6E4E2B] items-center justify-center shrink-0"
         >
-          <span
-            aria-hidden="true"
-            className="lg:hidden absolute inset-[3px] rounded-[9px] border border-[#6E4E2B]/30 pointer-events-none"
-          />
-          <span
-            aria-hidden="true"
-            className="hidden lg:block absolute inset-x-2 top-2.5 h-px bg-[#6E4E2B]/30 pointer-events-none"
-          />
-          <span
-            aria-hidden="true"
-            className="hidden lg:block absolute inset-x-2 bottom-2.5 h-px bg-[#6E4E2B]/30 pointer-events-none"
-          />
-          <span
-            aria-hidden="true"
-            className="hidden lg:flex relative z-10 w-5 h-5 rounded-full bg-ink-deep/90 ring-1 ring-[#6E4E2B] items-center justify-center shrink-0"
-          >
-            <span className="flex flex-col gap-[1px]">
-              <span className="w-2.5 h-[2px] bg-[#B85A3A]" />
-              <span className="w-2.5 h-[2px] bg-[#F5F2EB]" />
-              <span className="w-2.5 h-[2px] bg-[#161412]" />
-            </span>
+          <span className="flex flex-col gap-[1px]">
+            <span className="w-2.5 h-[2px] bg-[#B85A3A]" />
+            <span className="w-2.5 h-[2px] bg-[#F5F2EB]" />
+            <span className="w-2.5 h-[2px] bg-[#161412]" />
           </span>
+        </span>
 
-          <span className="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
-            <span
-              className="font-balinese text-xl lg:text-lg text-ink-deep leading-none"
-              lang="ban"
-            >
-              ᬳ
-            </span>
-            <span className="hidden lg:inline font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-deep">
-              {content.ui.floatingWianjana.buttonLabel}
-            </span>
+        <span className="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
+          <span
+            className="font-balinese text-xl lg:text-lg text-ink-deep leading-none"
+            lang="ban"
+          >
+            ᬳ
           </span>
-        </button>
-      )}
+          <span className="hidden lg:inline font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-deep">
+            {content.ui.floatingWianjana.buttonLabel}
+          </span>
+        </span>
+      </button>
     </>
   );
 }

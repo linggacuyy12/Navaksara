@@ -56,8 +56,8 @@ const NAME_PRESETS = [
   "Nyoman",
   "Ketut",
   "Lingga",
-  "Ayu",
-  "Rahajeng",
+  "Yodha",
+  "Nata",
 ];
 
 const imageCache = new Map();

@@ -19,21 +19,37 @@ const EXAM_DRAFT_KEY = "exam";
 
 export function FinalQuizPage() {
   const { language, content } = useLanguage();
-  const { setExamActive, markChapterCompleted, saveQuizScore, quizScores } =
-    useLearning();
+  const {
+    isExamActive,
+    setExamActive,
+    markChapterCompleted,
+    saveQuizScore,
+    quizScores,
+  } = useLearning();
   const { finalQuiz, ui } = content;
   const { examUi } = ui;
 
   const savedExam = quizScores[4];
 
-  const [examDraft, setExamDraft] = useState(() =>
-    loadQuizDraft(EXAM_DRAFT_KEY, finalQuiz.questions),
-  );
-  const [phase, setPhase] = useState(() =>
-    savedExam?.records?.length && !examDraft ? "summary" : "intro",
-  );
+  const [initialBoot] = useState(() => {
+    const loadedDraft = loadQuizDraft(EXAM_DRAFT_KEY, finalQuiz.questions);
+    const resumeLocked = Boolean(isExamActive && loadedDraft);
+    return {
+      draft: loadedDraft,
+      phase: resumeLocked
+        ? "running"
+        : savedExam?.records?.length && !loadedDraft
+          ? "summary"
+          : "intro",
+      sessionDraft: resumeLocked ? loadedDraft : null,
+    };
+  });
+
+  const [examDraft, setExamDraft] = useState(initialBoot.draft);
+  const [phase, setPhase] = useState(initialBoot.phase);
   const [attemptKey, setAttemptKey] = useState(0);
-  const [sessionDraft, setSessionDraft] = useState(null);
+  const [sessionDraft, setSessionDraft] = useState(initialBoot.sessionDraft);
+  const [showLockNotice, setShowLockNotice] = useState(false);
   const [examRecords, setExamRecords] = useState(
     () => savedExam?.records ?? [],
   );
@@ -41,11 +57,38 @@ export function FinalQuizPage() {
   const [reviewLoading, setReviewLoading] = useState(false);
 
   useEffect(() => {
-    setExamActive(phase === "running");
-    return () => {
-      setExamActive(false);
+    if (phase !== "running") return;
+
+    if (!window.history.state?.navaksaraExamGuard) {
+      window.history.pushState(
+        { ...window.history.state, navaksaraExamGuard: true },
+        "",
+        window.location.pathname + window.location.search,
+      );
+    }
+
+    const handlePopState = (event) => {
+      event.stopImmediatePropagation();
+      window.history.pushState(
+        { ...window.history.state, navaksaraExamGuard: true },
+        "",
+        "/ujian",
+      );
+      setShowLockNotice(true);
     };
-  }, [phase, setExamActive]);
+
+    const handleBeforeUnload = (event) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+
+    window.addEventListener("popstate", handlePopState, true);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      window.removeEventListener("popstate", handlePopState, true);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== "summary") return;
@@ -83,6 +126,7 @@ export function FinalQuizPage() {
     setExamDraft(null);
     setExamRecords([]);
     setReviewMap({});
+    setShowLockNotice(false);
     setSessionDraft({
       questionIds: shuffled.map((q) => q.id),
       currentIndex: 0,
@@ -92,6 +136,7 @@ export function FinalQuizPage() {
       records: [],
     });
     setAttemptKey((prev) => prev + 1);
+    setExamActive(true);
     setPhase("running");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -103,8 +148,10 @@ export function FinalQuizPage() {
       handleStartExam();
       return;
     }
+    setShowLockNotice(false);
     setSessionDraft(freshDraft);
     setAttemptKey((prev) => prev + 1);
+    setExamActive(true);
     setPhase("running");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -122,6 +169,7 @@ export function FinalQuizPage() {
     markChapterCompleted(4);
     saveQuizScore(4, correctCount, finalQuiz.questions.length, records);
     setExamDraft(null);
+    setShowLockNotice(false);
     setExamActive(false);
     setExamRecords(records);
     setPhase("summary");
@@ -130,6 +178,7 @@ export function FinalQuizPage() {
 
   const handleExitExam = () => {
     setExamDraft(loadQuizDraft(EXAM_DRAFT_KEY, finalQuiz.questions));
+    setShowLockNotice(false);
     setExamActive(false);
     setPhase("intro");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -165,26 +214,41 @@ export function FinalQuizPage() {
             )}
 
             {phase === "running" && (
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-start gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.14em] leading-relaxed font-semibold text-champagne">
-                    <ShieldCheck
-                      className="w-4 h-4 shrink-0 mt-0.5"
+              <div className="space-y-4">
+                <div className="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-4">
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <div className="flex items-start gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.14em] leading-relaxed font-semibold text-champagne">
+                      <ShieldCheck
+                        className="w-4 h-4 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{examUi.examInProgress}</span>
+                    </div>
+                    <h1 className="font-display font-semibold text-xl sm:text-3xl text-chalk">
+                      {finalQuiz.title}
+                    </h1>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleExitExam}
+                    className="nv-bracket-btn min-h-10 shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-chalk/85 hover:text-chalk cursor-pointer"
+                  >
+                    {examUi.exitExam}
+                  </button>
+                </div>
+
+                {showLockNotice && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-[8px] border border-champagne/45 bg-obsidian-well px-3.5 py-2.5 text-sm leading-relaxed text-chalk"
+                  >
+                    <Lock
+                      className="w-4 h-4 text-champagne shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <span>{examUi.examInProgress}</span>
+                    <span>{examUi.navigationLockedNotice}</span>
                   </div>
-                  <h1 className="font-display font-semibold text-xl sm:text-3xl text-chalk">
-                    {finalQuiz.title}
-                  </h1>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleExitExam}
-                  className="nv-bracket-btn min-h-10 font-mono text-[11px] uppercase tracking-[0.12em] text-chalk/85 hover:text-chalk cursor-pointer"
-                >
-                  {examUi.exitExam}
-                </button>
+                )}
               </div>
             )}
           </header>

@@ -4,7 +4,7 @@ export const enContent = {
 		brand: {
 			name: "Navaksara",
 			tagline: "Hands-On Balinese Script Guide",
-			competitionContext: "IDN Bogor International Web Competition"
+			competitionContext: "Digital Balinese Script Preservation"
 		},
 		nav: {
 			home: "Home",
@@ -12,7 +12,7 @@ export const enContent = {
 			lontarMap: "Study Map",
 			lab: "Script Lab",
 			finalExam: "Final Exam",
-			lockedDuringExam: "Locked during exam",
+			lockedDuringExam: "Locked while exam is active",
 			progressLabel: "Progress",
 			languageLabel: "Language"
 		},
@@ -44,7 +44,7 @@ export const enContent = {
 				},
 				explorer: {
 					title: "Jump Straight In",
-					badge: "Open / Judges",
+					badge: "Open / Practice",
 					description: "Want to try the Script Lab right away or test your reading on the Lontar Exam.",
 					recommendation: "Jump straight to Blade 04 (Lontar Exam)"
 				}
@@ -131,7 +131,8 @@ export const enContent = {
 			resumeExam: "Resume Exam (Question {current}/{total})",
 			restartExam: "Start Over",
 			viewLastResult: "View Last Result",
-			examInProgress: "Exam mode is active: the Wianjana chart is hidden and Script Lab access is locked for now.",
+			examInProgress: "Exam mode is active: page navigation, the Wianjana chart, and Script Lab are locked until you finish or exit.",
+			navigationLockedNotice: "Navigation is locked during the Lontar Exam. Click Exit Exam if you want to leave this page.",
 			diagnosticHeading: "Results by Topic",
 			diagnosticSubheading: "Check which parts from Blades 01 to 03 feel solid and which ones are worth a quick reread.",
 			masteryBadge: "Solid",
@@ -157,8 +158,8 @@ export const enContent = {
 			closeLabel: "Close Wianjana chart"
 		},
 		footer: {
-			credit: "Navaksara · Hands-on Balinese script guide for the IDN Bogor International Web Competition.",
-			storageNote: "Your language, level, progress (0/4), and quiz scores are saved locally in your browser."
+			credit: "An interactive space to read, write, and preserve Balinese script following traditional Pasang Aksara rules.",
+			storageNote: "Your study progress, quiz scores, language, and theme preferences stay saved locally in your browser with no account required."
 		}
 	},
 	history: {

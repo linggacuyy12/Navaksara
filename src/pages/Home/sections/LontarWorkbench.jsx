@@ -2,9 +2,7 @@ import { memo, useEffect, useRef } from "react";
 import {
   ArrowRight,
   Check,
-  Eye,
   Lock,
-  MousePointerClick,
   Plus,
   RotateCcw,
   X,
@@ -345,32 +343,6 @@ export function LontarBoard({
             onActive={onHoverTile}
           />
         ))}
-
-        {preview && (
-          <p className="font-mono pointer-events-none absolute top-3 right-3 z-30 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] tracking-[0.12em] uppercase text-[#0B0B0E]">
-            <Eye className="size-3.5" aria-hidden="true" />
-            <span>
-              {language === "en" ? "Preview" : "Pratinjau"} ·{" "}
-              {language === "en" ? preview.labelEn : preview.labelId} ·{" "}
-              {preview.tiles.length}{" "}
-              {language === "en" ? "items" : "unsur"}
-            </span>
-          </p>
-        )}
-
-        {opened && (
-          <p className="font-mono pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 hidden lg:flex items-center gap-1.5 rounded-full bg-[#0B0B0E]/82 border border-white/[0.18] px-3 py-1 text-[9.5px] tracking-[0.12em] text-white/90 uppercase backdrop-blur-sm whitespace-nowrap">
-            <MousePointerClick
-              className="size-3 text-[#F0CE86]"
-              aria-hidden="true"
-            />
-            <span>
-              {language === "en"
-                ? "Tap letters on the board"
-                : "Klik huruf di meja lontar"}
-            </span>
-          </p>
-        )}
       </div>
     </div>
   );
@@ -379,6 +351,7 @@ export function LontarBoard({
 export const LontarDock = memo(function LontarDock({
   language,
   preset,
+  preview,
   selectedTiles,
   syllables,
   customised,
@@ -411,8 +384,19 @@ export const LontarDock = memo(function LontarDock({
   return (
     <div className="nv-dock flex flex-col gap-3.5 rounded-[14px] p-3 lg:flex-row lg:items-center lg:gap-4 lg:pl-4">
       <div className="min-w-0 shrink-0">
-        <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-graphite">
-          {language === "en" ? "Live preview" : "Hasil baca"}
+        <p
+          className={cn(
+            "font-mono text-[10px] tracking-[0.16em] uppercase",
+            preview ? "text-champagne" : "text-graphite",
+          )}
+        >
+          {preview
+            ? language === "en"
+              ? `Preview · ${preview.labelEn} (${preview.tiles.length} items)`
+              : `Pratinjau · ${preview.labelId} (${preview.tiles.length} unsur)`
+            : language === "en"
+              ? "Live preview"
+              : "Hasil baca"}
         </p>
         <span className="sr-only" aria-live="polite">
           {count} {language === "en" ? "items selected" : "unsur dipilih"}

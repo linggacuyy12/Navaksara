@@ -357,6 +357,7 @@ export default function Hero({ onExplore, onReadHistory, opened = true }) {
             <LontarDock
               language={language}
               preset={preset}
+              preview={preview}
               selectedTiles={selectedTiles}
               syllables={syllables}
               customised={customised}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Lock, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -12,7 +12,7 @@ import { cn, scrollToSectionById } from "@/lib/utils";
 
 export function Navbar() {
   const { language, content } = useLanguage();
-  const { completedChapters } = useLearning();
+  const { completedChapters, isExamActive } = useLearning();
   const { theme } = useTheme();
   const location = useLocation();
   const isDesktopNav = useMediaQuery("(min-width: 1024px)");
@@ -125,6 +125,76 @@ export function Navbar() {
         : "text-chalk hover:text-champagne",
     );
 
+  const navLockedLabel = content.ui.nav.lockedDuringExam;
+  const navLockNotice = content.ui.examUi.navigationLockedNotice;
+
+  const navItems = [
+    {
+      key: "home",
+      to: "/",
+      section: null,
+      label: content.ui.nav.home,
+      onClick: handleHomeClick,
+    },
+    {
+      key: "sejarah",
+      to: "/",
+      section: "sejarah",
+      scrollTo: "sejarah",
+      label: language === "en" ? "Balinese History" : "Sejarah Aksara Bali",
+      onClick: handleSectionClick("sejarah"),
+    },
+    {
+      key: "kartu-aksara",
+      to: "/",
+      section: "kartu-aksara",
+      scrollTo: "kartu-aksara",
+      label: language === "en" ? "Name Card" : "Kartu Aksara Bali",
+      onClick: handleSectionClick("kartu-aksara"),
+    },
+    {
+      key: "peta-lontar",
+      to: "/",
+      section: "peta-lontar",
+      scrollTo: "peta-lontar",
+      label: language === "en" ? "Study Map" : "Peta Belajar",
+      onClick: handleSectionClick("peta-lontar"),
+    },
+  ];
+
+  const brandInner = (
+    <>
+      <img
+        src={assetUrl(
+          theme === "dark"
+            ? "/images/logo-mark.webp"
+            : "/images/logo-mark-light.webp",
+        )}
+        alt=""
+        width={32}
+        height={32}
+        decoding="async"
+        className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 object-contain shrink-0"
+      />
+      <span
+        data-nav-wordmark
+        className="font-display font-bold text-[1.125rem] min-[360px]:text-[1.25rem] sm:text-[1.425rem] tracking-[-0.03em] leading-none whitespace-nowrap"
+      >
+        {content.ui.brand.name}
+      </span>
+      <span
+        className="hidden xl:inline-block h-4 w-px bg-line"
+        aria-hidden="true"
+      />
+      <span
+        className="hidden xl:inline font-balinese text-base leading-none text-champagne whitespace-nowrap"
+        lang="ban"
+      >
+        ᬦᬯᬓ᭄ᬱᬭ
+      </span>
+    </>
+  );
+
   return (
     <header
       className={cn(
@@ -142,76 +212,60 @@ export function Navbar() {
       </a>
 
       <div className="max-w-7xl mx-auto nv-safe-x h-[var(--nv-nav-h)] flex items-center justify-between gap-2 sm:gap-4">
-        <Link
-          to="/"
-          onClick={handleHomeClick}
-          className="flex items-center gap-2 sm:gap-2.5 text-chalk hover:text-champagne transition-colors shrink-0"
-        >
-          <img
-            src={assetUrl(
-              theme === "dark"
-                ? "/images/logo-mark.webp"
-                : "/images/logo-mark-light.webp",
-            )}
-            alt=""
-            width={32}
-            height={32}
-            decoding="async"
-            className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 object-contain shrink-0"
-          />
-          <span
-            data-nav-wordmark
-            className="font-display font-bold text-[1.125rem] min-[360px]:text-[1.25rem] sm:text-[1.425rem] tracking-[-0.03em] leading-none whitespace-nowrap"
+        {isExamActive ? (
+          <div
+            aria-disabled="true"
+            title={navLockNotice}
+            className="flex items-center gap-2 sm:gap-2.5 text-chalk cursor-not-allowed select-none shrink-0"
           >
-            {content.ui.brand.name}
-          </span>
-          <span
-            className="hidden xl:inline-block h-4 w-px bg-line"
-            aria-hidden="true"
-          />
-          <span
-            className="hidden xl:inline font-balinese text-base leading-none text-champagne whitespace-nowrap"
-            lang="ban"
+            {brandInner}
+          </div>
+        ) : (
+          <Link
+            to="/"
+            onClick={handleHomeClick}
+            className="flex items-center gap-2 sm:gap-2.5 text-chalk hover:text-champagne transition-colors shrink-0"
           >
-            ᬦᬯᬓ᭄ᬱᬭ
-          </span>
-        </Link>
+            {brandInner}
+          </Link>
+        )}
 
         <nav
           aria-label="Primary"
           className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 lg:gap-4 xl:gap-5 shrink-0"
         >
           <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] xl:text-[14px] font-medium tracking-[-0.005em] whitespace-nowrap">
-            <Link to="/" onClick={handleHomeClick} className={linkClass(null)}>
-              Home
-            </Link>
-            <Link
-              to="/"
-              replace={location.pathname === "/"}
-              state={{ scrollTo: "sejarah" }}
-              onClick={handleSectionClick("sejarah")}
-              className={linkClass("sejarah")}
-            >
-              {language === "en" ? "Balinese History" : "Sejarah Aksara Bali"}
-            </Link>
-            <Link
-              to="/"
-              replace={location.pathname === "/"}
-              state={{ scrollTo: "kartu-aksara" }}
-              onClick={handleSectionClick("kartu-aksara")}
-              className={linkClass("kartu-aksara")}
-            >
-              {language === "en" ? "Name Card" : "Kartu Aksara Bali"}
-            </Link>
-            <Link
-              to="/"
-              replace={location.pathname === "/"}
-              state={{ scrollTo: "peta-lontar" }}
-              onClick={handleSectionClick("peta-lontar")}
-              className={linkClass("peta-lontar")}
-            >
-              {language === "en" ? "Study Map" : "Peta Belajar"}
-            </Link>
+            {navItems.map((item) =>
+              isExamActive ? (
+                <span
+                  key={item.key}
+                  aria-disabled="true"
+                  title={navLockedLabel}
+                  className="py-1 inline-flex items-center gap-1.5 text-graphite cursor-not-allowed select-none"
+                >
+                  <Lock
+                    className="w-3 h-3 text-champagne shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </span>
+              ) : (
+                <Link
+                  key={item.key}
+                  to={item.to}
+                  replace={
+                    Boolean(item.scrollTo) && location.pathname === "/"
+                  }
+                  state={
+                    item.scrollTo ? { scrollTo: item.scrollTo } : undefined
+                  }
+                  onClick={item.onClick}
+                  className={linkClass(item.section)}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </div>
 
           <span
@@ -271,6 +325,18 @@ export function Navbar() {
             id="mobile-nav-drawer"
             className="lg:hidden relative z-10 border-t border-line bg-obsidian/98 text-chalk nv-safe-x py-2 flex flex-col text-[15px] font-medium tracking-[-0.01em] max-h-[calc(100dvh-var(--nv-nav-h))] overflow-y-auto overscroll-contain"
           >
+            {isExamActive && (
+              <div
+                role="status"
+                className="flex items-start gap-2.5 px-3 py-2.5 mt-1 mb-2 rounded-[8px] border border-champagne/40 bg-obsidian-well text-xs leading-relaxed text-chalk"
+              >
+                <Lock
+                  className="w-3.5 h-3.5 text-champagne shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>{navLockNotice}</span>
+              </div>
+            )}
             <div className="sm:hidden flex items-center justify-between gap-3 min-h-11 py-3 border-b border-line text-[13.5px]">
               <span className="inline-flex items-center gap-2 text-graphite">
                 <span
@@ -288,43 +354,47 @@ export function Navbar() {
                 {completedChapters.length}/4
               </span>
             </div>
-            <Link
-              to="/"
-              onClick={handleHomeClick}
-              className={cn(mobileLinkClass(null), "border-b border-line")}
-            >
-              Home
-            </Link>
-            <Link
-              to="/"
-              replace={location.pathname === "/"}
-              state={{ scrollTo: "sejarah" }}
-              onClick={handleSectionClick("sejarah")}
-              className={cn(mobileLinkClass("sejarah"), "border-b border-line")}
-            >
-              {language === "en" ? "Balinese History" : "Sejarah Aksara Bali"}
-            </Link>
-            <Link
-              to="/"
-              replace={location.pathname === "/"}
-              state={{ scrollTo: "kartu-aksara" }}
-              onClick={handleSectionClick("kartu-aksara")}
-              className={cn(
-                mobileLinkClass("kartu-aksara"),
-                "border-b border-line",
-              )}
-            >
-              {language === "en" ? "Name Card" : "Kartu Aksara Bali"}
-            </Link>
-            <Link
-              to="/"
-              replace={location.pathname === "/"}
-              state={{ scrollTo: "peta-lontar" }}
-              onClick={handleSectionClick("peta-lontar")}
-              className={mobileLinkClass("peta-lontar")}
-            >
-              {language === "en" ? "Study Map" : "Peta Belajar"}
-            </Link>
+            {navItems.map((item, idx) => {
+              const isLast = idx === navItems.length - 1;
+              if (isExamActive) {
+                return (
+                  <span
+                    key={item.key}
+                    aria-disabled="true"
+                    title={navLockedLabel}
+                    className={cn(
+                      "min-h-11 flex items-center gap-2 py-3 text-graphite cursor-not-allowed select-none",
+                      !isLast && "border-b border-line",
+                    )}
+                  >
+                    <Lock
+                      className="w-3.5 h-3.5 text-champagne shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
+                  </span>
+                );
+              }
+              return (
+                <Link
+                  key={item.key}
+                  to={item.to}
+                  replace={
+                    Boolean(item.scrollTo) && location.pathname === "/"
+                  }
+                  state={
+                    item.scrollTo ? { scrollTo: item.scrollTo } : undefined
+                  }
+                  onClick={item.onClick}
+                  className={cn(
+                    mobileLinkClass(item.section),
+                    !isLast && "border-b border-line",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </>
       )}

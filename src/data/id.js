@@ -4,7 +4,7 @@ export const idContent = {
 		brand: {
 			name: "Navaksara",
 			tagline: "Belajar Aksara Bali Langsung Praktik",
-			competitionContext: "Lomba Web Internasional IDN Bogor"
+			competitionContext: "Pelestarian Aksara Bali Digital"
 		},
 		nav: {
 			home: "Beranda",
@@ -12,7 +12,7 @@ export const idContent = {
 			lontarMap: "Peta Belajar",
 			lab: "Lab Aksara",
 			finalExam: "Ujian Akhir",
-			lockedDuringExam: "Terkunci saat ujian",
+			lockedDuringExam: "Terkunci selama ujian berlangsung",
 			progressLabel: "Progres",
 			languageLabel: "Bahasa"
 		},
@@ -44,7 +44,7 @@ export const idContent = {
 				},
 				explorer: {
 					title: "Langsung Latihan",
-					badge: "Bebas / Juri",
+					badge: "Bebas / Uji",
 					description: "Ingin langsung mencoba Lab Aksara atau menguji kemampuan membaca di Ujian Lontar.",
 					recommendation: "Bisa langsung buka Bilah 04 (Ujian Lontar)"
 				}
@@ -131,7 +131,8 @@ export const idContent = {
 			resumeExam: "Lanjutkan Ujian (Soal {current}/{total})",
 			restartExam: "Mulai dari Awal",
 			viewLastResult: "Lihat Hasil Terakhir",
-			examInProgress: "Mode Ujian aktif: daftar Wianjana disembunyikan dan akses ke Lab Aksara dikunci sementara.",
+			examInProgress: "Mode Ujian aktif: navigasi halaman, daftar Wianjana, dan Lab Aksara dikunci hingga kamu selesai atau keluar ujian.",
+			navigationLockedNotice: "Navigasi dikunci selama Ujian Lontar berlangsung. Klik Keluar Ujian jika ingin berpindah halaman.",
 			diagnosticHeading: "Hasil per Materi",
 			diagnosticSubheading: "Lihat bagian mana yang sudah kamu kuasai dan mana yang perlu dibaca ulang dari Bilah 01 sampai Bilah 03.",
 			masteryBadge: "Sudah Paham",
@@ -157,8 +158,8 @@ export const idContent = {
 			closeLabel: "Tutup daftar Wianjana"
 		},
 		footer: {
-			credit: "Navaksara · Belajar Aksara Bali untuk Lomba Web Internasional IDN Bogor.",
-			storageNote: "Pilihan bahasa, level, progres (0/4), dan skor kuis disimpan langsung di browser kamu."
+			credit: "Ruang belajar interaktif untuk membaca, menulis, dan merawat Aksara Bali sesuai pakem Pasang Aksara.",
+			storageNote: "Progres belajar, skor kuis, pilihan bahasa, dan tema tersimpan secara lokal di browser perangkatmu tanpa perlu akun."
 		}
 	},
 	history: {

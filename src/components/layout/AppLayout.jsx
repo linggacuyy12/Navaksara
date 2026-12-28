@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageBladeTransition } from "@/components/layout/PageBladeTransition";
@@ -11,7 +11,7 @@ import { scrollWindowInstant } from "@/lib/utils";
 export function AppLayout() {
   const location = useLocation();
   const { content } = useLanguage();
-  const { isExamActive, setExamActive } = useLearning();
+  const { isExamActive } = useLearning();
   const prevPathnameRef = useRef(location.pathname);
 
   useEffect(() => {
@@ -42,11 +42,9 @@ export function AppLayout() {
     }
   }, [location.pathname, location.hash, location.state]);
 
-  useEffect(() => {
-    if (isExamActive && location.pathname !== "/ujian") {
-      setExamActive(false);
-    }
-  }, [isExamActive, location.pathname, setExamActive]);
+  if (isExamActive && location.pathname !== "/ujian") {
+    return <Navigate to="/ujian" replace />;
+  }
 
   const isHome = location.pathname === "/";
 
