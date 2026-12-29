@@ -48,8 +48,6 @@ export function Navbar() {
     if (location.pathname !== "/") return;
 
     const sectionIds = [
-      "sejarah",
-      "kartu-aksara",
       "mulai-belajar",
       "peta-lontar",
     ];
@@ -144,29 +142,6 @@ export function Navbar() {
 
   const navItems = [
     {
-      key: "home",
-      to: "/",
-      section: null,
-      label: content.ui.nav.home,
-      onClick: handleHomeClick,
-    },
-    {
-      key: "sejarah",
-      to: "/",
-      section: "sejarah",
-      scrollTo: "sejarah",
-      label: content.ui.nav.history,
-      onClick: handleSectionClick("sejarah"),
-    },
-    {
-      key: "kartu-aksara",
-      to: "/",
-      section: "kartu-aksara",
-      scrollTo: "kartu-aksara",
-      label: language === "en" ? "Name Card" : "Kartu Aksara",
-      onClick: handleSectionClick("kartu-aksara"),
-    },
-    {
       key: "peta-lontar",
       to: "/",
       section: "peta-lontar",
@@ -178,8 +153,7 @@ export function Navbar() {
       key: "lab",
       to: "/lab",
       route: "/lab",
-      label:
-        language === "en" ? content.ui.nav.lab : content.ui.labUi.pageTitle,
+      label: content.ui.nav.lab,
       onClick: () => setMobileMenuOpen(false),
     },
     {

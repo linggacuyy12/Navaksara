@@ -8,7 +8,6 @@ export const enContent = {
 		},
 		nav: {
 			home: "Home",
-			history: "History",
 			lontarMap: "Study Map",
 			lab: "Script Lab",
 			finalExam: "Final Exam",
@@ -109,8 +108,8 @@ export const enContent = {
 			tryAgainMultipleChoice: "That choice is not right. Pick another option until you find the right one.",
 			tryAgainReading: "Check each syllable and any punctuation (period or comma) shown in the prompt, then adjust your answer.",
 			duplicateWrongWarning: "That is the same answer you just tried. Change it before checking again.",
-			attemptBadge: "Try {count}",
-			solvedAfterRetries: "Correct on try {count}.",
+			attemptBadge: "{count} tries",
+			solvedAfterRetries: "Correct in {count} tries.",
 			allSolvedNote: "You solved all {total} questions.",
 			attemptsSummary: "{count} tries",
 			hintLabel: "Hint",

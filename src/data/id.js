@@ -8,7 +8,6 @@ export const idContent = {
 		},
 		nav: {
 			home: "Beranda",
-			history: "Sejarah",
 			lontarMap: "Peta Belajar",
 			lab: "Lab Aksara",
 			finalExam: "Ujian Akhir",
