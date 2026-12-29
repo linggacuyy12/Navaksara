@@ -1,6 +1,8 @@
 <h1 align="center">Navaksara</h1>
 
-{taruh disini}
+
+https://github.com/user-attachments/assets/a560594c-ae2d-4b0f-bc82-b8742b28ad58
+
 
 <br />
 
